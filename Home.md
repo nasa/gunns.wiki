@@ -1,5 +1,7 @@
 # General-Use Nodal Network Solver (GUNNS)
 
+_**NOTE**_ *this Wiki has been migrated between platforms several times, and recently migrated here from a NASA-specific environment.  A lot of page links and text formatting are broken, and much of the content refers to the NASA-specific environment.  We'll try to fix broken things and re-write in more general language as we have time.*
+
 ## Overview
 
 * [[Introduction]]
