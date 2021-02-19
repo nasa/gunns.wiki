@@ -1,3 +1,16 @@
+h2. v19.2
+
+This is in work, release date is TBD.
+
+Here is a summary of the major changes already in the master branch:
+
+* The GunnsDraw Visio migration script _draw/gsmigrate.py_ has been changed to support Visio 2013+ .vsdx files, and no longer supports the old .vsd file format.
+* New fluid types MMH and NTO (hypergolic liquid propellants) have been added.
+* Added an optional mutex lock around network updates to thread-safe handshaking with other models (non-trick sim bus interfaces).
+* Fixed some stability problems with the GunnsElectPvArray link, and added a spreadsheet to aid with tuning it to _aspects/electrical/SolarArray/_.
+* Super-network auto-generation script _draw/supexport.py_ has new options to update embedded sub-networks from their source drawings.  Should be less need to re-draw super-network drawings from scratch every time you tweak a sub-network drawing.
+* To resolve a name collision with another project, _ms-utils/math/Math.hh_ was renamed to MsMath.hh, and all other code refactored to match.  If you have any code that depends on Math.hh, you'll need to refactor.
+
 h2. v19.1
 
 Released on 6/4/2020.
