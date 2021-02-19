@@ -1,0 +1,35 @@
+!gunnshow/docs/shapes/GunnsDrawNetwork.png!
+
+h2. Background
+
+This is a custom Draw.io container that represents the GUNNS network, and its contents, in a GunnsDraw drawing.  The GunnsDraw script: _gunns/draw/netexport.py_ is use to auto-generate the network C++ class from this network container and its contents.
+
+The name of this container is used as the name of the exported network C++ code .hh and .cpp files, and the main network class inside them.
+
+This network container's shape data configures the GUNNS solver that is in the exported network class.
+
+h2. How To Use In GunnsDraw
+
+h3. Rules
+
+* This must always be placed in the original layer of the drawing, or the 'Network' layer when starting from the _gunns/draw/drawings/EmptyNetwork.xml_ starter drawing.  GunnsDraw won't export this to the output C++ code unless it is in this layer.
+* Only place one of these network containers in a network drawing.
+* Name the network container the same name as the drawing .xml file.  We recommend &lt;System&gt;&lt;Subsystem&gt;&lt;Aspect&gt;, like _IssEclssFluid_.  So if the drawing were named _IssEclssFluid.xml_, then this network container name would be _IssEclssFluid_.  If these don't match, then the exported network code name doesn't match the drawing .xml file, which can lead to confusion, so the _netexport.py_ script will give a warning if these don't match.
+
+h3. Configuration Data Parameters:
+
+See [[solver configuration data|Solver#config-data]] for an explanation of these terms.
+
+h3. Input Data Parameters:
+
+None.
+
+h2. Common Problems
+
+* N/A.
+
+h2. References
+
+* N/A
+
+

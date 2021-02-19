@@ -1,0 +1,10 @@
+h1. Fluid Aspect Course 2.6: Run Sequence
+
+* [[Review of the basic run-time step sequence.|Intro_Course_2_6]]
+
+* In the fluid aspect, the links' _step_ and the solver's solution work just like the other aspects.
+** Non-linear flow equations, such as the fluid conductance, are linearized in _step_ using the potential from the previous network solution.
+* The big difference is in the links' _computeFlows_ and the nodes' _integrateFlows_, where we do the transport & mixing of fluid types and balancing their fluid properties.
+** This results from the complexity of fluids and their additional properties beyond generic potential.
+
+[[Previous Page|Fluid_Aspect_Course_2_5_2]] / [[Next Page|Fluid_Aspect_Course_2_6_1]]

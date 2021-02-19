@@ -1,0 +1,11 @@
+h1. Intro Course 5.4: Other Setup
+
+h2. Health & Status
+
+Before running the sim, create a _logs/_ folder within your sim folder to contain the H&S log.  The H&S system will not output its logs unless you've created its target folder.  The location of the output logs is configured for the GUNNS environment in: _gunns/sims/Modified_data/hsconfig.txt_.
+
+h2. Sim Bus
+
+GUNNS is designed to use the Trick Thread-Safe Sim Bus for data interfaces between networks, and between networks and other models.  See the [[Sim Bus User's Guide for GUNNS|Sim_Bus_Users_Guide_for_GUNNS]] for more info.
+
+[[Previous Page|Intro_Course_5_3]] / [[Next Page|Intro_Course_Start]]

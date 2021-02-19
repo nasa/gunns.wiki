@@ -1,0 +1,12 @@
+h1. Cropping Exported .pdf Images
+
+GunnShow doesn't do a good job of cropping the output .pdf file to the size of the model in your drawing.  Depending on the .pdf viewer you use, it may zoom way out to try to fit the entire image, leaving the model itself a small unreadable blob in the corner.
+
+Don't bother trying to fix this in the .vsd file.  Instead, we recommend the following easy step:
+
+After exporting the <drawing.pdf>, go into your Linux shell and do:
+
+$ pdfcrop --margins 20 drawing.pdf drawing.pdf
+
+_pdfcrop_ is a freeware tool that comes standard with L ~A~ T ~E~ X, so it's probably already on your Linux system or it can be easily installed.
+

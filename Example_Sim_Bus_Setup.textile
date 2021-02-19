@@ -1,0 +1,151 @@
+{{>toc}}
+
+h1. Example Sim Bus Setup
+
+See _sims/SIM_simbus_example_ in your _gunns/_ repo.  This is an example Trick sim that uses the [[Thread-Safe Sim Bus|glossary#sim-bus]].  This page will go through all the relevant files that set it up and make it work.
+
+This sim is identical to _sims/SIM_test_ except that it assigns the different networks to separate threads and adds a thread-safe simbus interface between a couple of objects in different networks.  See notes on multi-threading between aspects [[here|aspect_architecture#multi-threading-and-flexibility]].
+
+To demonstrate the use of the sim bus, we are transferring the temperature of a tank's shell from a thermal aspect (the _capacitor_ link in the _sims/networks/thermal/gunnshowThermalTest/GunnShowThermalTest_ network) to its fluid aspect (the _tank_ link in the _sims/networks/fluid/test/TestFluidNetwork network_).  The [[aspect diagram |aspect_architecture#aspect-diagram]] below helps visualize what we're doing:
+
+p=. !images/Gunns_Wiki_SimBus_Example.PNG!
+
+Let's examine the relevant files that the sim bus uses:
+
+h2. Sim Bus Source Code Repository (icd-tools)
+
+By default, the sim tries to build the sim bus from source code in the _icd-tools_ repository.  The path to this is set in the S_overides.mk script below.
+
+h2. User-Generated Files
+
+h3. TEST_ICD.txt
+
+See _sims/icd/TEST_ICD.txt_.  This is an example of an "ICD .txt" file -- files such as this define all the variable-to-variable transfers (reads & writes) that your simbus will do.  Here are the contents of our example file.  Notice how it writes the _thermal.capacitor.mTemperature_ to its internal _tankShellT_ variable, which is then read by _fluid.tank.mShellTemperature_.
+
+<pre>
+PUI     SYS     BUS     SUBSYS  VAR_NAME        ACTION  RATE            SIM_OBJECT                      SIM_VAR_NAME                    TYPE    UNITS   COMMENTS 
+
+# Exchange tank shell temperature and heat flux between thermal & fluid networks:
+xxxx    gunns   simbus  test    tankShellT      WRITE   ECLSS_LO        TestSimObject testSimObject     thermal.capacitor.mTemperature  double  (K)     Tank shell temperature
+xxxx    gunns   simbus  test    tankShellT      READ    ECLSS_LO        TestSimObject testSimObject     fluid.tank.mShellTemperature    double  (K)     Tank shell temperature
+</pre>
+
+h3. icd_generate
+
+See _/sims/icd/icd_generate_.  This python script describes which ICD .txt files to include in the build for each sim.  See these two sections: this example builds our _SIM_simbus_example_ sim using just the _TEST_ICD.txt_ file.  This _icd_generate_ script is invoked by the _S_simbus.mk_ makefile below.
+
+<pre><code class="python">
+#########################################################################
+##     Common ICD lists can be placed here                             ##
+##     Note: please be careful when adjusting these lists, they may    ##
+##           be referenced in multiple places below                    ##
+#########################################################################
+example_icds = [
+   rdir+'/TEST_ICD.txt',
+]
+
+#########################################################################
+##     Specific calls to tools go here                                 ##
+##     Note: Developers are free to adjust the calls below to meet     ##
+##           their needs                                               ##
+#########################################################################
+#-----------------------------------------------------------------------
+# SIM_simbus_example
+icds = [
+
+] + example_icds
+icd_generate(icds, 'SIM_simbus_example')
+</code></pre>
+
+h3. simobj_to_thread_mapping.txt
+
+This file assigns sim objects or their components (i.e. GUNNS networks) to execution threads.  This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread.
+
+Although this file causes extra Trick child threads to be created, it does not assign the threads to different CPU's.  By default, Trick runs all threads on the same CPU and it takes additional set-up to change that, not covered here.
+
+h3. S_overrides.mk
+
+See _/sims/SIM_simbus_example/S_overrides.mk_.  This is a general _make_ overrides file that Trick always looks for when building a sim.  It can contain nothing, or all kinds of sim build customizations.  We include stuff to build the Sim Bus in here.
+
+The first statement defines an environment variable _ICD_HOME_ that holds the location of the folder containing your ICD .txt and _icd_generate_ files, described above.  In our example, this is at _gunns/sims/icd_:
+
+ ICD_HOME = ${GUNNS_HOME}/sims/icd
+
+The second statement defines where your Sim Bus source code is (described above).  In our example, since we're using the _icd-tools_ git repository, we point to it:
+
+ SIMBUS_HOME ?= ${HOME}/repos/icd-tools
+
+The rest of this makefile invokes the _S_simbus.mk_ makefile (described below) and sets up some Trick include paths that the Sim Bus build needs.
+
+h3. S_simbus.mk
+
+See _/sims/SIM_simbus_example/S_simbus.mk_.  This makefile actually controls how the Sim Bus is made, the various _make_ targets, etc., using the defined _ICD_HOME_ and _SIMBUS_HOME_ environment variables from _S_overrides.mk_.
+
+h3. Test.sm
+
+See _/sims/S_modules/Test.sm_.  We call these "Sim Object" or ".sm" files, and they define a sim object class.  This is where we ensure that we execute the networks in the same threads that we defined for the sim bus in the _simobj_to_thread_mapping.txt_ file above.
+
+The sim object class constructor has arguments to pass in the thread ID's for each separate thread being used by the sim object and its components (networks), and passes these to Trick when setting up the Trick run jobs.
+
+h3. S_define
+
+See _/sims/SIM_simbus_example/S_define_.  The S_define does two important things related to our use of the sim bus.
+
+First, we include the built Sim Bus and thread definition code into our sim:
+
+<pre>
+// Needed for sim bus multithreading
+#include "../S_modules/ChildThreadHandler.sm"
+#include "thread_safe_bus/thread_map.sm"
+
+// Simbus sim object
+#include "thread_safe_bus/simbus_simobj.sm"
+</pre>
+
+Building the Sim Bus puts all of its generated code into the sim's _thread_safe_bus/_ folder (the folder is generated too if it doesn't already exist).
+
+Secondly, we instantiate the model sim object with arguments for its needed thread ID's:
+
+<pre>
+// Test sim object.
+#include "../S_modules/Test.sm"
+TestSimObject testSimObject(CTH.getThreadId(gtestSimObject_fluid_Thread),
+                            CTH.getThreadId(gtestSimObject_basic_Thread),
+                            CTH.getThreadId(gtestSimObject_thermal_Thread));
+</pre>
+
+
+h2. Auto-Generated Files in _SIM_ Folder
+
+These are files that are generated into the SIM_ folder during the Sim Bus build process:
+
+h3. alloc_simbus.out
+
+This is a report output by the build process.  It will report success or error messages that may help in troubleshooting.
+
+h3. icd_files.out
+
+Same thing as as alloc_simbus.out, above.  For a successful build, these will look pretty close to identical.  For build errors, these files may give status on different areas of the build.
+
+h2. Auto-Generated Files in _thread_safe_bus_ Folder
+
+The Sim Bus build process creates a _thread_safe_bus_ folder in the SIM_ folder.  These are some of the files created in here:
+
+h3. thread_map.sm
+
+This file is important because it defines the global string names for the thread ID's that are use as arguments in the sim object constructors (see S_define above).  It is included in the sim's S_define file.  Note that it has a ".sm" file extension but it's not really a true sim object.
+
+The format of the string names is always: _g<object name from simobj_to_thread_mapping.txt>_Thread_.  The "g" stands for "global".
+
+<pre><code class="cpp">
+%{
+// Bind global simobject thread variables to logical thread names.
+std::string gtestSimObject_fluid_Thread = "FLUID_THREAD";
+std::string gtestSimObject_basic_Thread = "ELECT_THREAD";
+std::string gtestSimObject_thermal_Thread = "THERMAL_THREAD";
+%}
+</code></pre>
+
+h3. simbus_simobj.sm
+
+This is the real meat of the Sim Bus -- the sim objects and related classes that actually move the data around in run-time.  It is included in the sim's _S_define_ file.

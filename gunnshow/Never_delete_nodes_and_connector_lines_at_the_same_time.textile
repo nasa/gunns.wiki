@@ -1,0 +1,25 @@
+h1. Never delete nodes and connector lines at the same time
+
+When deleting one or more nodes, do not select any connector lines for the same delete action.  When you do this, GunnShow doesn't update the network's Node Count to reflect the less number of nodes remaining in the network; thereafter new nodes added to the network get the wrong node number and the network's Node Count remains incorrect.
+
+We have a bug report #320 on this and it might get fixed someday.
+
+Here's an illustration of what goes wrong.  Here I want to delete Node 5, the potential source link and Ground node attached to it.  I select all of the objects by dragging a selection box around it, now the nodes, link, and the connector lines are all selected.  Also node the good Node Count = 7 (highlighted in yellow):
+
+p=. !images/GunnShow_Wiki_Pitfall_Node_Connector.PNG!
+
+Then I hit the Delete key, and look what happened, the selected objects are gone, but the Node Count didn't update!  There should be 6 nodes in the network now, not 7:
+
+p=. !images/GunnShow_Wiki_Pitfall_Node_Connector_2.PNG!
+
+h2. Workarounds:
+
+* When you need to delete multiple nodes, manually Cntl-click on them individually to add them to your selection before hitting the Delete key or Cntl-X.
+* Whenever you delete nodes, always check the network's Node Count (visible under the GunnShow tab) decremented by the number of nodes you deleted.  If it didn't update properly, then you should exit out of Visio, re-open the drawing and try again.  Avoid getting into this situation.
+* If you save the drawing with a bad network Node Count, then you can fix the Count by closing & re-opening the drawing.
+
+Below we illustrate the correct way to perform the example above.  Here, I Cntl-clicked the individual nodes and links I want to delete, so that the connector lines didn't get selected.  Then when I delete them, the Node Count decremented as expected.  Note how the connector lines are also deleted even though I didn't select them:
+
+p=. !images/GunnShow_Wiki_Pitfall_Node_Connector_3.PNG!
+
+p=. !images/GunnShow_Wiki_Pitfall_Node_Connector_4.PNG!

@@ -1,0 +1,34 @@
+!gunnshow/docs/shapes/GunnsDrawLinkPorts.png!
+
+h2. Background
+
+Link Ports are customized Draw.io lines that are used to connect GUNNS links to nodes.  A single link port line always connects between exactly one node and one link.  The port number, or label on the line, indicates which of the link's ports is being connected to the node.
+
+h2. How To Use In GunnsDraw
+
+h3. Rules
+
+* Only use numerical labels &gt;=0 for the port number, as it must coincide with the valid port number range of the attached link.
+* You can make connections between nodes and links by non-Link Port lines, like a normal Draw.io line, but these are ignored by the network export scripts.  This can sometimes be useful to show a symbolic relationship between the node & links when there is no actual port connection.
+* You can attach Link Ports to anywhere in the node and link shapes.  However we recommend connecting to the connection points on the shapes, for clarity.
+* Note that only the Link Port's numerical label determines which port of the link it is connected to, and not where on the link it is connected.  Some links have graphics in their shapes that imply a certain port number at one end.  For instance, the [[GunnsBasicPotential]] implies that Port 1 is connected at the '+' end, but GunnsDraw does not require this.  You could connect the port 0 to the '+' end of that shape, which may lead to confusion.
+** All links have a *Ports:* field in their shape data, visible by right-clicking the link and selecting *Edit Data...*.  The *Ports:* field gives hints as to what connection each port number is for.
+** Try to avoid confusion by flipping or rotating the link shape as needed to make Link Port connections at clearly implied connection points on the link, when appropriate.
+
+See the [[connection patterns tutorial|Intro_Course_4_3_7#intro-course-437-connection-patterns]] for more information about the mechanics of making these Link Port connections.
+
+h3. Configuration Data Parameters:
+
+None.
+
+h3. Input Data Parameters:
+
+None.
+
+h2. Common Problems
+
+* N/A.
+
+h2. References
+
+* N/A

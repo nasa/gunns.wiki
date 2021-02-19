@@ -1,0 +1,25 @@
+h1. Training Courses
+
+h2. GUNNS Intro Course
+
+This is an introductory course for new GUNNS users. It explains what GUNNS is, what we use it for, how to get set up to use it, and how to get started building simple networks in a Trick sim.
+
+[[Link to web-based course: GUNNS Intro Course|Intro_Course_Start]]
+
+h2. GUNNS Fluid Aspect Course
+
+The fluid aspect is perhaps the most complicated and difficult to use.  This follow-on course helps developers get the most out of the fluid aspect and avoid the more common mistakes and pitfalls.
+
+[[Link to web-based course: GUNNS Fluid Aspect Course|Fluid_Aspect_Course_Start]]
+
+h2. GUNNS Electrical Aspect Course
+
+TBD
+
+h2. GUNNS Thermal Aspect Course
+
+TBD
+
+h2. GUNNS Customization Course
+
+TBD

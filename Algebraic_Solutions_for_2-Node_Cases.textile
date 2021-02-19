@@ -1,0 +1,48 @@
+{{toc}}
+
+h1. Algebraic Solutions for 2-Node Cases
+
+We can solve for 2-node cases by hand.  Some cases and their solutions are given here.  These can be useful for understanding how GUNNS effects behave, such as capacitance, conductance, etc.  We won't give all the algebra, but it can all be derived by building the [A]{p} = {w} system of equations and solving for {p} by hand.
+
+h2. 1. Two Capacitive Nodes with a Conductance Between
+
+Here we have two nodes given capacitance _C ~1~_ and _C ~2~_, respectively, connected by a conductor with admittance _A_:
+
+p=. !images/Gunns_Wiki_Algebraic_Solution_1.PNG!
+
+h2. 2. Two Capacitive Nodes with a Conductance Between and an External Flow Source
+
+This is same as Case 1 but we add a flow source _F_ onto Node 2.
+
+p=. !images/Gunns_Wiki_Algebraic_Solution_2.PNG!
+
+h2. 3. Two Capacitive Nodes with a Conductance Between and an External Potential Source
+
+This is the same as Case 2 but we've replaced the flow source with a potential source with admittance _A ~e~_ and source potential _P ~e~_.
+
+p=. !images/Gunns_Wiki_Algebraic_Solution_3.PNG!
+
+h2. 4. Two Capacitive Nodes with a Potential Source Between
+
+This is the same as Case 1 except we've replaced the conductor with a potential source with admittance _A_ and source potential _P_.
+
+p=. !images/Gunns_Wiki_Algebraic_Solution_4.PNG!
+
+h2. 5. A Capacitive and a Non-Capacitive Node with a Conductance Between
+
+This is the same as Case 1 except Node 2 is non-capacitive.  This is a trivial case: no matter what the starting potentials _P ~1,0~_ and _P ~2,0~_ are, since Node 2 has no capacitance, it cannot receive any flow from Node 1, there is no flow through _A_, Node 1 keeps the same quantity and therefore potential, and the Node 2 potential is always equal to Node 1.
+
+p=. !images/Gunns_Wiki_Algebraic_Solution_5.PNG!
+
+h2. 6. A Capacitive and a Non-Capacitive Node with a Conductance Between and an External Flow Source on the Non-Capacitive Node
+
+This is the same as Case 2 except Node 2 is non-capacitive.  Note the solution for _P ~2~_: it clearly shows the behavior of a conductor, i.e. _V = IR_, where _R = 1/A_, _I = F_, _V = dP = P ~2~ - P ~1~_.
+
+p=. !images/Gunns_Wiki_Algebraic_Solution_6.PNG!
+
+h2. 7. A Capacitive and a Non-Capacitive Node with a Conductance Between and an External Potential Source on the Non-Capacitive Node
+
+This is the same as Case 3 except Node 2 is non-capacitive.
+
+p=. !images/Gunns_Wiki_Algebraic_Solution_7.PNG!
+

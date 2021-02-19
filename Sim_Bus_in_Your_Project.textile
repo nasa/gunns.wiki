@@ -1,0 +1,205 @@
+{{>toc}}
+
+h1. Sim Bus in Your Project
+
+You can use a similar approach to the _SIM_simbus_example_ sim, described in [[Example_Sim_Bus_Setup]], in your projects.  You can copy and re-use most of these files out of _gunns/_ into your own projects, with a little modification.  Once you get it set up and working on your project, adding new interfaces becomes very easy.  
+
+First of all, remember that your sim folder should not be inside of _gunns/_ but rather in a more project-specific location.  In general, you should not put any project-specific files inside _gunns/_.  This leaves your _gunns/_ repo uncluttered and only containing our official GUNNS release stuff.
+
+The following lists the files you need in your project to use the sim bus, and how to modify the example files from _gunns/_:
+
+h2. Sim Bus Source Repository _(SIMBUS_HOME)_
+
+The first thing you need is access to the Sim Bus source code.  We have multiple versions in separate _svn_ and _git_ repositories in the Trick Lab.  Our example sim uses the version in the _icd-tools_ git repository.  You can clone it at _gitolite@tricklab.jsc.nasa.gov:icd-tools.git_.  It also exists in the _nexsys_common_ svn repository at _https://tricklab.jsc.nasa.gov/svn/repos/nexsys_common/trunk_, and then inside _nexsys_common/models/subsystems/SimBus/_.  These versions are normally identical, and either one will suffice for our use with GUNNS.  Use the one that is most convenient for you.
+
+Inside these repositories is the Sim Bus code used to generate the Sim Bus in your sim.  It's mostly python code.  The most important file we use is _src/icdgen.py_.
+
+When you have access to this code, you'll assign the folder to the _SIMBUS_HOME_ system variable in the S_overides.mk script below.
+
+h2. In Your _ICD_HOME_ Folder:
+
+Your project should have some folder to contain the following files.  The folder can have any name and be anywhere you want.  In ER, we usually keep it in a project-specific _models/_ or _sims/_ folder.  In the GUNNS Sim Bus example sim, this is at _gunns/sims/icd/_.  This folder is assigned to the system variable _ICD_HOME_ in your sim's _S_overrides.mk_ file, described below.
+
+h3. ICD Files
+
+These define all the variable-to-variable transfers (reads & writes) that your sim bus will do.  [[Here is an example|example_sim_bus_setup#test_icdtxt]] of what they look like.
+
+Here is a brief rundown of the most important rules to follow in these files:
+
+* The columns are tab-delimited, which exactly one tab between columns.  The SIM_OBJECT column is tricky -- it is actually 2 fields separated by a *space*: the sim object type followed by the sim object instance name.
+* Each SYS/BUS/SUBSYS/VAR NAME should only have one WRITE to it, and any number of READS.  Sim Bus allows one-to-one and one-to-many communication, but not many-to-one.
+* Each READ target (SIM_VAR_NAME) must never have more than one READ to it.
+* The reads and writes happen at the value in the RATE column (usually #DEFINED in the sims's S_define file).  This rate should match the rate at which the model updates.  See the _Test.sm_ sim object below.
+* The WRITE to READ terms must have the same TYPE (double to double, int to int, etc).
+* The units (K) are important because the Sim Bus will automatically convert units for you if it recognizes the conversion.  Only some conversions are recognized.  To skip units conversions, you can specify (--) for the unit type, and the units here don't have to match the units in the variable's Trick declaration in your model code.
+* The WRITE and READ lines for a single data transfer don't have to reside in the same .txt file.  You can make as many of these files as you like, but we recommend organizing them in some sensible way.
+
+h3. icd_generate
+
+See these two sections: you should modify these to create lists of your ICD files (above) and include them and different combinations of them in each sim.  This script can service multiple SIM_ folders, with a separate _icd_generate(<icd list>, <sim_name>)_ command for each.  This example builds your _SIM_your_sim_ using 3 ICD files from this same folder.
+
+This is a python language script.  Feel free to deviate from this code if you'd like to do it another way.
+
+<pre><code class="python">
+#########################################################################
+##     Common ICD lists can be placed here                             ##
+##     Note: please be careful when adjusting these lists, they may    ##
+##           be referenced in multiple places below                    ##
+#########################################################################
+your_icds = [
+   rdir+'/YOUR_ICD_1.txt',
+   rdir+'/YOUR_ICD_2.txt',
+   rdir+'/YOUR_ICD_3.txt',
+]
+
+#########################################################################
+##     Specific calls to tools go here                                 ##
+##     Note: Developers are free to adjust the calls below to meet     ##
+##           their needs                                               ##
+#########################################################################
+#-----------------------------------------------------------------------
+# SIM_your_sim
+icds = [
+
+] + your_icds
+icd_generate(icds, 'SIM_your_sim')
+</code></pre>
+
+h3. simobj_to_thread_mapping.txt
+
+You must have this file in your _ICD_HOME_ folder.  This file assigns sim objects or their components (i.e. GUNNS networks) to execution threads. This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread.  Below is an example of what it looks like.  We recommend copying the _gunns/_ example and modifying it for your project.  
+
+<pre>
+FLUID_THREAD     testSimObject_fluid
+ELECT_THREAD     testSimObject_basic
+THERMAL_THREAD   testSimObject_thermal
+</pre>
+
+* Each row in the file assigns one object to a thread name, and the format is <thread name> <object name>, separated by white space.  The object is an actual instance name, not a type.  The object can be a sim object, or a sub-component, with an underscore "_" character replacing a period "." to represent parent.child relationships.  In this example, _fluid_, _basic_, and _thermal_ are all names of network instances within the _testSimObject_ sim object instance.  Thus we have assigned the 3 networks in _testSimObject_ all to their own threads.
+* Multiple objects can be assigned to the same thread.  Just give them a new row with the same <thread name>.  You can put any object in any thread that you want.  However...
+* All objects in the same thread must have the same execution rate, or simbus will complain in H&S.  This is controlled in the Sim Object .sm file, described below.
+* Order of the rows doesn't matter.
+* MAIN_THREAD is the name of the Trick sim's main thread, and is always present in the sim.  You can add your objects to that thread if you want; however we recommend making your own thread(s) to put your models in, to ensure proper syncing between the simbus and your models at their respective execution rates.
+
+Note that this file does not assign threads to different CPU's.  By default, Trick runs all threads on the same CPU and it takes additional set-up to change that, not covered here.
+
+h2. Your Sim Object .sm Files:
+
+Any sim object that contains models that have Sim Bus interfaces must assign those models' Trick run jobs to the proper thread.  This ensures that your networks execute in the same threads that you defined for the sim bus in your _simobj_to_thread_mapping.txt_ file above.  
+
+We provide an example code pattern that does this in _gunns/sims/S_modules/Test.sm_.  We recommend using the same pattern in your sim objects.  Here are the sections of the .sm that you need to modify for your project:
+
+First, the sim object class has an int attribute to hold the thread ID for each separate thread being used by the sim object and its components (networks):
+
+<pre><code class="cpp">
+class TestSimObject: public Trick::SimObject
+{
+    public:
+        int                  threadIdFluid;        /**< (--) Thread ID for the fluid network */
+        int                  threadIdBasic;        /**< (--) Thread ID for the basic network */
+        int                  threadIdThermal;      /**< (--) Thread ID for the thermal network */
+    .
+    .
+    .
+</code></pre>
+
+Then we pass the thread ID's as arguments to the sim object class constructor and store these values in the class attributes:
+
+<pre><code class="cpp">
+        TestSimObject(int thread_id_fluid   = 0,
+                      int thread_id_basic   = 0,
+                      int thread_id_thermal = 0)
+            :
+            threadIdFluid(thread_id_fluid),
+            threadIdBasic(thread_id_basic),
+            threadIdThermal(thread_id_thermal),
+    .
+    .
+    .
+</code></pre>
+
+Finally, the networks are executed in their assigned threads with the "C<thread ID>" syntax in the Trick run jobs:
+
+<pre><code class="cpp">
+            CthreadIdFluid   (ECLSS_LO, "scheduled") fluid.update(ECLSS_LO);
+            CthreadIdBasic   (ECLSS_LO, "scheduled") basic.update(ECLSS_LO);
+            CthreadIdThermal (ECLSS_LO, "scheduled") thermal.update(ECLSS_LO);
+        }
+    .
+    .
+    .
+</code></pre>
+
+h2. In your SIM_ Folder:
+
+h3. S_overrides.mk
+
+Copy this file over from _/gunns/sims/SIM_simbus_example/S_overrides.mk_ and modify it like so:
+
+The first statement defines a system variable _ICD_HOME_ that holds the location of the folder containing your _ICD.txt_, _icd_generate_, and _simobj_to_thread_mapping.txt_ files (described above).  In our example, this is at _gunns/sims/icd_, but you want to modify this to your folder's path.  For example:
+
+<pre>
+# You should modify this to point to the folder containing your sim bus ICD .txt files
+# and icd_generate file:
+ICD_HOME = ${YOUR_PROJECT_HOME}/models/icd
+</pre>
+
+The second statement defines an system variable SIMBUS_HOME that holds the locations of the folder where your Sim Bus source code is (described above).  In our example, we point to ${HOME}/repos/icd-tools, but you want to modify this to your folder's path.  For example:
+
+<pre>
+# You should modify this to point to your Sim Bus source code location:
+SIMBUS_HOME ?= ${YOUR_PROJECT_HOME}/external_repos/icd-tools
+</pre>
+
+The third statements add the parent folder containing the SIM_ folder to the relevant Trick include paths.  This is needed for the simbus to compile.  Modify this as necessary:
+
+<pre>
+# You should modify this to point to the SIM_ folder's parent folder as necessary.
+# This is the folder containing the SIM_ folder that this file resides in.
+# The thread_safe_bus/simbus_simobj.sm requires that the parent folder
+# be in the Trick include paths.
+TRICK_CFLAGS   += -I${GUNNS_HOME}/sims
+TRICK_CXXFLAGS += -I${GUNNS_HOME}/sims
+</pre>
+
+
+h3. S_simbus.mk
+
+You shouldn't have to modify this file -- just copy it over from _gunns/sims/SIM_simbus_example/S_simbus.mk_.
+
+h3. S_define
+
+Here's where you instantiate the Sim Bus and your sim objects.  The example in _gunns/sims/SIM_simbus_example/S_define_ is good to copy from and modify to work in your project.
+
+The S_define does two important things related to our use of the sim bus.
+
+First, you include the built Sim Bus and thread definition code into your sim.  You want to keep this section intact:
+
+<pre>
+// Needed for sim bus multithreading
+#include "../S_modules/ChildThreadHandler.sm"
+#include "thread_safe_bus/thread_map.sm"
+
+// Simbus sim object
+#include "thread_safe_bus/simbus_simobj.sm"
+</pre>
+
+Secondly, you instantiate your model sim objects with arguments for their needed thread ID's, like below.  You'll modify this to instantiate your sim objects with their needed threading arguments:
+
+<pre>
+// Model sim objects.
+#include "../S_modules/YourSimObject.sm"
+YourSimObject yourSimObject(CTH.getThreadId(gyourSimObject_yourNetwork1_Thread),
+                            CTH.getThreadId(gtestSimObject_yourNetwork2_Thread),
+                            .
+                            .
+                            .);
+</pre>
+
+Note the _CTH.getThreadId(gyourSimObject_..._Thread)_ calls -- CTH is the Child Thread Handler defined in the ChildThreadHandler.sm, and the _gyourSimObject_..._Thread_ arguments are global strings corresponding to your thread-object assingments in _simobj_to_thread_mapping.txt_ above.
+
+These strings are defined in _thread_safe_bus/thread_map.sm_, which is generated when you build the sim bus.  But since _thread_map.sm_ isn't generated until you build, how can you know what these string names are to put in your S_define before you build?  Easy: the format of the string names is always: _g<object name from simobj_to_thread_mapping.txt>_Thread_.
+
+h2. Making and Cleaning
+
+Now that all your files are ready to go, it's time to build!  The Sim Bus is automatically built along with the sim when you do Trick's normal _$ CP_ command to build the sim.  Whenever changing any of your Sim Bus interfaces in the _ICD_HOME_ files, it is a good idea to do a _$ make clean;_ or _$ make spotless;_ command before _$ CP_.  Additionally, you can do a _$ make clean_icd;_ to clear out all of the built Sim Bus stuff in the _thread_safe_bus_ folder.

@@ -1,0 +1,90 @@
+h1. Intro Course 2.1: Hydraulic-Electric-Thermal Analogy
+
+This section reviews some physical principles and how they are analogous to each other.
+
+The idea of the "Hydraulic-Electric":https://en.wikipedia.org/wiki/Hydraulic_analogy analogy has been around for a long time.  Real scientists may look down on it, but it is very useful for our purposes.
+
+There are many physical concepts and mathematical relationships that are analogous between fluid mechanics and electricity, and to a lesser extent, thermodynamics.  We take advantage of this to re-use a lot of the same maths for all 3 aspects.  This is what allows GUNNS to be used for all aspects.
+
+h2. Potential, Conductance and Flow
+
+The most important analogy to understand is that of the relationships between Potential, Conductance and Flow.  In electrical terms, this is represented by "Ohm's Law":https://en.wikipedia.org/wiki/Ohm%27s_law:
+
+p=. I = G&middot;&Delta;V
+
+where _I_ is the electrical current through an electrically conductive path, _&Delta;V_ is the voltage across the conductor (the _difference in electrical potential_), and _G_ is the conductance (inverse of resistance), a property of the physical material and its geometry.
+
+This is analogous to the thermal form, which is "Newton's Law of Cooling":https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling:
+
+p=. Q = k&middot;&Delta;T
+
+where _Q_ is heat flux through a thermal conductive path, _&Delta;T_ is the difference in temperature across the conductor (the _difference in thermal potential_), and _k_ is the heat transfer coefficient of the path, which is really its conductance.
+
+This is analogous to the fluid form, which is a _linearization_ of a desired fluid flow equation, such as "Bernoulli's Equation":https://en.wikipedia.org/wiki/Bernoulli%27s_principle:
+
+p=. &#7745; = A&middot;&Delta;p
+
+where _&#7745;_ ("m dot") is the mass flow rate through a fluid conductive path (i.e. a pipe), _&Delta;p_ is the difference in pressure across the conductor (the _difference in fluid potential_), and _A_ is roughly the cross-sectional area of the pipe. The analogy is less than perfect in the fluid case: _A_ is really a function of much more, like length, obstructions, wall roughness and fluid properties, and most flow regimes are best modelled with a non-linear function which we must linearize (more on that [[here|Fluid_Linearization]]). These make the fluid aspect fundamentally more complicated than electrical and thermal, but this still works well enough for us.
+
+Note the similarities in concepts between all 3 aspects:
+
+|_.Analogous Concept |_.Fluid Aspect |_.Electrical Aspect |_.Thermal Aspect |
+| "Potential" | Pressure | Voltage | Temperature |
+| "Flow" | Mass Flow | Current | Heat Flux |
+| "Conductance" | Area (roughly) | Inverse of resistance | Heat transfer coefficient |
+
+We generalize this as the "Conductance Effect":
+
+p=. w = G&middot;&Delta;p
+
+where _w_ is "flux" (generic flow), _G_ is generic conductance, and _p_ is generic potential.  More details on the [[conductance effect here.|Conductance]]
+
+h2. Quantity and Capacitance
+
+In all 3 aspects, what is physically flowing through the conductor?
+
+* Fluid: molecules. In a fluid state (gas, liquid, plasma, etc.)
+* Electrical: charge. Strictly speaking for positive current, positive charge carriers going in the opposite direction of electrons
+* Thermal: heat (energy).
+
+In all 3 aspects, there is a similar relationship between the change of quantity in a volume of space or material and the change in that volume's _potential_.
+
+"Electrical capacitance":https://en.wikipedia.org/wiki/Capacitance gives the change in electrical potential due to current as:
+
+p=. I = C &middot; &delta;v/&delta;t
+
+where _I_ is the electrical current into the space, _C_ is the capacitance, and _&delta;v/&delta;t_ is the change in voltage (potential) per unit time.
+
+[[Fluid capacitance|Fluid_Capacitance]] derives from the fluid's "equation of state":https://en.wikipedia.org/wiki/Equation_of_state, which is the relationship between density and pressure of the fluid.  GUNNS may sometimes use a linear equation of state (i.e. the "ideal gas law":https://en.wikipedia.org/wiki/Ideal_gas_law) or a non-linear state for liquids and non-ideal gasses.  Regardless, GUNNS expresses the _change_ in density to the _change_ in pressure with a similar linear relationship as above, and then resolves any errors this linearization causes between the new quantity and the equation of state later.  More on [[fluid capacitance here|Fluid_Capacitance]].
+
+p=. &#7745; = C &middot; &delta;p/&delta;t
+
+Thermal capacitance, or "heat capacity":https://en.wikipedia.org/wiki/Heat_capacity, is a property of a lump mass of material that is assumed to have uniform temperature and specific heat.  The relationship between the lump mass's change in temperature to change in heat is:
+
+p=. Q = C &middot; &delta;T/&delta;t
+
+where Q is the heat flux (power) into the mass.
+
+Note the similarities in concepts between all 3 aspects:
+
+|_.Analogous Concept |_.Fluid Aspect |_.Electrical Aspect |_.Thermal Aspect |
+| "Quantity" | Molecules | Charge | Heat (energy) |
+| "Capacitance" | Fluid capacitance (n&middot;&beta;)| Electrical capacitance | Heat capacity (m&middot;C ~p~ ) |
+
+We generalize this as the "Capacitance Effect":
+
+p=. w = C &middot; &delta;p/&delta;t
+
+where _w_ is "flux" (generic flow), _C_ is generic capacitance, and _p_ is generic potential.  More details on the [[capacitance effect here.|Capacitance]]
+
+h2. Others
+
+There are other less perfect analogs between physical parameters & effects that are still somewhat useful.  Some of these are implemented or partially implemented in GUNNS, others are not.  We won't go into details, but here are a few ideas:
+
+|_.Analogous Concept |_.Fluid Aspect |_.Electrical Aspect |_.Thermal Aspect |
+| "Power" | P = Q&middot;&Delta;p | P = I&middot;V | P = Q (heat flux _is_ power) |
+| "Inductance" | Inertia | Internal inductance | none? |
+| "External Field" | Gravity or body acceleration | Magnetic field | none? |
+| "Ground" | perfect vacuum | electrical ground | absolute zero |
+
+[[Previous Page|Intro_Course_Start]] / [[Next Page|Intro_Course_2_2]]

@@ -1,0 +1,10 @@
+h1. Fluid Aspect Course 2.2.6: Other Properties
+
+Other fluid properties that GUNNS models are listed below.  You don't need to worry about these.
+
+* *Dynamic Viscosity*: units of (Pa*s)
+* *Thermal Conductivity*: units of (W/m/K)
+* *Prandtl Number*: unitless
+* *Adiabatic Index*: unitless.  Also called ratio of specific heats _(Cp/Cv)_ or "gamma" _&gamma;_.
+
+[[Previous Page|Fluid_Aspect_Course_2_2_5]] / [[Next Page|Fluid_Aspect_Course_2_2_7]]

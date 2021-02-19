@@ -1,0 +1,11 @@
+h1. Intro Course 3.2.2: GunnShow New User Setup
+
+The first time you use GunnShow, there is some internal GunnShow setup you need to configure:
+
+* First, make sure you have a _gunns/_ repo clone somewhere in your $HOME Linux file space that you can access from your H:\ drive in Windows.
+** In _gunns/_ you should also have completed setting up its submodules like _gunnshow/_ and _ms-utils/_.  Help on that setup [[here.|getting_started#clone-git-repositories-or]]
+* In _rd1_, open MS Visio.
+* In the GunnShow tab, select Create Network > Electrical.  This will fill in the GunnShow menu with more options.
+* Next, follow the steps in [[GunnShow: First Time Visio Setup: Configure Paths|first_time_visio_setup#configure_paths]].  First you will select GunnShow > Edit Settings, then enter your Path Variables as described.
+
+[[Previous Page|Intro_Course_3_2_1]] / [[Next Page|Intro_Course_Start]]

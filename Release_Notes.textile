@@ -1,0 +1,243 @@
+h2. v19.1
+
+Released on 6/4/2020.
+
+Here is a summary of the changes in this release:
+
+* Networks of type aspects/thermal/network/ThermalNetwork can now be used in super-networks.
+* Fixes and improvements to GunnsElectConverter, GunnsElectPvArray and GunnsElectPvRegShunt for improved network convergence during degraded solar arrays or low light.
+* Various minor fixes to electrical aspect links and GunnsDraw super-network export scripts.
+
+Release Notes:
+
+* From #124, all drawings containing GunnsElectConverterInput must be re-exported via the GunnsDraw netexport.py script.  A new configuration data term was added to the Converter Input shape for the optional input current sensor.  The drawing re-export is required to update the converter link's configuration data terms to be in the new correct order.
+* From #126, all super-network drawings should be re-exported to correct a flaw in the exported Trick input file.
+* From #133, ThermalNetwork objects should now be given their instance name in their constructor call.  They can still be given their name in the initialize method call, for backward-compatiblity.
+
+Issues closed in this release:
+
+#107, #117, #123, #124, #125, #127, #128, #129, #130, #131, #132, #133
+
+Issues with partial implementation in this release:
+
+#126
+
+h2. v19.0
+
+Released on 1/13/2020.
+
+Here is a summary of the changes in this release:
+
+* [[GunnsDraw|GunnsDraw_Wiki_Start]], which is the Draw.io-based replacement to GunnShow & Visio.
+** Includes migrations script to convert legacy GunnsShow drawings to GunnsDraw.
+* Redesigned fluid transport in all fluid links to eliminate [[mass & energy conservation errors|Errors_in_fluid_Conservation]] due to the mass overflow limitation in most cases.
+** This will have a big re-design impact on any user's custom fluid links.
+* A new [[distributed simulation fluid interface|GunnsFluidDistributedIf]] link, allowing stability in more tightly-coupled, high-latency interfaces.
+* A new [[electrical short-circuit link|GunnsElectShort]] and utility model for inclusion in other links.
+* New [[input|GunnsElectConverterInput]] and [[output|GunnsElectConverterOutput]] links for an improved electrical converter model, allowing faster network solve times, less command-response latency, and more flexibility in network arrangement than the old model.
+* GunnShow is not included in this release.
+** We are retaining our GunnShow GitLab repository for legacy users to help them with migration to GunnsDraw.
+** GunnShow will no longer be supported.
+* Many utilities in gunns/ms-utils/ that GUNNS never uses or tests are being deleted.  If these are needed in the future, they can be restored from prior releases of GUNNS that included them.
+* New heat exchanger links with improved fidelity.
+* Remove the dependency on sqlite.  This will remove the sqlite option from the Health & Status system.
+* Adding an example space vehicle simulation with example networks of all aspects.
+
+Issues closed in this release:
+
+#76, #78, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #96, #97, #98, #99, #100, #101, #102, #103, #105, #106, #108, #110, #111, #112, #113, #114, #115, #116, #118, #119, #121, #122
+
+Issues with partial implementation in this release:
+#94
+
+Release notes:
+
+* From #121, there is a refactoring impact on legacy networks that used SwitchElect links.  Their config & input data contained SwitchConfigData and SwitchInputData; these must be changed to GunnsElectSwitchUtilConfigData and GunnsElectSwitchUtilInputData in the drawing and the network re-exported.
+
+h2. v17.2
+
+Released on 10/22/2018.
+
+Here is a summary of the changes in this release:
+
+* GUNNS & [[ROSES]] - support for solving large networks on the GPU for speed
+* New and improved solar array and solar array regulator links
+** [[GunnsElectPvArray]], [[GunnsElectPvRegConv]], [[GunnsElectPvRegShunt]]
+** Note that the [[GunnsElectPvString]] link added in v17.1 has changed to a sub-component of GunnsElectPvArray and is longer a separate link.
+* Generic trip logic model for electrical links
+* New [[analog sensor wrapper|GunnsSensorAnalogWrapper]] spotter
+* A new & improved [[multiple-compounds fluid absorber|GunnsFluidMultiAdsorber]] link
+* New [[liquid pool evaporation|GunnsFluidEvaporation]] link
+* A new & improved [[fire source|GunnsFluidFireSource]] link
+* An optional non-mixing band is added to to the [[3-way valve|GunnsFluid3WayValve]] link
+
+Issues closed in this release:
+
+#29, #39, #42, #47, #60, #63, #65, #66, #67, #68, #71, #72, #73, #74, #75, #77
+
+Issues partially implementated in this release:
+#5
+
+*{color:red}NOTE:* There may be refactoring impacts to the users from issues #29, #74.  See the release notes in these pages for more details.
+
+h2. v17.1
+
+Released on 10/17/17.
+
+Here is a summary of the major changes in this release:
+
+* [[Nested|super-networks#nesting]] super-networks
+* New [[fluid type PG40|Fluid_Properties]]
+* New [[user load spotters and switch|GunnsElectUserLoadSwitch]] link
+* New [[3-way check valve|GunnsFluid3WayCheckValve]] link
+* New [[real diode|GunnsElectRealDiode]] and [[photovoltaic string|GunnsElectPvString]] links
+* Enhancements to existing pump & fan links
+* GunnShow support for [[Visio 2016 & Visual Studio 2017|Visio_2016_Notes]]
+
+Issues closed in this release:
+
+#31, #33, #34, #35, #36, #37, #38, #40, #41, #43, #44, #45, #45, #46, #49, #50, #51, #52, #53, #54, #55, #56, #57, #58, #59, #62
+ 
+Issues that have partial implementation in this release:
+None.
+
+*{color:red}NOTE:* There are refactoring impacts to the users from issues #50.  See the release notes in these pages for more details.
+
+h2. v17.0
+
+Released on 3/20/17.
+
+Here is a summary of the major changes in this release:
+
+* Migration of the central git host & issue tracker to the "ESGL GitLab":https://esgl-gitlab.jsc.nasa.gov/gunns/gunns.
+* Improved [[rocket model|GunnsFluidSimpleRocket]] fidelity with hi-fi combustion & chemical equilibrium model.
+* Generic [[gas turbine|GunnsGasTurbine]] model
+* Linux 7 & Trick 17 compatibility, including "Trick-ified" compiled libraries.
+* Consolidated and redesigned [[battery|GunnsElectBattery]] model
+* A simpler, more ideal [[pressure regulator|GunnsFluidBalancedPrv]] model
+* Generic [[gas inflatable bag/balloon|GunnsFluidBalloon]] model
+* Generic [[thermoelectric model|GunnsThermoelectricDevice]], for modeling thermoelectric generators, coolers, and thermocouples.
+* Generic [[thermal phase change battery|GunnsThermalPhaseChangeBattery]] model.
+* Thermal Desktop importing and Thermal Aspect Registry (from TS21)
+** _tinyxml_ utility has been imported directly into _ms-utils_, no longer needed as an external package
+* [[Super-Networks]]
+* New compiled libraries for unit test & Trick sims.
+* New [[dynamics aspect|Dynamics_Aspect]], with limited initial capability.
+* Trace compounds:
+** can be transported between networks in external supply/demand links,
+** Network's trace compounds configuration can be changed in the input file.
+
+Issues closed in this release:
+
+#342, #346, #10, #12, #13, #359, #360, #14, #363, #16, #1, #7, #8, #17, #18, #19, #20, #21, #22, #23, #25, #26, #30
+
+*{color:red}NOTE:* There are refactoring impacts to the users from issues #342, #14.  See the release notes in these pages for more details.
+
+Issues that have partial implementation in this release:
+
+#15
+
+There is a NASA Technology Disclosure for this release, [[more info here.|Tech_Disclosure]]
+
+h2. v14.5
+
+Released on 7/8/16.
+
+Here is a summary of the major changes in this release:
+
+* [[New link types|Link_Help_Pages]] for modeling: rocket engines, fluid & basic network flow controllers, electrical selector switch, power function resistor
+* [[New fluid type|Fluid_Properties]] GUNNS_WATER_PVT
+* Improved error checking and reporting in GunnShow
+* Improved support for [[vectors of primitives|create_new_shapes#vectors-of-primitives]] in GunnShow link shape data
+
+Issues closed in this release:
+
+#344, #345, #347, #348, #349, #351, #355, #356, #357
+
+Issues that have partial implementation in this release:
+
+#343, #350
+
+h2. v14.4
+
+Released on 4/6/16.
+
+Here is a summary of the major changes in this release:
+
+* New [[Trace_Compounds]] basic capability
+* Several new link types for modelling: thermoelectric effect, membrane absorbers, simplified phase-change flows and flow source boundary conditions
+* Heats of reaction added to chemical reactor links
+
+*{color:red}NOTE:* There are potential refactoring impacts to the users from issues #338.  See the release notes in these pages for more details.
+
+More details and release notes can be found in the comments for the issues below.
+
+Issues closed in this release:
+
+#280, #313, #329, #330, #331, #333, #334, #335, #336, #337, #338, #339, #340, #341
+
+Issues that have partial implementation in this release:
+
+#286, #287, #328
+
+h2. v14.3
+
+Released on 9/28/2015.
+
+Here is a summary of the major changes in this release:
+
+* Support for a Trick-less compiled library
+* Redesigned and improved mass overflow and non-conservation metrics for fluid networks
+* New GunnsThermalMultiPanel link
+* New fluid types NAK78 and GALDEN170
+* New GunnsFluidFlowIntegrator spotter
+* A new Sim Bus example sim
+* Cleaned out most ISS-specific links & shapes from GUNNS & GunnShow
+* New GunnsFluidHiFiOrifice and GunnsFluidHiFiValve links
+
+*{color:red}NOTE:* There are potential refactoring impacts to the users from issues #306, #314.  See the release notes in these pages for more details.
+
+More details and release notes can be found in the comments for the issues below.
+
+Issues closed in this release:
+
+#302, #303, #305, #306, #307, #308, #309, #310, #311, #312, #314, #316, #317, #318, #321, #322, #323, #324, #326
+
+Issues that have partial implementation in this release:
+
+#259, #279, #282, #286, #313, #325
+
+h2. v14.2
+
+Released on 6/19/2015.
+
+Here is a summary of the major changes in this release:
+
+* Compatibility with Trick 15.0, which is now open-source on GitHub.  We are still compatible with Trick 13.5.
+* Many new chemical compound types have been added - mainly trace compounds of interest to an ECLSS environment.
+* A few new chemical reactions have been added for modelling LiOH CO2 scrubbers.
+* New fluid liquid types HFE-7100 and Propylene Glycol 30%.
+* Increased max pressure range of real gas O2 & N2 fluids.
+* Improvements to matrix conditioning reducing fluid mass loss.
+* Improved stability filter in the solar array model.
+* The solar array model has been upgraded to work outside of Low Earth Orbit (LEO).
+* Improvements to checkpoint repeatability and portability.
+* Fixed conservation of energy in fluid convective heat transfer.
+
+*{color:red}NOTE:* There are potential refactoring impacts to the users from issues #289, #294, #298.  See the release notes in these pages for more details.
+
+More details and release notes can be found in the comments for the issues below.
+
+Issues closed in this release:
+
+#263, #276, #277, #278, #285, #288, #289, #292, #294, #295, #296, #297, #298, #301
+
+Issues that have partial implementation in this release:
+
+#274, #279, #281, #282, #286
+
+h2. v14.1
+
+Released on 1/15/2015.
+
+news#2

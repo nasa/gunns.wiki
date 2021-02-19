@@ -1,0 +1,18 @@
+h1. Fluid Aspect Course 7.3: Check Mass Overflows & Conservation
+
+If you're worried about strictly conserving mass & energy, then you want to avoid mass overflows.
+
+h3. Checking Overflow Count
+
+All nodes count how many overflow frames have occurred fro them in their _mConservationErrors.mMassOverflows_ term.
+
+Below is an example -- here all of the non-capacitive nodes are overflowing every frame:
+
+p=. !images/Gunns_Wiki_Fluid_7_3.PNG!
+
+h3. Checking Non-Conservation Error Amounts
+
+The nodes can log how much total mass, constituent mass, and energy has been gained or lost in them due to mass overflows.  This logging is disabled by default but there are several ways you can turn it on.  See [[Fluid Conservation Error Data|Fluid_Conservation_Error_Data]] for a guide.
+
+
+[[Previous Page|Fluid_Aspect_Course_7_2]] / [[Next Page|Fluid_Aspect_Course_Start]]

@@ -1,0 +1,33 @@
+h1. Fluid Aspect Course 5.1: Overview of Tuning
+
+Fluid networks usually require manual adjusting before they will flow with the correct flow rates & pressures.  That's because these 3 types of links in particular have to be manually tuned to be accurate:
+
+* Conductors.  These aren't too complicated but there are a lot of them.  Look at your network and you'll probably find that most of the links in it are conductors.
+* Regulator & Check Valves.  These are extra-complicated and tricky conductors.
+* Pumps/Fans.  These are also extra-complicated and tricky conductors, but in different ways.
+** Fortunately, systems rarely have both pumps and regulators in the same flow path, so we don't have to worry about those 2 interacting.
+
+For all 3, pressures and flows interact.  Not just in the link by itself, but also with all the other links in the flow circuit.  Adjusting one link affects the flows & pressures of all the other links, and you end up going in circles.  This can be very frustrating and time-wasting, so it's important to know how to do it properly.
+
+h2. Most Important Rules:
+
+# Reduce the variables.
+# REDUCE THE VARIABLES.
+# Tune the fluid network as much as possible *before* integrating it with any other aspects or fluid networks.
+
+h2. Tuning Steps:
+
+* reduce the variables:
+** disconnect all aspect interfaces
+** turn off thermal & mixture effects
+** replace centrifugal fans/pumps with GunnsFluidPotential
+** lock valve positions
+* conductors
+** reduce to simpler equivalent branches
+** start with x-section area or throat area, tune down from there
+* pressure-sensitive valves
+* pump/fans (constant speed)
+* thermal back in (constant boundary)
+* connect aspect and supply/demand interfaces, adjust tuning of integrated system
+
+[[Previous Page|Fluid_Aspect_Course_Start]] / [[Next Page|Fluid_Aspect_Course_5_2]]

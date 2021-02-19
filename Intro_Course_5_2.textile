@@ -1,0 +1,9 @@
+h1. Intro Course 5.2: The Trick S_define
+
+See [[Trick Sim Products: S_define|trick_sim_products#s_define]] for details on what goes into the S_define.  The major components in the S_define related to GUNNS are:
+
+* the sim objects containing the GUNNS networks
+* the Health & Status system
+* the Sim Bus
+
+[[Previous Page|Intro_Course_5_1]] / [[Next Page|Intro_Course_5_3]]

@@ -1,0 +1,12 @@
+h1. Intro Course 4.2: Create New Drawing
+
+There are a few steps to always follow when you're starting a new drawing.  This is kind of a hassle, but following all of these steps will make sure you have a clean start and will minimize problems later on:
+
+p((. 4.2.1 [[Start With the Template|Intro_Course_4_2_1]]...
+4.2.2 ...or [[Start From a Blank Drawing|Intro_Course_4_2_2]]
+4.2.3 &lt;Deleted&gt;
+4.2.4 [[Update the Network Config|Intro_Course_4_2_4]]
+
+p>. [[Next Page -->|Intro_Course_4_2_1]]
+
+[[<-- Previous Page|Intro_Course_4_1]]

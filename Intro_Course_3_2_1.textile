@@ -1,0 +1,24 @@
+h1. Intro Course 3.2.1: Windows Server Access
+
+We have a MS Windows remote desktop server that _tricklab_ users can use as a Visio farm for GunnShow.  See [[GunnShow: Internal ER Access|Internal_ER_Access]] to request an account on this server.
+
+The server is called _rd1_ and you can login to it from inside the Tricklab/EDGE/ESGL network.  From a linux shell, use this command to start the remote desktop (we suggest you make an alias for it):
+
+ $ xfreerdp -u < username > -d ndc.nasa.gov -g 1910x1146 rd1.esgl.gov
+
+where _< username >_ is your NDC account username.  You can adjust the screen resolution in the "-g 1910x1146" argument to your liking.  Depending on your Linux OS, you may use the _rdesktop_ command instead of _xfreerdp_.  The command syntax is the same.
+
+From Windows or Mac, use the Remote Desktop Connection application.
+
+When the sys admins create your rd1 account, they should have mapped a network drive to your $HOME folder in the _tricklab_ Linux filespace.  If they haven't, these steps may allow you to set it up yourself, of you can ask them to do it for you:
+* Click _Start -> Computer_
+* Click _Map network drive_
+* Select a Drive letter (we suggest H:)
+* For Folder, enter: _\\js-er-trick-samba.trick.gov\<username>_, where <username> is the name of your _tricklab_ $HOME folder.
+* Click _Finish_
+
+The result should be a new H:\ drive that points to your $HOME folder in _tricklab_.  Then you'll be able to configure GunnShow to access files in there.
+
+Contact us or the _tricklab_ system administrator for any problems with this setup.
+
+[[Previous Page|Intro_Course_Start]] / [[Next Page|Intro_Course_3_2_2]]

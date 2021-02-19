@@ -1,0 +1,29 @@
+h2. Normal Export
+
+This is similar to the legacy GunnShow workflow (detailed below for reference), except for the additional step of running the netexport.py script on the drawing.
+
+!images/GunnsDraw_Workflow_Export.png!
+
+h2. Build-Time Export
+
+The idea here is to only generate the network C++ class at build-time, so we only have to version control the drawing .xml file.  We still should do the maintenance & error-checks on the drawing .xml with the netexport.py -m option before committing it or building the sim.  The disadvantange of this workflow is that it adds the export time to the build (a few seconds per drawing at most).
+
+We have a working example for a Trick sim in _gunns/sims/SIM_example_space_vehicle_.
+
+To use this workflow in a Trick sim, copy the _gunns/sims/SIM_example_space_vehicle/S_gunnsdraw_buildtime.mk_ file into your sim folder, and then include it from your _S_overrides.mk_.  Then modify the list of drawing .xml files at the top of your _S_gunnsdraw_buildtime.mk_ file to include the drawings that you want to use this workflow for.
+
+!images/GunnsDraw_Workflow_Build-Time_Export.png!
+
+h2. GunnShow Migration
+
+!images/GunnsDraw_Workflow_Migration.png!
+
+h2. Super-Network
+
+!images/GunnsDraw_Workflow_Super-Network.png!
+
+h2. GunnShow
+
+This shows the legacy GunnShow/Visio workflow, for reference.
+
+!images/GunnsDraw_Workflow_GunnShow.png!

@@ -1,0 +1,51 @@
+h1. Fluid Capacitance
+
+h2. Derivation & Relation to Compressibility
+
+In the fluid aspect, capacitance is equal to the moles _n_ of fluid multiplied by its "compressibility":http://en.wikipedia.org/wiki/Compressibility _&beta;_, and has units of (kg*mol/kPa).  Since the node fluid quantity is generally proportional to volume, capacitance is proportional to volume, but it is not correct to say that it is equal to volume.
+
+p=. *C = n &middot; &beta;*
+
+From the definition of compressibility with respect to specific volume _&upsilon;_ and pressure _p_:
+
+p=. &beta; = -1/&upsilon; &middot; &delta;&upsilon;/&delta;p
+
+Specific volume is the inverse of density, or _&upsilon; = 1/&rho; = V/m_, so:
+
+p=. &beta; = -m/V &middot; &delta;&upsilon;/&delta;p
+
+p=. C = -n&middot;m/V &middot; &delta;&upsilon;/&delta;p
+
+Mass is related to moles by the fluid's molecular weight _MW = m/n_:
+
+p=. C = m ^2^/(MW&middot;V) &middot; &delta;&upsilon;/&delta;p
+
+p=. C = m ^2^/(MW&middot;V) &middot; &delta;&upsilon;/&delta;m &middot; &delta;m/&delta;p
+
+p=. C = m ^2^/(MW&middot;V) &middot; &delta;(V/m)/&delta;m &middot; &delta;m/&delta;p
+
+We assume volume _V_ is constant for this definition.  Volume in a node is not always constant, but when it changes, that is handled elsewhere in GUNNS so we don't factor it in our capacitance.  Thus volume cancels out of the above, so:
+
+p=. C = m ^2^/MW &middot; &delta;(1/m)/&delta;m &middot; &delta;m/&delta;p
+
+p=. C = m ^2^/MW &middot; m ^-2^ &middot; &delta;m/&delta;p
+
+p=. C = 1/MW &middot; &delta;m/&delta;p
+
+This matches our analogous definition of capacitance across all aspects in GUNNS: it is the change in quantity (moles) over change in potential.  Substituting density _&rho; = m/V_:
+
+p=. C = 1/MW &middot; &delta;(&rho;V)/&delta;p
+
+p=. *C = V/MW &middot; &delta;&rho;/&delta;p*
+
+This is how GUNNS computes the actual capacitance, as volume times the change in density over change in pressure, instead of working directly with the compressibility _&beta;_.  The _&delta;&rho;/&delta;p_ term is purely a function of the fluid properties and works with any type of fluid state equation, so this works for liquids and real gases as well as ideal gases.  The volume is a physical property of the capacitive device.
+
+Why do we work with fluid quantity in moles instead of mass?  The above relationship between capacitance and compressibility is just as true expressed in terms of mass as with moles:
+
+p=. C = m &middot; &beta; = V &middot; &delta;&rho;/&delta;p
+
+But GUNNS works with moles instead of mass.  See [[Molar_Quantity_and_Flows]] for the reason why.
+
+h2. See Also
+
+[[Capacitance]]

@@ -1,0 +1,23 @@
+h1. Intro Course 2.6: Run Sequence
+
+This describes the sequence of events when a network is propagated in time.  This only details the [[Major Step|glossary#major-step]] performed in a linear network.  Non-linear networks and their [[Minor Step|glossary#minor-step]] loop is an advanced topic.
+
+* Sim Bus inputs are read into the Network's contained objects (usually just Links & Spotters) from the Sim Bus.
+
+* The Network's update method is called by the Trick "scheduled" job:
+** The Network loops over all Spotters and calls their _stepPreSolver_ method.  This allows Spotters to process inputs before the system state is updated by the Solver.
+** The Network calls the Solver's _step_ method once:
+*** The Solver loops over all Nodes and clears out their flows from last pass.
+*** The Solver loops over all Links and calls their _step_ method:
+**** Links calculate their new contributions to _[A]_ and _{w}_.
+*** The Solver loops over all Links and sums their contributions to the system's _[A]_ and _{w}_.
+*** The Solver solves _[A]_ _{p}_ = _{w}_ for the new _{p}_, which are the new node potentials.
+*** New _{p}_ values are given to the Nodes as their potentials and to the Links as their port potentials.
+*** The Solver loops over all Links and calls their _computeFlows_ method:
+**** Links calculate flow rates corresponding to the new _{p}_ and transport resulting flows between the Nodes.
+*** The Solver loops over all Nodes and calls their _integrateFlows_ method:
+**** Nodes balance internal states in response to the incoming & outgoing flows.
+** The Network loops over all Spotters and calls their _stepPostSolver_ method.  This allows Spotters to process outputs after the system state is updated by the Solver.
+* Sim Bus outputs are written to the Sim Bus from the Network's contained objects.
+
+[[Previous Page|Intro_Course_2_5]] / [[Next Page|Intro_Course_Start]]

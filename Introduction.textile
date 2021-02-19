@@ -1,0 +1,166 @@
+h2. What is GUNNS?
+
+*General-Use Nodal Network Solver*.
+
+GUNNS is a tool set to model flow systems in a time-domain simulation environment such as NASA's "Trick":https://github.com/nasa/Trick.  There are 2 main tools in the set:
+
+* *GUNNS*: (also called "Core") generic C++ run-time model classes that can be instantiated, configured and built into a Trick sim.
+* *GunnsDraw*: the model design GUI, used to draw up your models and auto-generate the run-time code from them.
+
+GUNNS has a re-usable common approach to 3 simulation domains, which we call our "flow [[aspects|glossary#aspect]]":
+
+* *Fluid:* plumbing, life support systems, coolant loops, etc
+* *Electrical:* generation, distribution, loads
+* *Thermal:* structure temperatures, solar heating, etc
+
+This re-usable approach makes GUNNS compact and flexible, with lower development & maintenance cost.
+
+There can be dynamic interaction between all GUNNS aspects and external models (such as sensor/effectors, environment, etc).  However, note that the 'glue code' that ties separate aspects together is not included in GUNNS.  We often refer to this glue code as the 'Sim Bus', which is a separate internal NASA product.
+
+GUNNS uses "basic nodal analysis":https://en.wikipedia.org/wiki/Nodal_analysis to simulate flow circuits.  Models (batteries, pipes, valves, radiator panels, etc) are combined in [[networks|glossary#network]] to represent the physical systems.  Networks are propagated in the time domain and model parameters are updated cyclically.
+
+GunnsDraw is used to draw up these networks, and run-time code & config files are auto-generated from the drawings.  Thus, code deliverables are largely self-documented by their drawings.
+
+In addition to the above 3 'flow aspects', GUNNS can model any system of the form _[A]{x} = {b}_, provided _[A]_ is a symmetric positive-semi-definite matrix. GUNNS includes 2 other 'non-flow' aspects that take advantage of this:
+
+* *Dynamics:* a rigid single-body 6-degrees of freedom equations of motion
+* *Radiation:* (currently in work, not delivered yet) electromagnetic radiation emission, reflection & absorption between surfaces
+
+h2. Fidelity
+
+We think of GUNNS as being a "medium-fidelity" model.  It is generally less accurate than more specialized tools.  For instance in the fluid aspect, GUNNS is not a true CFD and has many simplifying assumptions and limitations.
+
+GUNNS' pedigree is training simulation - it was designed as the successor to the flow system solvers used in NASA's legacy Space Station Training Facility (SSTF) from the 90's and 00's.  Training simulation is still its biggest application, as NASA's Flight Operations Division uses it in several large integrated vehicle trainers.  NASA's Engineering Directorate views GUNNS as a useful tool for making 1st-pass analysis and trade studies for new system designs, before more specialized higher-fidelity tools are applied.
+
+h2. Value
+
+There are many similar tools:
+
+* Easy5
+* Matlab/Simulink/Simscape Fluids
+* Thermal Desktop, SINDA/FLUINT
+* Aspen Custom Modeler
+* National Instruments Multisim
+* SPICE
+
+The same general algorithm is widely used in the energy sector & electronics:
+
+* Plant & pipeline modeling, petrochemical & nuclear industries
+* Electrical distribution & circuits
+
+GUNNS' value to NASA, as compared to public domain tools:
+
+* It is optimized for the "NASA Trick":https://github.com/nasa/trick simulation environment
+* It can be used for real-time or monte-carlo sims
+* It is optimized for space vehicle applications
+* It is highly re-usable
+* It has less unneeded features and overhead and low 3rd-party licensing costs
+* GUNNS won the "JSC 2018 Exceptional Software of the Year":https://jscexceptionalsoftware.jsc.nasa.gov/WinnerList.cfm award, and JSC's nomination for the agency-wide award, where it received an Honorable Mention.
+
+h3. Current Customers
+
+GUNNS is well-established as a training simulation tool in NASA's Flight Operations Directorate, and it is seeing growing use in future vehicle design studies in the Engineering Directorate.
+
+* NASA JSC Flight Operations Directorate:
+** TS-21 ISS full-task trainer (SSTF)
+** TS-21 Generic Visiting Vehicle trainer (GVV)
+* NASA JSC Engineering Directorate:
+** Crewed vehicle sims (Orion, Deep Space Gateway, Artemis landers, lunar surface rovers)
+** Next-generation space suit sims (xEMU)
+** Moon/Mars habitat & ISRU design & tech demonstration studies
+* NASA Commercial Crew Program:
+** Boeing's Starliner vehicle trainer
+** NASA/EG's validation sim for SpaceX Falcon 9/Crew Dragon GN&C
+* NASA Commercial Cargo Program:
+** Sierra Nevada's Dreamchaser vehicle traner
+
+h2. Basic Concepts
+
+h3. Aspect Architecture
+
+[[Aspect Architecture|Aspect_Architecture]] divides a model of a vehicle hardware device (such as a pump) into separate code objects, each implementing a specific aspect of the device (fluid, thermal, electrical, etc).  Traditionally, all aspects of a device were modelled in one code object, or the code architecture was divided by other criteria.  By dividing the model up among the flow aspects, Aspect Architecture allows networks of objects of like aspect to be solved as simultaneous systems.  This improves fidelity, flexibility, and stability over traditional designs.
+
+h3. Nodal Analysis
+
+GUNNS uses "basic nodal analysis":https://en.wikipedia.org/wiki/Nodal_analysis to solve a system of simultaneous equations of the form:
+
+p=. [A]{p} = {w}
+
+where _[A]_ is the [[Admittance Matrix|glossary#admittance-matrix]], _{p}_ is the [[Potential Vector|glossary#potential-vector]], and {w} is the [[Source Vector|glossary#source-vector]].
+
+This form is good for simulating fluid, thermal, and electrical flow systems.  GUNNS currently uses the "Cholesky Decomposition":https://en.wikipedia.org/wiki/Cholesky_decomposition direct numerical method to solve the above system for _{p}_ .  It can also use the "Successive Over-Relaxation (SOR)":https://en.wikipedia.org/wiki/Successive_over-relaxation indirect method, though this is still only a prototype and is not reliable yet.  It can also solve the system on NVIDIA GPU's with the CUDA library, which can be faster than running on CPU's for large networks.
+
+h3. Hydraulic-Electric-Thermal Analogy
+
+To simulate all 3 flow aspects, GUNNS uses a lot of analogous concepts that they share.  Here are a few of the big ones:
+
+|_.Analogous Concept |_.Fluid Aspect |_.Electrical Aspect |_.Thermal Aspect |
+| [[Potential|glossary#potential]] | Pressure | Voltage | Temperature |
+| [[Flow|glossary#flux--flow]] | Mass Flow | Current | Heat Flux |
+| [[Capacitance|glossary#capacitance]] | ~Volume (n*&#946;) | C = I*dt/dV | m * Cp |
+| [[Conductance]] | Area | 1/R | Thermal Conductance |
+
+There are others, such as [[Power|glossary#power]], etc.  We get a lot of code & conceptual reuse from this analogy.  This allows developers who might normally specialize in only one of the aspects to more easily work with the other aspects in GUNNS.
+
+GUNNS was designed around and is optimized for this analogy, but it could in theory also be used for other types of systems besides our 3 flow aspects.  The only requirement for a system is that it can be described with _[A]_ _{p}_ _= {w}_ and that _[A]_ be a symmetrical positive semi-definite matrix.  The recently added Dynamics aspect, and the in-development Radiation aspect are examples.
+
+The picture below illustrates some fluid and electrical devices that are analogous.  These fluid and electrical circuits are equivalent.  The fluid accumulator and the electrical capacitor both store quantity via their capacitance.  The fluid pump and the electrical battery both create a potential rise that causes flow.  The fluid check valve and the electrical diode only allow one-way flow.  The various fluid pipes & valves resist flow just like the various electrical resistors and switches:
+
+p=. !images/AspectsExample.png!
+
+This does *not* mean, however, that you could use a GunnsDraw electrical network in place of a fluid network when their circuitry appears equivalent.  There are many important differences between the implementation of each aspect, so you still need to use the appropriate one.
+
+h2. Building Blocks
+
+See [[Intro Course 2.4: Basic Components|Intro_Course_2_4]].
+
+h2. Scalability
+
+Large networks have high CPU demand, because CPU demand scales as the cube of the number of nodes in a network. There are several ways we mitigate this CPU cost:
+
+* We divide vehicle systems into smaller networks where possible.  Networks of similar aspect can interface and flow between themselves (fluid-fluid, thermal-thermal, etc).  Separate networks do not solve simultaneously, as there is one simultaneous system of equations for each network.  As long as the break between the smaller networks is at a location in the overall vehicle system where the halves are loosely-coupled (in the dynamics sense), the propagation of the two smaller networks flowing between them is stable and almost identical to the results of a single network, with a large savings in CPU.
+* The solver can automatically find isolated [[islands|glossary#islands--island-mode]] in a network and solve them separately.  This can save CPU cost in the same way as breaking large networks up into smaller ones can, described above.
+* We usually slow down the execution rate of networks to as slow as we can get away with.  This is usually determined by the external interfaces; for instance if the vehicle flight software polls its fluid sensors at 10 Hz, then we update those fluid networks at that rate.  Updating less often creates choppy or static-looking data for the flight software, and updating more often just burns more CPU with no benefit to the flight software.
+* Networks can be solved on NVIDIA GPU's, which can be faster than the CPU for large networks.
+
+GUNNS is highly customizable and extendable:
+
+* Users can develop their own link & spotter classes from scratch or extend GUNNS Core classes as needed.  Both types of classes have an object-oriented interface with polymorphism, for a standard & consistent interface with the solver & network.  Links and spotters can be extended through inheritance, or associated though composition or aggregation, etc.
+* We welcome users contributing to an open-source library of reusable links & spotters.
+* The network class (auto-generated by GunnsDraw) can itself be extended to add custom functionality as needed.
+* More on customization here: "User Customization":documents/GUNNS_User_Customization.docx.
+
+h2. GunnsDraw
+
+[[GunnsDraw|GunnsDraw_Wiki_Start]] is a set of offline scripts and custom shape libraries to use "Draw.io":https://www.draw.io as a drag & drop GUI to build GUNNS networks of all aspects.  The user drags links, nodes & spotters from a shape library onto a drawing and hooks them together.  Objects are configured with initial condition values (tank volumes, electrical resistances, initial fluid states, etc).  The drawing is then exported as auto-generated C++ code that can be included into a sim.
+
+Here is an example screenshot of a fluid network being drawn in GunnsDraw:
+
+p=. !images/GunnsDraw_Example.png!
+
+h2. Thermal Desktop
+
+In addition to GunnsDraw, GUNNS thermal aspect networks (and eventually, radiation aspect networks) can be imported from Thermal Desktop.  Thermal Desktop is a commercial 3D CAD GUI.  We have a plug-in to Thermal Desktop that exports drawings into XML files that configure & initialize thermal networks at run-time.  Once set up, changes to these networks are entirely compile-free.  
+
+Below is an example screenshot of Thermal Desktop.  This example is TS21 SSTF's model of the ISS Node 3 module with attached cupola and PMA.  This was exported as a thermal aspect network for inclusion with others in SSTF.
+
+p=. !images/TD_Example.png!
+
+h2. From Real-World to GUNNS
+
+A simulation developer's general process for using GUNNS is shown below:
+
+p=. !images/High_Level_Process.PNG!
+
+h2. Limitations & Dependencies
+
+GUNNS is *not* a complete vehicle model.  The GUNNS core repository only contains classes to model the fluid, thermal, and electrical asepcts.  We also include some other generic models for things like sensor/effectors, motor, controllers (what we call "signal" & "mechanical" aspects, etc.) that are designed to work with the core aspect models.  These are in the _gunns/gunns-ts-models_ folder.
+
+GUNNS is only partially documented.  All of our documentation is here on this Wiki or linked to from it.
+
+The fluid aspect in particular has many simplifying assumptions and limitations, described [[here|Fluid_Aspect]].
+
+GUNNS is optimized for the "NASA Trick":https://github.com/nasa/trick simulation framework, and really benefits from also using the thread-safe sim bus and the Health & Status reporting system.  More on those dependencies [[here|dependencies#internal-dependencies]].
+
+More on GUNNS Core dependencies [[here|Dependencies]].
+

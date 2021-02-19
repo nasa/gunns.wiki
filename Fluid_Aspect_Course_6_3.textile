@@ -1,0 +1,11 @@
+h1. Fluid Aspect Course 6.3: Sim Bus Interface
+
+The link help pages for [[GunnsFluidExternalSupply]] and [[GunnsFluidExternalDemand]] go into detail about how to interface two fluid networks together.
+
+[[See here|common_sim_bus_interfaces#between-fluid-networks]] for the detailed sim bus ICD format.
+
+Here's an aspect diagram for a Fluid External Supply/Demand pair:
+
+<div align=center>!gunnshow/docs/shapes/GunnsFluidExternalSupplyDemandAspect.png!</div>
+
+[[Previous Page|Fluid_Aspect_Course_6_2]] / [[Next Page|Fluid_Aspect_Course_6_4]]

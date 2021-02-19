@@ -1,0 +1,18 @@
+h1. Fluid Aspect Course 4.2.1: Fluid Config
+
+Once you've decided on which fluid types are in this network, add a Fluid Config object from the _gunns/draw/libraries/GUNNS_Fluid.xml_ library to the drawing like so:
+
+<div align=center>!images/Gunns_Wiki_Fluid_4_2_1_onDrop.PNG!</div>
+
+Then do the following:
+
+* Set the name by selecting the Fluid Config and typing the name.  We recommend _netInternalFluidConfig_
+* Open the Fluid Config list by clicking the '+' symbol in the left side of its title bar.
+* Edit the data rows in the table to list the fluid types that will be in this network.  The available fluid types are defined in the _FluidType_ enumeration in the _gunns/ms-utils/properties/FluidProperties.hh_ file.  Make sure you match these names exactly.  To insert new rows in the table, select a row and click &lt;Ctrl+Enter&gt;.  To delete a row, select it and click &lt;Delete&gt; or &lt;Backspace&gt;.
+** The order of the fluid types doesn't really matter, but we suggest organizing them in some way that makes sense and consistently across your project whenever possible.  For instance in "air" networks, you could arrange them in order of their usual concentration, etc.
+
+When finished, it should look something like this:
+
+<div align=center>!images/Gunns_Wiki_Fluid_4_2_1_finished.PNG!</div>
+
+[[Previous Page|Fluid_Aspect_Course_4_2]] / [[Next Page|Fluid_Aspect_Course_4_2_2]]

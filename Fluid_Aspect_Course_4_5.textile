@@ -1,0 +1,25 @@
+h1. Fluid Aspect Course 4.5: Network Solver Config
+
+These are the network solver configuration data items.  These are the properties of the network container object in the drawing:
+
+<div align=center>!images/Gunns_Wiki_Fluid_4_5.PNG!</div>
+
+h3. convergenceTolerance
+
+* Not used by fluid networks, so you can leave this alone.
+
+h3. minLinearizationP
+
+* Fluid conductors [[linearize|Fluid_Linearization]] a non-linear flow equation as part of their normal operation.  This value sets the minimum delta-potential across the link at which the link will apply the linearization.  At delta-pressures smaller than this value, the link will drop to a purely linear relationship, which is not always accurate.
+
+* Pick a value that is less than the minimum delta-pressure across all conductors that you want to simulate, in units of (kPa).  A value of 1e-6 (kPa) is usually a safe guess.
+
+h3. minorStepLimit
+
+* Not used by fluid networks, so you can leave this alone.
+
+h3. decompositionLimit
+
+* Not used by fluid networks, so you can leave this alone.
+
+[[Previous Page|Fluid_Aspect_Course_4_4]] / [[Next Page|Fluid_Aspect_Course_4_6]]

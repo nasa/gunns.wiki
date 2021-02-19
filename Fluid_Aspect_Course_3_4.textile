@@ -1,0 +1,21 @@
+h1. Fluid Aspect Course 3.4: N, &tau; Interface with Signal
+
+This is the interface between the fluid aspect of a pump/fan and a dynamic motor model in the signal aspect.  The motor sends shaft speed (rev/min) to the fluid aspect's _mMotorSpeed_ term, and the fluid aspect returns shaft torque (N*m) from its _mImpellerTorque_ term back to the motor.
+
+[[This page has details on the exact terms to interface for various fluid link types|common_sim_bus_interfaces#signal-fluid-pump-control-interface]].
+
+The impeller torque term is negative because this torque is due to fluid resistance and opposes forward rotation of the impeller.
+
+Below are some plots of the start-up profile of a typical air ventilation fan.
+
+p=. !images/Gunns_Wiki_Fluid_3_4.png!
+
+h3. Option: No Interface
+
+The fluid aspect can run without being attached to a dynamic motor.  You can initialize the _mMotorSpeed_ to a desired constant speed and let it run -- this will create an ideal constant-speed impeller in your network.
+
+h3. Tuning Hint: Drive Ratio
+
+It's always a good idea to finish tuning the fluid aspect of a pump/fan before you integrate it with a dynamic motor.  However, if you've already got the sim bus interface hooked up but still need to tune the fluid aspect without the dynamic motor interfering, there's a trick to disconnect the fluid aspect from the motor during run-time.  Set the fluid aspect's _mDriveRatio_ term to zero -- this disconnects the impeller from the shaft.  Then you can set the _mImpellerSpeed_ to whatever you want for tuning.  When done, set _mDriveRatio_ back to it's original value to reconnect it to the motor.
+
+[[Previous Page|Fluid_Aspect_Course_3_3]] / [[Next Page|Fluid_Aspect_Course_3_5]]

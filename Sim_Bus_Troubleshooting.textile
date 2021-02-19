@@ -1,0 +1,12 @@
+Typically a problem with the sim bus will cause your sim to fail to build.
+
+Typical build errors caused by the sim bus are:
+* compile errors in _read_simbus.cpp_ or _write_simbus.cpp_
+* Trick can't find _simbus_simobj.sm_
+* The _thread_safe_bus/_ folder or other files inside it are missing
+
+When you see sim build errors like that, check the files listed below.  These will be in your sim folder.  They will usually indicate the cause of the problem:
+* _alloc_simbus.out_
+* _icd_files.out_
+
+

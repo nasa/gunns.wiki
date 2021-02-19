@@ -1,0 +1,71 @@
+h1. Fluid Aspect Course 5.3: Tuning Conductors
+
+h2. Start with x-section area
+
+Here we tune all the conductor links' conductances until we get the correct flows & pressures.  In runtime, we tweak the conductors' _mMaxConductivity_ term.  This comes from the _maxConductivity_ term in the link's GunnsDraw shape data, so when we have our final tuning, we'll update the drawing with the new values.
+
+Unless you have better data, a good first guess at what a conductor link's conductivity should be is the flow path's cross-sectional area (in m2) at its narrowest point.  This would be the inner area of a pipe, or the throat area of a valve, etc.  You can usually find data on pipe & valve sizes and derive the area from it.  The link tends to overestimate flow for a given area, so you usually tune this value downward from the initial guess.  Your final tuning will almost always be within an order of magnitude of the real hardware's cross-section area.
+
+h2. Alternative initial guesses
+
+You can use Bernoulli's equation to find conductivity _G_ from a given delta-pressure _dp_ and flow rate _&#7745;_, if you know them.
+
+<div align=center>G = &#7745; / (dp&middot;&rho;_avg) ^1/2^</div>
+
+with units: _G_ (m2), _dp_ (Pa), and _&rho;_avg_ (kg/m3) is the average density of the 2 nodes.
+
+We also have a tuning helper spreadsheet in the gunns/ repo that predicts the conductivity for a pipe.  It is at: _gunns/aspects/fluid/tuning/Gunns_Pipe_Tuning_Helper.xlsx_.
+
+h2. Reduce branches to simpler equivalents
+
+A good trick for reducing the variables is to reduce branches of links into simpler equivalents.  Multiple conductors in series can be reduced to a single equivalent conductor.  Multiple conductors in parallel can also be reduced to a single conductor.  Once all branches have been reduced, tune that system.  Then the branches are expanded back out by the reverse process and the new equivalent branch conductances are spread out among the original links.
+
+h3. Parallel conductances:
+
+* _N_ parallel conductances _G1, G2, ... Gn_ can be replaced by a single equivalent conductance _Geq_:
+
+<div align=center>_Geq = G1 + G2 + ... + Gn_.</div>
+
+* _X_ equal parallel conductances _Gx_ can be replaced by _Y_ equal parallel conductances _Gy_:
+
+<div align=center>_Gy = Gx * X/Y_.</div>
+
+h3. Series conductances:
+
+* _N_ series conductances _G1, G2, ... Gn_ can be replaced by a single equivalent conductance _Geq_:
+
+<div align=center>_Geq = 1 / (1/G1 ^2^ + 1/G2 ^2^ + ... + 1/Gn ^2^) ^1/2^_.</div>
+
+* _X_ equal series conductances _Gx_ can be replaced by _Y_ equal series conductances _Gy_:
+
+<div align=center>_Gy = Gx * (Y/X) ^1/2^_.</div>
+
+h3. Moving links in run-time
+
+We don't have to do all this branch reducing & expanding in the GunnsDraw drawing -- we can do it in run-time by moving around the existing links.  We use the [[link dynamic node mapping|Link_Dynamic_Node_Mapping]] controls to move them about.
+
+For example, say we have 3 conductors G1, G2, G3 in series between Nodes 0, 1, 2, 3 and we want to reduce to 1 equivalent conductor in run-time.  They start off arranged like this:
+
+<div align=center>!images/Gunns_Wiki_Fluid_5_3_original.PNG!</div>
+
+We use G1's node mapping controls to move its port 1 from Node 1 to Node 3.  Then the arrangement will be this:
+
+<div align=center>!images/Gunns_Wiki_Fluid_5_3_reduced.PNG!</div>
+
+h2. Constrain pressure, tune for flow
+
+Say we know that the branch is supposed to flow 0.1 kg/s at a delta-pressure of 10 kpa.  Well, at what total pressure and temperature is that data point for?  Because flow rate is a function of delta-pressure and density, and density is a function of total pressure and temperature, by the equation of state.  Usually we assume that the total pressure and temperature are the normal operating conditions of the system.  So when we tune the branch, we need to constrain both the delta-pressure across it and the total pressures at the end-points.
+
+Here's where having a couple of spare GunnsFluidPotential links in the network comes in handy.  We're trying to tune to an exact design point of flow and delta-pressure and total pressures across a reduced equivalent branch.  To do so, we need to constrain the total pressure at each end of the branch and then tune _Geq_ until the flow rate is correct.  The delta-pressure is just the difference in total pressures of the end-points.
+
+During run-time, we can use the node mapping controls in the spare potential links to connect them to the end-points of our branch, like so:
+
+<div align=center>!images/Gunns_Wiki_Fluid_5_3_constrain_P.PNG!</div>
+
+We give the potential links a large conductance so that they act like ideal pressure sources, and we set the _mSourcePressure_ terms to the total pressures we want.  Then we adjust G1's conductance until it flows the desired rate.
+
+h2. Expand branches back out
+
+We've tuned G1's conductance in the system to get the equivalent conductance _Geq_.  Once G1 is behaving correctly in the system, we can move it back to Node 1, and change all 3 link's conductances to _G1 = G2 = G3 = Geq * sqrt(3)_, since we're going from 1 to 3 series links.
+
+[[Previous Page|Fluid_Aspect_Course_5_2]] / [[Next Page|Fluid_Aspect_Course_5_4]]

@@ -1,0 +1,51 @@
+{{>toc}}
+
+h1. Carefully connect nodes and links at the correct locations
+
+GunnShow uses Visio's built-in "Connectors":https://support.office.com/en-US/article/Add-connectors-between-shapes-in-Visio-eaa045c8-5ce9-4d4b-bd30-bb87dc8ac65a tool to connect links and nodes.  Node and link shapes have special places where you must attach the connector lines in order for GunnShow to register the connection.  You can't just connect the lines anywhere on the shapes.  Visio will let you make an attachment at points other than where GunnShow recognizes, so you have to be careful.
+
+Here are some guidelines to follow - stick to these rules and you won't have any problems.
+
+h2. Attaching to Links
+
+Link shapes ALWAYS shaow where their valid connection points are, either by a little solid circle, or at the tip of an arrowhead.  For example, here are some typical 2-port links showing both circle and arrow connection locations (highlighted in yellow):
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_1.PNG!
+
+And here are some examples of bad connections.  Note that in all of these cases, Visio implied this was a good connection by snapping to the location and highlighting the connector end with a little red box (indicates a connection is made).  This is why you have to be careful that you're actually connecting to a location that GunnShow recognizes and can assign to a specific port # in the link:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_2.PNG!
+
+h2. Attaching to Nodes
+
+Nodes are ALWAYS connected to on the edge of their circle, and can never be connected to at any other location.  Here we illustrate valid connections:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_3.PNG!
+
+And invalid connections:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_4.PNG!
+
+h2. Attaching to Ground
+
+The Ground node shape only has one valid place where you can connect to it.  It's at the end of the straight line, highlighted here:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_5.PNG!
+
+These are bad connections.  Like the link shapes, Visio will let you make a connection other other locations, so be careful to make the right one:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_6.PNG!
+
+h2. Checking for Valid Connection
+
+There are several ways to verify your connections.  You can graphically check your connections by clicking on them and looking for little red boxes at each end at the valid link & node connection points, circled in blue here:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_7.PNG!
+
+If a connection is missing, it'll be missing the little red box.  Here is a botched connection at the node:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_8.PNG!
+
+GunnShow also has a tool for automatically checking your connections for you.  There is a "Show Disconnected Links" button in the GunnShow tab.  Clicking this will generate a pop-up indicating how many connections are missing and guide you to them, like so:
+
+p=. !images/GunnShow_Wiki_Pitfall_Connections_9.PNG!

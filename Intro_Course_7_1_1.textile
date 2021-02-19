@@ -1,0 +1,11 @@
+h1. Intro Course 7.1.1: Simple RC Circuit Solution
+
+Here's a network drawing implementing the circuit, with the shapes used in *{color:green}green*, circuit analysis derivations shown in *{color:blue}blue* and the link's configuration data in *{color:red}red*.  (These are just comments on the drawing; the actual values are in the link shape data.)
+
+p=. !images/Gunns_Wiki_Intro_7_1_1_Network.PNG!
+
+Here's the output of the network:
+
+p=. !images/Gunns_Wiki_Intro_7_1_1_Outputs.PNG!
+
+[[<-- Previous Page|Intro_Course_7_1]]

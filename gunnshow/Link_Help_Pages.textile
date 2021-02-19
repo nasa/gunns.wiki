@@ -1,0 +1,11 @@
+h1. GunnsDraw Shape Help Pages
+
+These pages describe how to use our GunnsDraw shapes (links, nodes, spotters, etc.) in successful GunnsDraw drawings.  These focus more on how to connect and configure the shapes in the drawing, and less on the run-time features.  We have separate Wiki pages for each shape library in GunnsDraw:
+
+* [[GunnsDraw Generic Shapes Library]]
+* [[GunnsDraw Fluid Shapes Library]]
+* [[GunnsDraw Thermal Shapes Library]]
+* [[GunnsDraw Electric Shapes Library]]
+* [[GunnsDraw Spotters Shapes Library]]
+* [[GunnsDraw Super-Network Shapes Library]]
+* [[GunnsDraw Documentation Shapes Library]]

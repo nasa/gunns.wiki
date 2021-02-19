@@ -1,0 +1,98 @@
+!images/come_and_git_it.PNG!
+
+h1. Git Hints for Young Gunns
+
+This is a quick refresher of useful git commands and practices for users of direct clones of our central git@esgl-gitlab.jsc.nasa.gov repository.  This page is geared to people who don't really use GUNNS directly, but just need to keep it up-to-date inside of a larger project.  Git is very powerful and complicated, so we're just sticking to the bare minimum you need to get by.
+
+All of the command-line statements given below should be run from the gunns/ folder.
+
+h2. Initial Setup
+
+[[See here|getting_started#clone_git_repositories,_or...]] for initially setting up a new clone in your working area.
+
+h2. Terminology
+
+* *origin*: this is what git calls the central repository that you cloned from, i.e. git@esgl-gitlab.jsc.nasa.gov:gunns/gunns.git
+* *remotes*: git allows you to sync up your repo with other user's repos, and not just *origin*.  You can set up a remote to another user and pull from their repo, for example.  *origin* is just another remote -- it's the name of the central repository remote.  You always have *origin* set up as a remote by default.
+* *branches*: it's important to distinguish between your own local branches in your clone verses branches of a remote, such as *origin*.  We call these "local" vs. "remote" branches.
+* A *submodule* is a git repo embedded inside another repo.  _gunnshow_ and _ms-utils_ are submodules inside _gunns_.  
+
+h2. Switching to a Desired origin Branch
+
+By default, when you initialize your new repo, you will be on your local *master* branch which is sitting at remote *origin/master* branch of the central repo.
+
+Depending on which project you are working on, you may want to follow a different branch of *origin* (see the list of origin branches below).  We recommend these steps -- we'll use *origin/nexsys* as the example branch we want to follow:
+
+# Create a new local branch and configure it to follow the desired remote branch.  You can call it whatever you want, but we recommend something similar to the remote branch you are following.  We'll pick *nexsys* for our local branch and configure it to follow the remote *origin/nexsys* in this example:
+<pre>
+ $ git branch --set-upstream nexsys origin/nexsys
+</pre>
+# Now checkout to the new local branch:
+<pre>
+ $ git checkout nexsys
+</pre>
+
+Alternatively, you can also accomplish both of the above steps with one awesome command (thanks Thomas!):
+
+<pre>
+ $ git checkout origin/nexsys -b nexsys
+</pre>
+
+h3. Summary of Existing origin Branches
+
+* *origin/master*: this branch always sits at the last official GUNNS release tag, and we only ever update this branch for a new release.  This is the default branch you start at when you create a new clone of the repo.  This is the most stable branch and the only one that is supposed to be in a working state at all times, but it lags behind the bleeding edge of development.
+* *origin/next*: this is the GunnSmiths team's working branch for updates targeted for the next official release.  It is _usually_ in a working state, and has Continuous Integration tests performed on it for each update.  It is the equivalent of the _trunk_ branch of an _svn_ repo.
+* *origin/next-nexsys*: this branch contains new development for the NExSyS project.  GUNNS users in the NExSyS project should use this branch.
+* *origin/next-hestia*: this branch contains new development for the HESTIA project.  GUNNS users in the HESTIA project should use this branch.
+* *origin/next-ts21*" this branch contains new development for TS21.  TS21 users should use this branch.
+* *origin/next-boeing*: this branch contains new development for project support to Boeing.
+
+h2. Status and Pulling
+
+Sometimes there might have been updates to the remote repo that you'll want to pull into your clone in order to stay synced up with project development.  To see if there have been updates, do:
+
+ $ git status
+
+If there have been updates to the remote that you don't have yet, the git status command will display a result something like this:
+<pre>
+# On branch nexsys
+# Your branch is behind 'origin/nexsys' by 2 commits, and can be fast-forwarded.
+#
+nothing to commit (working directory clean)
+</pre>
+
+To pull in those updates into your repo, do:
+
+ $ git pull
+
+The results will indicate that some files have been updated in your repo.  Then if you do a git status again and you're up-to-date, you'll see:
+
+<pre>
+# On branch nexsys
+nothing to commit (working directory clean)
+</pre>
+
+h2. Submodule Updates
+
+Whenever you do a pull to update _gunns_, git may indicate that one of its submodules needs to be updated too.  It will say something like this:
+
+<pre>
+WARNING: submodule(s) gunnshow  now out of sync.
+You probably want to run:
+    git submodule update gunnshow 
+in the top level of the repository.
+</pre>
+
+Git doesn't update submodules for you automatically, so you have to update them yourself.  Conveniently, the above message tells you what command to do:
+
+<pre>
+$ git submodule update gunnshow
+</pre>
+
+Or as a shortcut you can just do this to update all submodules:
+
+<pre>
+$ git submodule update
+</pre>
+
+The _ms-utils_ submodule should always be kept up-to-date.  You only need to keep the _gunnshow_ submodule up-to-date if you are using the GunnShow tool.

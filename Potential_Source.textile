@@ -1,0 +1,43 @@
+{{>toc}}
+
+h1. Potential Source
+
+h2. Footprint of the Potential Source Effect in the System
+
+The potential source effect is defined by two parameters:
+* Source Potential _P_: the desired ideal potential rise from port 0 to port 1,
+* Internal Conductance _G_: the internal conductance of the effect.
+
+The potential source effect between two nodes has this footprint in the system of equations:
+
+p=. !images/PotentialSource_SOE.PNG!
+
+h2. Companion Model
+
+In the Companion Model, a potential source is exactly equal to a conductance _G_ in parallel with a flow source _w = P&middot;G_:
+
+p=. !images/PotentialSource_Companion_Model.PNG!
+
+To help visualize how the Potential Source works, let's say we want to create a potential rise from Ground (at port 0) to node 1 of _P_ = 120.  Let's arbitrarily pick a conductance _G_ = 2.  In the companion model, the Source will continuously force a constant flux _w_ = 120 * 2 = 240 into node 1.  This exact same amount of flux will circulate back to Ground through the Conductor when the node 1 potential = 120, because the conductor's flux is _w = dp * G_ = -120 * 2.
+
+p=. !images/PotentialSource_Companion_Example.PNG!
+
+You can create these separate Conductor and Source links to see it work for yourself -- you'll see the circulation flux of 240 in the Source link, and -240 in the Conductor link, all while constraining the node potential to 120.
+
+The Potential Source link does the same thing internally, but the internal circulation flux described above is never actually calculated since it is abstract.
+
+h2. Effect of Varying Conductance
+
+The Potential Source's internal conductance _G_ determines how effectively the potential source effect can control the potential rise between the nodes in the presence of extra flux to/from the rest of the network ("under load").
+
+h3. Real Potential Source
+
+Another way to visualize the Potential Source is as a resistor in _series_ with a _perfect_ potential rise like shown below.  If we force a flux _w_ = 10 through the potential source (as in a demand from the rest of the network, etc), then the actual node voltage will be different from the ideal source potential because of the resistive losses in the internal resistance.  The example below uses the same conductance _G_ = 2 and source potential _P_ = 120 as above, and shows how the actual potential is 5 less than the ideal because the internal resistance dissipates _dp = w / G = 5_.
+
+p=. !images/PotentialSource_Serial_Real.PNG!
+
+Real-world potential sources, such as electrical betteries and fluid fans, are never really ideal and always have some internal losses that we can model with a finite value of _G_.  If _G_ = 0 then the link can have no effect because both of the conductance and source companion effects vanish and the two nodes are isolated.
+
+h3. Ideal Potential Source
+
+An ideal potential source has zero internal resistance, and therefore infinite internal conductance.  We can't actually use infinity for _G_ because it breaks our math.  But we can come close by using a very large number.  A very large _G_ causes almost no internal potential drop, and therefore maintains the link's ideal source potential rise under all but extremely large fluxes.  GUNNS places an upper limit of 1.0e15 on all conductances.  This is a good value to use when modeling an ideal potential source.

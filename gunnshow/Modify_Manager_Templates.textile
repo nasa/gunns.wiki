@@ -1,0 +1,29 @@
+h1. Modifying Network Manager Templates
+
+These are the "T4_Text_Templates":http://msdn.microsoft.com/en-us/library/bb126445.aspx that we use in MS Visio to format the network manager C++ class code that gets auto-generated when you export your network drawings.  These are the _.tt_ files in:
+
+ gunns/gunnshow/GunnShow/GunnShowLibrary/FileIO_Utils/TemplateFiles/FluidManagerHeader.tt,
+gunns/gunnshow/GunnShow/GunnShowLibrary/FileIO_Utils/TemplateFiles/FluidManagerSource.tt, etc
+
+A GunnSlinger will almost never have to modify these templates, because we try to design the manager class to be as flexible as possible.  But just in case it needs changing, here's how to do it.
+
+The first thing to remember is:
+
+h3. Modifying the template _.tt_ files requires rebuild of GunnShow.
+
+The _.tt_ files aren't used directly -- rather, some C# code is generated from them, and it is this C# code that actually formats the exported manager.  These C# files are in the same folder as the _.tt_ files with the same file names but with extension _.cs_.  To speed up the network export in Visio, we build these _.cs_ files into the GunnShow install, rather than have the _.tt_ files be interpreted into C# classes at run-time.  Thus, updates to the _.tt_ files have to be migrated into the _.cs_ files and then GunnShow re-built before exported managers will see the changes.
+
+The GunnShow build is a MS Visual Studio solution, so rebuilding GunnShow requires Visual Studio.  See the GunnShow User's Guide for more information on this.  Since you need Visual Studio to rebuild GunnShow, it's best to edit the _.tt_ files inside Visual Studio, because Visual Studio automatically updates the _.cs_ files from the _.tt_ files every time you edit them.
+
+However, the next thing to remember is:
+
+h3. Editing the _.tt_ files outside of Visual Studio doesn't automatically update the _.cs_ files.
+
+Visual Studio doesn't know the _.tt_ files have changed if they're edited outside of its IDE.  This has bit us a lot in the past (thus this wiki page!) -- engineer A will make a change to the _.tt_ template outside of Visual Studio and tell engineer B to rebuild GunnShow, but B forgets to manually generate the _.cs_ file, and the GunnShow build that gets installed doesn't have A's changes!  So:
+
+* It's always a good idea to make sure the _.cs_ files have been updated when there are changes to the _.tt_ templates.  In Visual Studio, you can force an update by right-clicking on the _.tt_ template in the Solution Explorer and select Run Custom Tool.  The picture below shows where the files are in the Solution Explorer.
+* Your SCM tool (git, etc) should also indicate to you that there was a _.cs_ file change corresponding to a _.tt_ template change.
+
+!images/GunnShow_Wiki_Solution_Explorer_T4_Templates.PNG!
+
+Once you remember these rules, updating the templates is a straightforward process.  Follow the link at the top of this page for Microsoft's documentation on how they work.

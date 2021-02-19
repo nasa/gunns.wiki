@@ -1,0 +1,36 @@
+h1. Intro Course 4.3.1: Shape Libraries
+
+The majority of objects you'll put in your networks come from our [[GunnsDraw shape libraries|Link_Help_Pages]].  These are custom Draw.io shape libraries that contain graphical shapes representing GUNNS links, nodes, spotters, and a few other things.  When you drag one of these shapes from a stencil into your network container box, this creates an instance of the class represented by that shape in the exported network code.
+
+There are two domains of shape libraries: GUNNS and User.
+
+h3. GUNNS Libraries
+
+GUNNS libraries are our official libraries in the _gunns/draw/libraries_ repository folder.
+
+* These contain shapes representing all of the usable run-time classes in _gunns/core/_ and _gunns/aspects/_.
+* There are separate libraries for each aspect: Fluid, Thermal, and Electric.
+* There are several libraries for non-aspect things: Generic, Doxygen, Spotters, and Super-Networks.
+* You can open these libraries in Draw.io (see the pictures below):
+** From the menu, select *File > Open Library...*
+*** See the _Open Library_ dropdown and select the aspect you want.
+** From the Shapes window pane, usually on the left side of the Visio window.
+*** Select More Shapes > Open Stencil
+*** Navigate to the _gunns/draw/libraries_ folder in your _gunns_ repo.
+*** Select the library you want and click *Open*.
+* You can have any or all of the libraries open at the same time.  The open libraries are on the left-hand side of the Draw.io window.
+
+The GUNNS Fluid and Generic shape libraries opened:
+<div align=center>!images/Gunns_Wiki_Intro_4_3_1_Fluid.PNG!</div>
+
+h3. User Libraries
+
+User libraries are user-developed shape libraries containing their own project-specific shapes.
+
+* These reside somewhere in the user's or project's file domain, not within the _gunns/_ repo.
+* These shapes instantiate the users's custom GUNNS links, which also reside outside the _gunns/_ repo.
+* You can open these libraries the same way as the GUNNS libraries:
+** Select *File > Open Library...*
+** Navigate to your library file location and *Open* your file.
+
+[[Previous Page|Intro_Course_4_3]] / [[Next Page|Intro_Course_4_3_2]]

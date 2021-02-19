@@ -1,0 +1,5 @@
+h1. Visio Versions
+
+* GunnShow works with Visio Standard 2010, 2013 or 2016.  These are the versions that we recommend.
+* The Standard version of Visio works -- you do not need the Pro version.
+* GunnShow will not work with Visio 2007.

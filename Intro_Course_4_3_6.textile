@@ -1,0 +1,10 @@
+h1. Intro Course 4.3.6: Spotters
+
+See [[Using Spotters|Using_Spotters]] to learn all about Spotters and how to use them.
+
+h2. Recommendations
+
+* For networks in which you use [[Islands]], we always recommend you include at least one _Gunns<Basic or Fluid>IslandAnalyzer_ type Spotter (depending on whether it is a Fluid or Basic network). These can help debug problems in specific islands.
+* For complicated non-linear electrical networks, we suggest including a _GunnsMinorStepLogDumper_ type Spotter.  These can help diagnose failures of a non-linear network to converge.
+
+[[Previous Page|Intro_Course_4_3_5]] / [[Next Page|Intro_Course_4_3_7]]

@@ -1,0 +1,14 @@
+h1. Getting Started
+
+Clone the GUNNS repository to get all the source code.  Move to the folder where you want to clone gunns into, then:
+
+$ git clone git@github.com:nasa/gunns.git
+
+h1. Now What?
+
+You may want to install the Draw.io desktop app on your system for use in making GunnsDraw drawings.  
+
+* "Download the desktop app": https://github.com/jgraph/drawio-desktop/releases/tag/v13.0.3
+* More of our notes about installing Draw.io desktop in linux here: [[What is Draw.io?]]
+
+Once the source code is in place, proceed to [[Environment Setup|Environment_Setup]] to start compiling and running GUNNS.

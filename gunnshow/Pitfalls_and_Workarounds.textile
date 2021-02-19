@@ -1,0 +1,15 @@
+h1. Pitfalls and Workarounds
+
+Here are some common mistakes that new GunnShow users make, and how to avoid them.
+
+One thing to always keep in mind is that GunnShow was built in-house by us so it's not as mature and robust as your typical Windows app.  Try not to stress it by moving too fast or doing complicated actions.
+
+* [[Never_delete_nodes_and_connector_lines_at_the_same_time]]
+
+* [[Never_use_UndoRedo_on_CopyPasteDelete_of_nodes]]
+
+* [[Carefully_connect_nodes_and_links_at_the_correct_locations]]
+
+* [[Avoid_folder_name_conflicts_between_Linux_and_Windows]]
+
+* Do not group links, nodes, or any other GUNNS shapes with Visio's "Group":https://support.office.com/en-us/article/Select-then-group-b212371f-31e1-4bbd-a8bf-de9cb7ef94a9 tool.

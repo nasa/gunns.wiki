@@ -1,0 +1,29 @@
+!gunnshow/docs/shapes/GunnsDrawReferenceNodeVent.png!
+
+h2. Background
+
+This is simply an alternate graphic shape for a [[Reference Node|GunnsDraw Reference Node]], and is functionally identical.  The intent is to signify a link connection to an enclosing [[node frame|GunnsDraw Basic Node Frame]] by this nearby reference node vent shape, without having to draw a link port connection out to one of the frame's edges.
+
+h2. How To Use In GunnsDraw
+
+h3. Rules
+
+* Same as [[Reference Node|GunnsDraw Reference Node]].
+
+h3. Configuration Data Parameters:
+
+None.
+
+h3. Input Data Parameters:
+
+None.
+
+h2. Common Problems
+
+* N/A.
+
+h2. References
+
+* N/A
+
+

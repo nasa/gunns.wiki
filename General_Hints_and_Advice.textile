@@ -1,0 +1,9 @@
+h1. General Hints and Advice
+
+These are general help topics that apply to all aspects.
+
+[[Algebraic Solutions for 2-Node Cases|Algebraic_Solutions_for_2-Node_Cases]] - helps to understand the math behind the effects.
+[[Link_Dynamic_Node_Mapping]] - moving links to different nodes at run-time.
+[[More_On_Link_Node_Mapping]] - defaults, checkpointing, troubleshooting, etc.
+*{color:red}NEW!* [[Super-Networks]] - run-time merging of multiple sub-networks into a single network.
+[[InTRICKacies]] - Special issues & limitations with the Trick simulation environment.

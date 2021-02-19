@@ -1,0 +1,78 @@
+{{>toc}}
+
+h1. Link Dynamic Node Mapping
+
+By "Node Mapping" we mean which nodes a link is connected to.  Most links can change which nodes they're connected to in run-time.  This can be very useful:
+
+* Jumpers use this feature when they disconnect from and connect to different sockets,
+* You can manually move links around for various debug & tuning purposes,
+* You can keep spare links off to the side and hook them into a network when needed.
+
+h3. The Node Map
+
+The link's _mNodeMap_ array shows which nodes it is currently connected to.  You can display this array on Trick View.  The link's _mNumPorts_ defines how many nodes the link connects to, and therefore how big the _mNodeMap_ array is.  So to view the link's node map on Trick View, select array offsets from 0 to _mNumPorts_ minus 1.  
+
+Whenever you change a link's node connections, they'll be reflected in _mNodeMap_.
+
+Some links can change their node map automatically (in particular: Jumpers).  But you can also change them yourself as desired.  You can't set _mNodeMap_ directly.  Rather, every link has special controls you can use via Trick View to move them around.  The controls and how to use them are detailed below.
+
+h3. Manually Moving a Link
+
+Via Trick View, you can manually change a link's node map one node at a time.  Every link has 3 terms you use to move it, which you set in this order:
+
+# Set _*mUserPortSelect*_:  This specifies which of the link's [[ports|glossary#ports]] you are moving.  The ports number from 0 to _mNumPorts_ - 1, just like _mNodeMap_.  Most link's ports have a specific purpose.  For instance, most fluid conductors (valves, pumps, etc) are 2-port links, and Port 0 corresponds to their inlet and Port 1 to their exit.  This value defaults to -1, and returns to -1 after a command attempt.
+# Set _*mUserPortSelectNode*_: This specifies which node to move the selected port to.  This can include the network's Ground node.  The nodes range in number from 0 to _mNodeList.mNumNodes_ - 1, which _mNumNodes_ - 1 being the network's Ground node.  You can skip setting this if you are using the _GROUND_ or _DEFAULT_ commands below.  This value defaults to -1, and returns to -1 after a command attempt.
+# Set _*mUserPortSetControl*_: This is the "fire" command.  It is an enumerated type that has these possible values:
+** *READY*: this is the default value, and also indicates successful completion of a move.
+** *EXECUTE*: setting this causes the link to attempt to move its specified port to the specified node.  This term will then change to either _READY_ or _FAILED_ depending on the result.
+** *GROUND*: setting this causes the link to attempt to move its specified port to the network's Ground node.  This command is a shortcut so you don't have to set _mUserPortSelectNode_ to the Ground node's number.  This term will then change to either _READY_ or _FAILED_ depending on the result.
+** *DEFAULT*: setting this causes the link to attempt to move its specified port to its default node.  The default nodes are the original nodes the link is connected to when the network is initialized.  This command is a shortcut so you don't have to set _mUserPortSelectNode_ to the default node's number.  This term will then change to either _READY_ or _FAILED_ depending on the result.
+** *FAILED*: this value indicates a failed move attempt.  Link's will fail to move if you give them invalid _mUserPortSelect_, or _mUserPortSelectNode_ values.  The link will also output a detailed message of why the command failed to the Health & Status log.
+
+h3. Verifying the Move
+
+There are 3 ways to verify that a manual move attempt was successful:
+
+* The link's _mUserPortSetControl_ term will change back to _READY_ after successfully completing the move.
+* The link's _mNodeMap_ array position for the commanded port will change to the node number you commanded.
+* The link will output an INFO message to the Health & Status log describing which port was moved to which node, and that it was a user-commanded move.
+
+When a move fails, the link remains attached to the same node it had before.  A failure doesn't break or disable the link, so you can try again with different inputs.
+
+h3. Examples
+
+Here I am setting up the controls to move a link called _tank_.  These are the default values when I first call up the terms in Trick View.  The link has 2 ports, and they're currently mapped to Nodes 1 and 2:
+
+p=. !images/Gunns_Wiki_Node_Map_Controls_Default.PNG!
+
+I want to move this tank's Port 0 over to Node 0, so I set the terms and select EXECUTE like so:
+
+p=. !images/Gunns_Wiki_Node_Map_Controls_Execute.PNG!
+
+Hers is the successful result on Trick View:
+
+p=. !images/Gunns_Wiki_Node_Map_Controls_Success.PNG!
+
+...and the success message in the Health & Status log:
+
+<pre>
+INFO | GUNNS        | +000 00:00:01 | 2015-07-24T16:42:00Z | GunnsBasicLink.cpp:407 setPort() |
+ testSimObject.fluid.tank user moved port 0 from node 1 to node 0.
+</pre>
+
+Here I am setting the controls for a move that will fail:
+
+p=. !images/Gunns_Wiki_Node_Map_Controls_Execute_Bad.PNG!
+
+And the results indicating failure:
+
+p=. !images/Gunns_Wiki_Node_Map_Controls_Failure.PNG!
+
+<pre>
+WARN | GUNNS        | +000 00:00:02 | 2015-07-24T18:23:10Z | GunnsBasicLink.cpp:500 checkPortDuplication()  |
+ testSimObject.fluid.tank aborted setting a port: ports cannot share the same non-boundary node 0.
+</pre>
+
+h2. See Also
+
+[[More_On_Link_Node_Mapping]] - defaults, checkpointing, troubleshooting, etc.

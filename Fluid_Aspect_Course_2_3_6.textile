@@ -1,0 +1,27 @@
+h1. Fluid Aspect Course 2.3.6: Acceleration/Gravity & Pressure Head
+
+In the real world, a column of fluid under acceleration experiences a pressure rise from "top" to "bottom".  This is why we feel 14.7 psi of air pressure at sea level, because of the column of air above us in the 1-g acceleration of earth's gravity.  The amount of pressure rise is given by this equation:
+
+p=. dp = &rho;gh,
+
+where _dp_ is the delta-pressure (Pa) between top and bottom points _(p ~bottom~ - p ~top~)_, _rho_ is the fluid density (kg/m3), _g_ is the acceleration magnitude (m/s2), and _h_ is the distance (m) between top and bottom points.  Note that this formula gives pressure in (Pa) but GUNNS typically uses (kPa) so make sure to convert the units when appropriate.
+
+In systems that are always in micro-gravity, like on ISS, this affect never occurs so it can be ignored.  However in terrestrial liquid systems or liquid systems on an accelerating vehicle (like a launch vehicle), this is a very important effect.  It mainly shows up in liquid containers at different heights relative to the acceleration direction.  The height term in this effect is commonly called "pressure head".  
+
+Here's an example picture of such a "gravity-fed" terrestrial system from Wikipedia.  The height of the tank above the reservoir causes flow between them:
+
+p=. !https://upload.wikimedia.org/wikipedia/commons/e/e6/Headpressure.GIF!
+
+The problem is that GUNNS doesn't model this effect automatically so you have to take extra steps to model it.
+
+1) In a [[GunnsFluidAccum]] link, you configure its internal bellows pressure curve to add pressure in proportion to the bellows position.
+
+2) You can use a [[GunnsFluidPotential]] link between two nodes as a conductor that can also model the pressure head.  Calculate the delta-pressure in an external model (like a Spotter) and give it to the link's source pressure term.
+
+GUNNS doesn't know about directionality, so it is up to you to find the component of the acceleration along the column of interest.
+
+Here is a GunnsDraw fluid network drawing that is equivalent to the above picture, demonstrating both methods:
+
+<div align=center>!images/Gunns_Wiki_Fluid_2_3_6.PNG!</div>
+
+[[Previous Page|Fluid_Aspect_Course_2_3_5]] / [[Next Page|Fluid_Aspect_Course_2_3_7]]

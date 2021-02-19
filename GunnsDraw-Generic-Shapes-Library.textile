@@ -1,0 +1,20 @@
+These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Generic.xml** shape library. These are listed by the order they appear in the shape library in Draw.io:
+
+|[[Network|GunnsDraw Network]] |=. !gunnshow/docs/shapes/GunnsDrawNetwork.png! |
+|[[Data Table|GunnsDraw Data Table]] |=. !gunnshow/docs/shapes/GunnsDrawDataTable.png! |
+|[[Socket List|GunnsDraw Socket List]] |=. !gunnshow/docs/shapes/GunnsDrawSocketList.png! |
+|[[Spotter (Empty)|GunnsDraw Spotter (Empty)]] |=. !gunnshow/docs/shapes/GunnsDrawSpotterEmpty.png! |
+|[[Ground Node|GunnsDraw Ground Node]] |=. !gunnshow/docs/shapes/GunnsDrawGroundNode.png! |
+|[[Basic Node|GunnsDraw Basic Node]] |=. !gunnshow/docs/shapes/GunnsBasicNode.png! |
+|[[Basic Node Frame|GunnsDraw Basic Node Frame]] |=. !gunnshow/docs/shapes/GunnsBasicNodeFrame.png! |
+|[[Reference Node|GunnsDraw Reference Node]] |=. !gunnshow/docs/shapes/GunnsDrawReferenceNode.png! |
+|[[Link Ports|GunnsDraw Link Ports]] |=. !gunnshow/docs/shapes/GunnsDrawLinkPorts.png! |
+|[[Basic Conductor|GunnsBasicConductor]] |=. !gunnshow/docs/shapes/GunnsBasicConductor.png! |
+|[[Basic Capacitor|GunnsBasicCapacitor]] |=. !gunnshow/docs/shapes/GunnsBasicCapacitor.png! |
+|[[Basic Potential|GunnsBasicPotential]] |=. !gunnshow/docs/shapes/GunnsBasicPotential.png! |
+|[[Basic Source|GunnsBasicSource]] | !gunnshow/docs/shapes/GunnsBasicSource.png! |
+|[[Basic Socket|GunnsBasicSocket]] |=. !gunnshow/docs/shapes/GunnsBasicSocket.png! |
+|[[Basic Jumper|GunnsBasicJumper]] |=. !gunnshow/docs/shapes/GunnsBasicJumper.png! |
+|[[Basic External Supply|GunnsBasicExternalSupply]] |=. !gunnshow/docs/shapes/GunnsBasicExternalSupply.png! |
+|[[Basic External Demand|GunnsBasicExternalDemand]] |=. !gunnshow/docs/shapes/GunnsBasicExternalDemand.png! |
+|[[Reference Node (Vent)|GunnsDraw Reference Node Vent]] |=. !gunnshow/docs/shapes/GunnsDrawReferenceNodeVent.png! |

@@ -1,0 +1,24 @@
+These are gunns/ repo classes for which TS21 have their own forked versions that we do not support:
+* gunns/bin/archive_scripts/create_archive.pl
+* ms-utils/simulation/hs/
+
+These must remain the TS21 version so they can keep their old UT architecture:
+* gunns/test/utils/Makefile.default
+* gunns/test/utils/lcov-wrapper.pl
+* gunns/test/make_all_ut.sh
+
+These files in TS21 are no longer supported due to lack of unit testing of their changes:
+* gunns/aspects/electrical/Converter/Converter.hh, .cpp
+* gunns/aspects/electrical/Converter/ConverterSensors.cpp
+* gunns/aspects/electrical/Switch/Switch.hh, .cpp
+* gunns/aspects/electrical/SwitchCard/SwitchCardElect.hh, .cpp
+* gunns/aspects/electrical/PowerBus/PowerBusElect.hh, .cpp
+* gunns/aspects/electrical/UserLoad/UserLoadBase.hh, .cpp
+* gunns/aspects/electrical/IPS/IpsElect.hh
+* gunns/aspects/thermal/network/ThermalNetwork.cpp
+* gunns/aspects/fluid/conductor/GunnsFluidEqConductor.hh
+* gunns/core/GunnsFluidExternalDemand.hh
+* gunns/core/GunnsFluidExternalSupply.hh
+
+These files in TS21 are no longer supported due to being obsolete or deprecated:
+* gunns/aspects/electrical/Diode/DiodeElect.hh, .cpp

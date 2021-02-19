@@ -1,0 +1,27 @@
+*TODO* update or remove once we release to github.com...
+
+h1. Intro Course 3.1.1: Repository Access
+
+We use the "ESGL GitLab":https://esgl-gitlab.jsc.nasa.gov/ for our git host and access control.  See [[Getting Started: Clone Git Repositories|getting_started#clone-git-repositories-or]] for information on how to get access to our GUNNS repositories.
+
+The GUNNS group in ESGL GitLab provides access to these repositories:
+
+* gunns
+* gunns-ts-models
+* ms-utils
+* icd-tools
+* gunnshow
+* gunnsite
+* gunns-dev
+
+If you're missing the needed read access, or need write access, contact your friendly neighborhood GunnSmiths or the _tricklab_ system administrators.
+
+Once you have the needed access, follow the steps to clone and setup your repositories in: [[Getting Started: Clone Git Repositories|getting_started#clone-git-repositories-or]].  Note that the larger ER and FOD projects that use GUNNS (NExSyS, TS-21, etc.) have differing arrangements of which submodules they include and where they're located.  For instance, NExSyS currently uses _gunns/ms-utils_ and _gunns/gunns_ts-models_.  TS-21 uses neither.  If you're working in one of these projects, contact its GUNNS lead for help with setting up.
+
+h2. Branches and More Git
+
+Unless you're working in a specific GUNNS development project, we suggest you work off of the *origin/master* branch - this always sits at the latest official GUNNS release and is the most guaranteed to work.
+
+See [[git Hints for Young Gunns|Git_Hints_for_Young_Gunns]] for more git advice and info.
+
+[[Previous Page|Intro_Course_Start]] / [[Next Page|Intro_Course_3_1_2]]

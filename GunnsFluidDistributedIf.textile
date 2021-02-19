@@ -1,0 +1,50 @@
+!gunnshow/docs/shapes/GunnsFluidDistributedIf.png!
+
+h2. Background
+
+This link is the GUNNS implementation of the _Distributed Fluid Simulation Interface Standard_ (TODO link to reference).  It is similar to [[GunnsFluidExternalSupply]] and [[GunnsFluidExternalDemand]], but combines their functions into a single link, with improved performance and stability across high latency interfaces.  This link is intended for combining fluid networks in separate simulations, but can also be used within the same simulation.
+
+These links work in pairs, with each member of the pair residing in different networks, similar to the GunnsFluidExternalSupply and Demand.  In this case, however, both links are of this same type.  They implement the same kind of Supply and Demand roles as the former links, and they automatically handshake between themselves and swap roles when needed to ensure stability, by keeping the Supply role on the side with the larger local network capacitance.
+
+h2. How To Use In GunnsDraw
+
+(Note this link is not available in the obsolete GunnShow tool.)
+
+The picture below illustrates how to connect the GunnsFluidDistributedIf to a node in its network.  This picture shows a pair of links in different networks, and the data that is transported between them across the interface.
+
+!gunnshow/docs/shapes/GunnsFluidDistributedIfConnections.png!
+
+In this picture, _link_a_ is connected to Node 0 in the left-hand side network, and _link_b_ is connected to Node 7, in the other network.  Both nodes are capacitive, i.e. they have a capacitor-style link on them, such as a [[GunnsFluidCapacitor]] or [[GunnsFluidTank]].  
+
+h3. Port Connection Rules
+
+These are limitations on the port connections to nodes that the link enforces in run-time:
+
+* Port 0 cannot connect to the Ground node.
+
+h3. Other Rules
+
+These are extra rules you should always try to follow:
+
+* The connected node must be capacitive, as this link requires a pointer to the node's capacitor link in its config data (below).
+* Both nodes in the paired networks should should have the same default volume, via their capacitor links.  These GunnsFluidDistributedIf links unify the two nodes to act like one of those volumes.
+
+h3. Configuration Data Parameters:
+
+* *isPairMaster* (default = false):  One link in the pair should be designated as the master, by setting this flag True.  This is used as a tie-breaker between the links when hand-shaking between the Supply and Demand roles.  If both links have this flag as the same value, this can cause the interface to not function properly.
+* *useEnthalpy* (default = false):  This determines whether the pair transfers fluid energy as temperature or specific enthalpy.  Both links in the pair should use the same value here.  When these are false, the _mEnergy_ term in their interfacing data represents fluid temperature (in degrees Kelvin).  When these are true, the _mEnergy_ term is specific enthalpy, in (J/kg).  A mismatch in this value between the links is very bad -- make sure they are the same in both links!  When both sides of the interface are using this GunnsFluidDistributedIf link, using either True or False in this field has identical performance and there is no advantage to either (but both links in the pair must use the same value!)  However when interfacing to a non-GUNNS model, using Enthalpy (true) will be better for conserving energy, but using Temperature (false) will be better for matching temperature, if the other model doesn't have identical fluid properties as GUNNS.  Usually, Enthalpy will be the better choice.
+* *demandOption* (default = false):  This is an optional setting to trade stability for increased flow in the interface.  By default (false), the link favors stability, and may restrict flow across the interface more than you want.  If you need more flow, and can handle more risk of instability in the interface, set this flag true in both links of the pair.
+* *capacitorLink* (default = 0, must not equal 0):  This is the address of the [[GunnsFluidCapacitor]] or derived link connected to the same node as this link.  For example in the picture above, this value for _link_a_ would be: _&network- >vol0_.
+
+h3. Input Data Parameters:
+
+* *malfBlockageFlag* (default = false):  Just like [[GunnsFluidExternalDemand]], this malfunction can be used to isolate the pair from each other.
+* *malfBlockageValue* (default = 0.0, must be (0-1)):  Same as [[GunnsFluidExternalDemand]].
+
+h2. Common Problems
+
+* TBD.
+
+h2. References
+
+* "Distributed Fluid Simulation Interface Standard" J. Harvey, Draft, June 2019.

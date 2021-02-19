@@ -1,0 +1,97 @@
+h1. GUNNS Fluid Aspect Course
+
+[[Summary and Synopsis|Fluid_Aspect_Course_Summary]]
+[[Prerequisites and Presentation|Fluid_Aspect_Course_0]]
+
+h2. 1. What is the Fluid Aspect and what do we use it for
+
+p(. 1.1 [[What is the Fluid Aspect?|Fluid_Aspect_Course_1_1]]
+1.2 [[Vehicle Systems: Environmental Control & Life Support (ECLSS)|Fluid_Aspect_Course_1_2]]
+1.3 [[Vehicle Systems: Active Thermal Control (ATCS)|Fluid_Aspect_Course_1_3]]
+1.4 [[Vehicle Systems: Propulsion (Prop)|Fluid_Aspect_Course_1_4]]
+1.5 [[Vehicle Systems: Others|Fluid_Aspect_Course_1_5]]
+
+h2. 2. Fluid mechanics & thermo as implemented in GUNNS
+
+p(. 2.1 [[Overview|Fluid_Aspect_Course_2_1]]
+2.2 [[Fluid Properties|Fluid_Aspect_Course_2_2]]
+
+p(((. 2.2.1 [[Types & Phase|Fluid_Aspect_Course_2_2_1]]
+2.2.2 [[The T-s Diagram|Fluid_Aspect_Course_2_2_2]]
+2.2.3 [[PVT & Equations of State|Fluid_Aspect_Course_2_2_3]]
+2.2.4 [[Enthalpy & Heat|Fluid_Aspect_Course_2_2_4]]
+2.2.5 [[Entropy & Internal Energy|Fluid_Aspect_Course_2_2_5]]
+2.2.6 [[Other Properties|Fluid_Aspect_Course_2_2_6]]
+2.2.7 [[Fluid Objects|Fluid_Aspect_Course_2_2_7]]
+
+p(. 2.3 [[Mechanics & Thermodynamics|Fluid_Aspect_Course_2_3]]
+
+p(((. 2.3.1 [[PVT Interaction|Fluid_Aspect_Course_2_3_1]]
+2.3.2 [[Phase Change|Fluid_Aspect_Course_2_3_2]]
+2.3.3 [[Fluid Flow|Fluid_Aspect_Course_2_3_3]]
+2.3.4 [[Thermo Processes on the T-s Diagram|Fluid_Aspect_Course_2_3_4]]
+2.3.5 [[Heat Transfer & Transport|Fluid_Aspect_Course_2_3_5]]
+2.3.6 [[Acceleration/Gravity & Pressure Head|Fluid_Aspect_Course_2_3_6]]
+2.3.7 [[Conservation of Mass & Energy|Fluid_Aspect_Course_2_3_7]]
+
+p(. 2.4 [[The GUNNS Effects|Fluid_Aspect_Course_2_4]]
+
+p(((. 2.4.1 [[Conductance|Fluid_Aspect_Course_2_4_1]]
+2.4.2 [[Capacitance|Fluid_Aspect_Course_2_4_2]]
+2.4.3 [[Potential Source|Fluid_Aspect_Course_2_4_3]]
+2.4.4 [[Flow Source|Fluid_Aspect_Course_2_4_4]]
+2.4.5 [[Effect Combinations|Fluid_Aspect_Course_2_4_5]]
+
+p(. 2.5 Fluid Links and Nodes
+
+p(((. 2.5.1 [[The Fluid Link|Fluid_Aspect_Course_2_5_1]]
+2.5.2 [[The Fluid Node|Fluid_Aspect_Course_2_5_2]]
+
+p(. 2.6 [[Run Sequence|Fluid_Aspect_Course_2_6]]
+
+p(((. 2.6.1 [[Fluid Transport|Fluid_Aspect_Course_2_6_1]]
+2.6.2 [[Integrate Flows and Associated Errors|Fluid_Aspect_Course_2_6_2]]
+
+h2. 3. Typical interactions with other aspects
+
+p(. 3.1 [[Overview of Aspect Interfaces|Fluid_Aspect_Course_3_1]]
+3.2 [[T, Q Interface with Thermal|Fluid_Aspect_Course_3_2]]
+3.3 [[Valve Position Interface with Signal|Fluid_Aspect_Course_3_3]]
+3.4 [[N, &tau; Interface with Signal|Fluid_Aspect_Course_3_4]]
+3.5 [[Sensors Interface with Signal|Fluid_Aspect_Course_3_5]]
+
+h2. 4. Building fluid networks in GunnsDraw
+
+p(. 4.1 [[Network Scope|Fluid_Aspect_Course_4_1]]
+4.2 [[Fluid Types|Fluid_Aspect_Course_4_2]]
+
+p(((. 4.2.1 [[Fluid Config|Fluid_Aspect_Course_4_2_1]]
+4.2.2 [[Fluid States|Fluid_Aspect_Course_4_2_2]]
+
+p(. 4.3 [[Layout Do's & Dont's|Fluid_Aspect_Course_4_3]]
+4.4 [[Boundaries|Fluid_Aspect_Course_4_4]]
+4.5 [[Network Solver Config|Fluid_Aspect_Course_4_5]]
+4.6 [[Special Objects & Capabilities|Fluid_Aspect_Course_4_6]]
+4.7 [[Big Table of Links|Fluid_Aspect_Course_4_7]]
+
+h2. 5. Tuning
+
+p(. 5.1 [[Overview of Tuning|Fluid_Aspect_Course_5_1]]
+5.2 [[Reducing the Variables|Fluid_Aspect_Course_5_2]]
+5.3 [[Tuning Conductors|Fluid_Aspect_Course_5_3]]
+5.4 [[Tuning Pressure-Sensitive Valves|Fluid_Aspect_Course_5_4]]
+5.5 [[Tuning Pumps & Fans|Fluid_Aspect_Course_5_5]]
+5.6 [[Tuning Thermal|Fluid_Aspect_Course_5_6]]
+
+h2. 6. Interfacing fluid networks together
+
+p(. 6.1 [[General Guidelines|Fluid_Aspect_Course_6_1]]
+6.2 [[External Fluid Config|Fluid_Aspect_Course_6_2]]
+6.3 [[Sim Bus Interface|Fluid_Aspect_Course_6_3]]
+6.4 [[Alternate Setups|Fluid_Aspect_Course_6_4]]
+
+h2. 7. Run-Time
+
+p(. 7.1 [[Common H&S Messages|Fluid_Aspect_Course_7_1]]
+7.2 [[Checking Nodes Health|Fluid_Aspect_Course_7_2]]
+7.3 [[Checking Mass Overflows & Conservation Errors|Fluid_Aspect_Course_7_3]]

@@ -1,0 +1,23 @@
+h1. NASA Technology Disclosure
+
+GUNNS has NASA Technology Disclosures:
+
+h3. Original Release v14
+
+Reference Number: MSC-25468-1.  More information can be found in the following links:
+
+* "NASA Software Catalog 2015-16":https://software.nasa.gov/NASA_Software_Catalog_2015-16.pdf (see pg. 99)
+* "Article on Tech Briefs":http://www.techbriefs.com/component/content/article/ntb/tech-briefs/information-sciences/23493
+
+h3. Release v17
+
+Currently available to the general public from the NASA software catalog:
+
+* "https://software.nasa.gov/software/MSC-26290-1":https://software.nasa.gov/software/MSC-26290-1
+
+h3. Release v19
+
+Approved for open source release.  Also available for U.S. govt. purposes from the NASA software catalog:
+
+* "https://software.nasa.gov/software/MSC-26727-1":https://software.nasa.gov/software/MSC-26727-1
+

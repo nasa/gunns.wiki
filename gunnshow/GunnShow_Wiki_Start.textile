@@ -1,0 +1,40 @@
+h1. GunnShow Wiki (OBSOLETE)
+
+*Note* that GunnShow is no longer maintained or released.  It has been replaced by [[GunnsDraw|GunnsDraw_Wiki_Start]].  We're keeping this Wiki section for legacy GunnShow users to help migrate to GunnsDraw.  Also note that we haven't updated most of this GunnShow wiki, so it will contain information that is no longer accurate.
+
+This wiki will contain supplemental information that isn't covered in the user's guide.
+
+h2. User's Guide
+
+GunnShow has a User's Guide that is included with the GUNNS software.  See your GUNNS install at gunns/gunnshow/docs/users_guide.html, or see this public guide here:
+
+"GunnShow User's Guide":https://tricklab.jsc.nasa.gov/docs/gunnshow/users_guide.html (JSC only) - This is a public hosting of the user's guide from the latest GUNNS release.  
+* Note this is only visible inside the JSC firewall.
+* Note that in this public hosting of the user's guide, GUNNS source code listings normally available within the Doxygen content are hidden.  To see these listings, reference the built user's guide in your own install.
+* Note that this public hosting may reflect the latest development for the upcoming release, and will not necessarily match the content of your repository if you have an older release version.
+
+h2. User's Guide (Supplemental)
+
+*{color:red}!* [[Pitfalls_and_Workarounds]]
+[[Visio Versions|Visio_Version]]
+[[Installing GunnShow|Installing_GunnShow]]
+*{color:red}!* [[First-time User Setup|First_Time_Visio_Setup]]
+[[Build the GunnShow User's Guide|Build_Users_Guide]]
+[[Visio Access for Internal ER Users|Internal_ER_Access]]
+[[Link help pages|Link_Help_Pages]]
+[[Special shape data syntax & tricks|Special_Shape_Data_Syntax]]
+[[Add a spotter object to your network|Using_Spotters]]
+[[Debug network export problems|Debug_Network_Export]]
+[[Cleaning out the Document Stencil|Cleaning_Out_the_Document_Stencil]]
+[[Fluid network intricacies|Fluid_Network_Specifics]]
+[[Crop exported .pdf images|GunnShow_Wiki_Crop_Pdf]]
+
+h2. Developer's Guide (Supplemental)
+
+[[First-time Visual Studio Setup|First_Time_Visual_Studio_Setup]]
+[[Create new link shapes|Create_New_Shapes]]
+[[Modify network manager templates|Modify_Manager_Templates]]
+[[Install new build on rd1|Rd1_installation]]
+[[Add to or modify the fluid, chemical compound & reaction types|Modify_Fluid_Types]]
+[[Visio 2016 & Visual Studio 2017 Notes|Visio_2016_Notes]]
+[[More Visual Studio Notes|More-Visual-Studio-Nodes]]

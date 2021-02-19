@@ -1,0 +1,23 @@
+h1. Fluid Aspect Course 7.2: Checking Nodes Health
+
+When developing a new network, it's a good idea to spot-check the nodes in RUN for reasonable values.  Bad problems will be easy to spot here.
+
+In Trick View, list the pressure, pressure correction and temperature values from all of the network nodes and do a visual inspection for reasonableness:
+
+h3. Node Content Pressures
+
+In the network's _netNodes[#].mContent.mPressure_, list the entire array.  These are the node pressures in (kPa).
+
+h3. Node Content Temperatures
+
+In the network's _netNodes[#].mContent.mTemperature_, list the entire array.  These are the node temperatures in (K).
+
+h3. Node Pressure Corrections
+
+In the network's _netNodes[#].mPressureCorrection_, list the entire array.  These are the node pressure corrections for state error in (kPa).  These should generally be less than 1.
+
+Here's an example Trick View screengrab for a healthy network that has 7 nodes in it (including Ground):
+
+p=. !images/Gunns_Wiki_Fluid_7_2.PNG!
+
+[[Previous Page|Fluid_Aspect_Course_7_1]] / [[Next Page|Fluid_Aspect_Course_7_3]]

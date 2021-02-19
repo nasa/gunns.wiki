@@ -1,0 +1,11 @@
+h1. Fluid Aspect Course 2.4: The GUNNS Effects
+
+Units of the system of equations: (kg*mol/s).
+
+p=. [A]{p} = {w}
+
+* *Source Vector* {w}: (kg*mol/s)
+* *Potential Vector* {p}: (kPa)
+* *Admittance Matrix* [A]: (kg*mol/s/kPa) 
+
+[[Previous Page|Fluid_Aspect_Course_2_3_6]] / [[Next Page|Fluid_Aspect_Course_2_4_1]]

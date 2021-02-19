@@ -1,0 +1,23 @@
+h1. Fluid Aspect Course 3.3: Valve Position Interface with Signal
+
+A valve's fluid position is usually controlled by some kind of signal aspect that models its driving mechanism.  These may be motors, solenoids, or manually driven, with all manner of control schemes.  Regardless, the interface to the fluid aspect is always the same: the signal aspect sends the position to the fluid aspect as the fraction of fully-open cross-sectional flow area (0-1).  0 totally blocks flow, and 1 is fully open.
+
+[[This page has details on the exact terms to interface for various fluid link types|common_sim_bus_interfaces#signal-fluid-valve-control-interface]].
+
+All fluid conductor flows are &#7745; = G * f(dp, &rho;), where conductance _G_ represents the path's cross-sectional area.  If we hold _dp_ and _&rho;_ constant, then flow rate is proportional to the area.  The valve position scales the area, so the flow rate is proportional to the valve position.
+
+However, keep in mind 2 things:
+
+* Flow through the nearby system affects the pressures across the valve, so usually when you change the valve position, the pressures will change too.  Thus in practice you don't always get the directly proportional relationship between position and flow rate.
+
+* Depending on the internals of the valve mechanism, the position of the valve from the user's interface (like a knob, handle, degrees of rotation, etc) does not equate directly to fluid position (flow area).  Valve models usually ignore this distinction, but sometimes it might be important.  The fluid aspect doesn't care, so it is up to the signal aspect to model that relationship if it is needed.
+
+Below is an example of a valve flow rate and delta-pressure as its position is swept.  This shows the typical non-linear interaction that results from being in a complex system:
+
+p=. !images/Gunns_Wiki_Fluid_3_3.png!
+
+h3. Option: No Interface
+
+The fluid aspect valves are perfectly happy if there isn't a valve controller signal aspect controlling them.  You can leave a valve not interfaced, and initialize its _mPosition_ and it will stay at that position.  You can change _mPosition_ manually in run-time.  This is useful for tuning the valve performance before integrating it with the signal aspect.
+
+[[Previous Page|Fluid_Aspect_Course_3_2]] / [[Next Page|Fluid_Aspect_Course_3_4]]

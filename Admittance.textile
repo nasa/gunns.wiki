@@ -1,0 +1,77 @@
+{{>toc}}
+
+h1. Admittance
+
+h2. Terminology
+
+The terms "admittance" and "[[Conductance]]" are loosely interchangeable in GUNNS.  When we talk about the main system of equations that GUNNS solves, we call the [A] matrix in the _[A]_ _{p}_ _= {w}_ system "admittance matrix".  In Nodal Analysis, this same matrix is sometimes called the "conductance matrix", but these terms mean the same thing in this context.  
+
+We choose to call [A] the admittance matrix because it contains more than just the conductance effect.  It also contains part of the [[Capacitance]] effect, and it would contain part of the [[Inductance]] effect (which we've not yet used in GUNNS).  So, not only does [A] describe the ability of nodes to conduct between each other, but it also describes their ability to admit flow into and out of themselves through other means.  Thus we think "admittance" is a better descriptor for it[1].
+
+In conductance links and in the conductance effect in general, we sometimes refer to variations or linearizations of the link's conductance as its "admittance", just as a way to delineate terms.  Unfortunately, we weren't always consistent in when to use which name.  For instance, when fluid conductors [[linearize|Fluid_Linearization]] the standard GUNNS fluid [[flow equation|Standard_Flow_Equation]], they call method _GunnsFluidUtils::computeAdmittance_ passing in the link's effective conductance, but they store the linearized result in a term called "system conductance" for eventual placement in the link's admittance matrix.  We realize this inconsistent naming may seem confusing and someday maybe we'll be able to refactor the code to clean this up!
+
+h2. Admittance Matrix
+
+In the basic Nodal Analysis that GUNNS uses, the admittance matrix is _always_ a square symmetrical "positive-definite":http://en.wikipedia.org/wiki/Positive-definite_matrix matrix.  This applies to both the network's admittance matrix (encompassing the entire network) and every link's admittance matrix (just its subset of the network).  Any easy way to remember what this matrix is supposed to look like is this:
+
+* Diagonals must always be >= 0
+* Off-diagonals must always be <= 0
+* Off-diagonals must always be symmetric, i.e. [1,2] = [2,1], etc.
+
+Here are some examples of valid 2x2 admittance matrices:
+
+p=. !images/Gunns_Wiki_Valid_Admittance_Matrix.PNG!
+
+And here are some bad admittance matrices, highlighting the values that violate the above rules:
+
+p=. !images/Gunns_Wiki_Invalid_Admittance_Matrix.PNG!
+
+Note that the above is not a strictly correct definition of positive-definite matrices, but it's close enough for our purposes.
+
+In the code, the matrix is stored as a single-dimension array, not in 2 dimensions.  So a 2-port link's admittance matrix is an array of size 4, and a 16-node network's matrix (not counting the Ground node) is an array of size 16 ^2^.  The matrix is stored in the array by row, column as:
+
+p=. !images/Gunns_Wiki_Admittance_Matrix_Storage.PNG!
+
+The diagonals _i = { (0,0), (1,1), (2,2), ...}_ of the _n x n_ matrix are always at locations _i*n + i_ in the array.
+
+h3. The Link's Admittance Matrix
+
+Every GUNNS link has its own admittance matrix, class attribute _mAdmittanceMatrix_.  This is a subset of the network's admittance matrix and only consists of the link's contributions to the nodes that it connects to.  The link's admittance matrix is always its number of port _n x n_ in size, so a 2-port link has a 2 x 2 admittance matrix.
+
+h3. The Network's Admittance Matrix
+
+The _Gunns_ solver class builds the network's [A] matrix as the sum of all of the link's individual [A] matrices.  Each link's [A] element is added into the row/column of the network's [A] based on the link's node mapping, i.e. which node each link port is attached to.  A link whose port 0 is mapped to network node 1 will have its row/column 0 terms added to the row/column 1 terms of the network's matrix.  The links own their node mapping; this allows them to change their mapping on the fly, i.e. change which nodes they connect to, and the network solution follows the change.  The following picture illustrates how multiple links' individual contributions are combined into the total network's [A] matrix:
+
+p=. !images/Gunns_Wiki_Building_Network_Admittance_Matrix.PNG!
+
+h3. Decomposition & Debugging
+
+The _Gunns_ solver stores the network's [A] matrix in its _mAdmittanceMatrix_ array.  As part of the network solution, this array is decomposed into an alternate form (see [[Cholesky_Method]]) and stored back into the same _mAdmittanceMatrix_ term.  This is mainly done to save computer memory, as the matrix gets very large for typical networks.  GUNNS networks are typically very "sparse":http://en.wikipedia.org/wiki/Sparse_matrix, but we don't compress the matrix because the network topography can change every pass (due to link node re-mapping), and re-ordering or optimizing the compression every pass would incur more CPU operations than it's worth.
+
+Problems with the network solution's linear algebra solver (Cholesky or [[SOR_Method]], etc) are usually caused by a badly-formed admittance matrix prior to the solution.  GUNNS does not check the matrix for the validity rules described above because it would take too long.  It will let a bad matrix die in the linear algebra solver to save time, but this usually results in a corrupted post-solution _mAdmittanceMatrix_.  You need visibility into the pre-solution _mAdmittanceMatrix_ to find such problems.  Fortunately, the _Gunns_ class has debug features to let you see the pre-solution _mAdmittanceMatrix_.  See [[solver#debugging]].
+
+h3. Conditioning the Admittance Matrix
+
+A significant issue in computational solutions of _[A]_ _{p}_ _= {w}_ arises when the admittance matrix is "ill-conditioned":http://en.wikipedia.org/wiki/Condition_number.  In GUNNS, this happens for non-capacitive nodes, or nodes with a very small capacitance relative to the conductances incident on them.  The problems that arise are:
+
+p(((. *1)* Singular matrices are impossible to invert or decompose numerically; they are basically the linear algebra equivalent of a divide-by zero, and the solution goes undefined.  An isolated group (island) of one or more non-capacitive nodes creates a singular matrix.
+
+p(((. *2)* Ill-conditioned matrices can cause significant rounding errors in their computational solution, in some cases so bad that the solution has unacceptable noise or "walks-off", i.e. slowly drifts up or down when the correct solution would be constant.  This tends to occur when the node's capacitance is smaller than the sum of the incident conductances, and worsens as the capacitance gets smaller relative to the conductance.  This is a limitation of the nodal analysis method in general, and we don't have a perfect solution for this in all cases. *TODO* _elaborate workarounds_
+
+Since the singular matrix problem 1) arises from the use of non-capacitive nodes, we could have designed GUNNS to require that all nodes be capacitive.  However this was undesirable for the electrical aspect in particular -- the vehicle power distribution systems we've tended to model in GUNNS so far have so little real capacitance that the modellers prefer to ignore it completely.  We've built very large electrical networks with zero capacitance in them at all!  Also, because of the mass overflow limitation in the fluid aspect, sometimes it is better to use non-capacitive nodes in certain places in fluid networks.  Allowing the option to have non-capacitive nodes in GUNNS provides greater flexibility to our users.
+
+To avoid the singular matrix problem 1), the [[Solver]] cheats a little by by massaging or "conditioning" the system of equations when necessary.  This takes the form of a very small conductance to Ground, applied on the diagonal of _[A]_ for non-capacitive nodes.  This ties all non-cap nodes to Ground so that when they're isolated, they solve to zero instead of going undefined.  The value of this "leak" conductance to Ground is extremely small, just enough for the Cholesky method to be able to decompose the matrix, and as small as possible to limit the leak flow or a significant drop in nearby potentials when the conditioned node is not isolated (see 4) below).
+
+First, for each row in _[A]_, we check whether the row is conditioned.  The row is conditioned if the diagonal A ~ii~ is greater than the sum of the off-diagonals A ~ij~, j&ne;i.  Since the off-diagonals are always negative, we flip the sign of the off-diagonal sum to compare it to the diagonal.  If the off-diagonal sum is equal to the diagonal, then the row is ill-conditioned and we proceed with conditioning it.  The conditioning value is calculated as *max* ( DBL_EPSILON, A ~ii~ ) * 1.0E-15.  This is then added to A ~ii~, creating the conditioning conductance effect to Ground.
+
+In avoiding the singular matrix problem 1) above, there are some undesirable side-effects of this conditioning:
+
+p(((. *3)* Non-capacitive nodes that are isolated from any other capacitance, potential or flow source effects go to zero potential.  This includes islands of non-capacitive nodes that are connected to each other via some conductances but as a group are isolated from any of the above source effects.  Technically this is consistent with physics: since the non-capacitive area represents zero "volume" there is zero quantity to hold potential, so potential is really undefined.  Another way to look at it is in the electrical aspect: a location that can store zero charge would instantly discharge any voltage to its surroundings, since nothing really has infinite electrical resistance.  This is why we recommend giving any node whose potential is sensed by the modeled system some capacitance -- any real potential (voltage, temperature, pressure) sensor has to measure the average potential in some finite non-zero area that holds quantity.
+
+p(((. *4)* We apply conditioning whether the node is really isolated from the source effects or not, because checking for their isolation requires the use of an [[Islands]] finding mode, and we don't want to require the use of islands modes for conditioning _[A]_.  Therefore, we often apply the conditioning to nodes that don't really need it.  This creates a small leak drain on those areas of the system.  *TODO* _describe this impact further..._
+
+*Note:* between Releases 14.2 and 17.1, for bug fix #298, we attempted to get rid of the leak drain problem described in 4) above by conditioning island sub-matrixes differently in the SOLVE island mode (_mIslandMode = SOLVE_).  However, this caused the matrix decomposition for some islands to fail, and we had to abandon this change in the fix for "# 63":https://esgl-gitlab.jsc.nasa.gov/gunns/gunns/issues/63.  In release 17.2 and later, problem 4) can still occur and this is a limitation of the solver.
+
+In the past, we have tried to condition the matrix as a small capacitance or potential source instead of a leak conductance, with the goal being for isolated nodes to remain at a constant potential instead of going to zero.  However this hasn't worked very well; either the conditioning amount is so small that it causes large roundoff errors and very noisy potentials between connected non-capacitive nodes, or it's so large that it causes an unacceptable capacitance or potential source effect in what should be an otherwise non-capacitive system.  We'd rather have zero potential than a noisy potential or other effects that we can't account for.
+
+fn1. We also inherited this convention from PFN.

@@ -1,0 +1,40 @@
+h1. Using Spotters
+
+[[Spotters|glossary#spotter]] are a little different from links in that the shape on the GunnsDraw drawing can refer to any spotter class, whereas a link shape always refers to a specific link class.  This makes them very flexible.
+
+The spotter's shape data defines which run-time class it instantiates, in its *Class* shape data field.  The GunnsDraw shape library _GUNNS_Spotters.xml_ contains shapes for the built-in spotters in the _gunns/_ repository, with their Class field already filled out.  However, there is also an empty spotter shape in library _GUNNS_Generic.xml_ that can be used for any spotter, including your own custom spotters -- it just requires a little more manual input to configure it.
+
+h2. Adding a Spotter Instance to a Drawing
+
+Adding a spotter is very similar to adding links & nodes:
+
+h3. Step 1
+
+To use a spotter in your drawing, drag the Spotter shape from the GunnsDraw shape library onto the drawing, just like you would a link shape:
+
+<div align=center>!images/GunnsDraw_Wiki_Spotter_Step1.PNG!</div>
+
+h3. Step 2
+
+Just like with a link, give the spotter instance a unique name by selecting it and typing the name.  The name appears as its label, next to the shape:
+
+<div align=center>!images/GunnsDraw_Wiki_Spotter_Step2.PNG!</div>
+
+h3. Step 3
+
+Fill in and add to the spotter instance's shape data by right-clicking on it and selecting *Edit Data...*.  This is described in the help pages for the [[Empty Spotter]] and the [[Spotters Library|GunnsDraw-Spotters-Shapes-Library]] shapes.
+
+h2. Core Spotters and Their Use
+
+This table lists the spotter classes in _gunns/_ and their suggested constructor argument values in GunnShow-generated networks.
+
+|_.Spotter Class |_.Constructor Argument Types |_.Suggested Argument Values |
+|GunnsBasicIslandAnalyzer |GunnsNodeList & | netNodeList |
+|GunnsFluidIslandAnalyzer |GunnsNodeList & | netNodeList |
+|GunnsFluidFlowIntegrator |GunnsFluidLink & | (link name) |
+|/2. GunnsMinorStepLogDumper |Gunns & | netSolver |
+|const std::vector<GunnsBasicLink*> & | netLinks |
+|GunnsFluidNetworkConservationErrors | GunnsNodeList & | netNodeList |
+|/2. GunnsFluidVolumeMonitor | GunnsNodeList & | netNodeList |
+|GunnsFluidLink & | (link name) |
+|GunnsSensorAnalogWrapper | (none) | |

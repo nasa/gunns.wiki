@@ -1,0 +1,3 @@
+h1. Thermal Aspect
+
+*{color:red}NEW!* [[Thermal Desktop and Thermal Registry Networks|Thermal_Desktop_and_Thermal_Registry_Networks]]

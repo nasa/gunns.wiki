@@ -1,0 +1,23 @@
+h1. Fluid Aspect Course 2.2.7: Fluid Objects
+
+* MonoFluid: holds the state of one fluid constituent (GUNNS_O2, etc) in a PolyFluid
+* PolyFluid: has one MonoFluid for each constituent in the network, holds the state of the mixture
+
+h3. In Nodes
+
+Every fluid node has 2 PolyFluids:
+* _mInflow_: represents the mixed state of all flows coming into the node.
+** Only used as a temporary mixing place for inflows before it is added to the _mContent_. 
+* _mContent_: represents the state of the contents in the node's volume.
+** The fluid states in _mContent_ are balanced at the end of the network frame.  Once balanced, their state is consistent with the network solution (except for state error).
+
+h3. In Links
+
+* All links have a pointer to a PolyFluid called _mInternalFluid_ that is dynamically allocated to an actual PolyFluid object, but only when that link class needs it.
+** This pointer can be NULL.
+** This fluid is used by some links that modify the fluid passing through it.
+* Some links add more PolyFluid objects to track other fluid states separately.
+** All of these link fluids are generally only for temporary use by the link and don't represent balanced states that are consistent with the network solution.
+** Keep this in mind when looking at these fluid states.
+
+[[Previous Page|Fluid_Aspect_Course_2_2_6]] / [[Next Page|Fluid_Aspect_Course_2_3]]

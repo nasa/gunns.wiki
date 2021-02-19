@@ -1,0 +1,38 @@
+There is an example simulation of a space vehicle in the GUNNS repository, see _gunns/sims/SIM_example_space_vehicle_.  This gives an introduction to how we typically model fluid, thermal, and power systems.  It includes GUNNS networks of all 3 aspects, a Signal aspect to drive sensors and effectors/controllers, and the [[Sim Bus|Sim_Bus_Users_Guide_for_GUNNS]] to move data between models.
+
+Note that we have converted the GUNNS drawings to the new [[GunnsDraw|GunnsDraw_Wiki_Start]] tool.  We include both the new GunnsDraw and the old GunnShow drawing formats here for reference.
+
+h3. Electrical Network
+
+"Click here to download the GunnsDraw draw.io drawing.":documents/network_drawings/ExamplePowerElect.xml
+"Click here to download the legacy GunnsShow Visio drawing.":documents/network_drawings/ExamplePowerElect.vsd
+
+p=. !documents/network_drawings/ExamplePowerElect.png!
+
+h3. Thermal Network
+
+"Click here to download the GunnsDraw draw.io drawing.":documents/network_drawings/ExamplePassiveThermal.xml
+"Click here to download the legacy GunnsShow Visio drawing.":documents/network_drawings/ExamplePassiveThermal.vsd
+
+p=. !documents/network_drawings/ExamplePassiveThermal.png!
+
+h3. Fluid Network - Cabin Atmosphere, ARS, THC & PCS
+
+"Click here to download the GunnsDraw draw.io drawing.":documents/network_drawings/ExampleCabinFluid.xml
+"Click here to download the legacy GunnsShow Visio drawing.":documents/network_drawings/ExampleCabinFluid.vsd
+
+p=. !documents/network_drawings/ExampleCabinFluid.png!
+
+h3. Fluid Network - Coolant Loop
+
+"Click here to download the GunnsDraw draw.io drawing.":documents/network_drawings/ExampleCoolantLoopFluid.xml
+"Click here to download the legacy GunnsShow Visio drawing.":documents/network_drawings/ExampleCoolantLoopFluid.vsd
+
+p=. !documents/network_drawings/ExampleCoolantLoopFluid.png!
+
+h3. Thermal Network - Dummy HX
+
+"Click here to download the GunnsDraw draw.io drawing.":documents/network_drawings/ExampleHxThermal.xml
+"Click here to download the legacy GunnsShow Visio drawing.":documents/network_drawings/ExampleHxThermal.vsd
+
+p=. !documents/network_drawings/ExampleHxThermal.png!

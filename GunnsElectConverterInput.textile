@@ -1,0 +1,66 @@
+!gunnshow/docs/shapes/GunnsElectConverterInput.png!
+
+h2. Background
+
+This link models the input, or primary, side of an electrical DC-DC power converter.  It is designed to interface with a [[GunnsElectConverterOutput]] link, which models the output, or secondary side.  Such a pair of links models a one-way DC-DC converter, voltage regulator, transformer, current or power controller.  A pair of pairs, arranged in opposite directions, can model a bi-directional converter.  See [[GunnsElectConverterOutput]] for more info on its modes of operation and how they can model various devices.
+
+This pairing of links has several improvements over the old [[ConverterElect]] link:
+
+* They can combine in the same network, or across different networks or sims, for greater flexibility.
+* Across different networks or sims, they function similarly to the [[GunnsBasicExternalSupply]] and [[GunnsBasicExternalDemand]] links as a general model-to-model supply and demand interface, to share electrical power between models.  
+* They can model more types of equipment, via different control modes on the output side.
+* This input-side link uses a more efficient method for placing the constant power load on the input-side network, which can make the network use less computations to solve, and run faster.
+
+This link has logic for modeling input under-volt and input over-volt trips.  The trip logic can either use the truth input node voltage, or they can use sensor models in [[GunnsSensorAnalogWrapper]] network spotters. 
+
+h2. How To Use In GunnsDraw
+
+(Note this link is not available in the obsolete GunnShow tool.)
+
+This is a one-port link.  Connect port 0 to the node supplying power to the converter.  This link can be connected to any node.  It can also be moved in run-time via the [[Link Dynamic Node Mapping|Link_Dynamic_Node_Mapping]].  It can be connected to the Ground node as a spare; when on the Ground node, it does not function.  The pictures below show several configurations of pairings between these input & output converter links:
+
+Below illustrates a pair of links in separate networks in a sim, connected via the sim bus.  Current flows from left to right:
+
+!gunnshow/docs/shapes/GunnsElectConverterConnections1.png!
+
+Below shows a pair of links in the same network.  This is most similar to the old [[ConverterElect]] link.  Current flows from left to right.  In this configuration, the links interface automatically via pointers to each other, and the sim bus is not used to interface them.
+
+!gunnshow/docs/shapes/GunnsElectConverterConnections2.png!
+
+Below shows a pair of pairs, one transferring flow in each direction, for modeling a bi-directional converter.  They are paired by rows, with the top row flowing left to right, and the bottom row right to left. Depending on network voltages, one pair will flow in its direction, and the other pair will bypass.
+
+!gunnshow/docs/shapes/GunnsElectConverterConnections3.png!
+
+h3. Port Connection Rules
+
+These are limitations on the port connections to nodes that the link enforces in run-time:
+
+* None
+
+h3. Other Rules
+
+These are extra rules you should always try to follow:
+
+* None
+
+h3. Configuration Data Parameters:
+
+* *inputVoltageSensor* (default = 0):  This is an optional pointer to a [[GunnsSensorAnalogWrapper]] spotter in the network.  When provided, the link will use the sensor embedded in that spotter as its input voltage sensor, for feeding the trip logic.  To omit using a sensor, leave this value 0.  To use a spotter named _SensorInV_, this field would be _&network->SensorInV_.
+* *tripPriority* (default = 0):  This is the network solver converged minor step on which the trip logic will be evaluated.  Trips with lower priority numbers evaluate before higher numbers.  Leave this value 0 to disable all trip logic, and set it > 0 to enable all the trip logic.
+* *inputUnderVoltageTripLimit* (default 0.0 (V)):  This is the trip limit for the input under-volt trip logic.  Setting this <0 will disable this trip logic.
+* *inputOverVoltageTripLimit* (default 0.0 (V), must be > *inputUnderVoltageTripLimit*):  This is the trip limit for the input over-volt trip logic.  Setting this to a much larger value than could be possible in the network is a good way to disable this trip logic.
+
+h3. Input Data Parameters:
+
+* *malfBlockageFlag* (default = false):  Initial active (true) or inactive (false) state of the blockage malfunction.
+* *malfBlockageValue* (default = 0.0, must be (0-1)):  Initial value of the blockage malfunction.  The link uses this malfunction to scale the input power received from the output-side link, before pulling the reduced power load from the input node.  A value of 0 has no effect.  When activated with a value of 1, this link applies no power load on input node, and also sends zero input volts to the output side, effectively disabling both sides of the converter.  Note that scaling the power on this side of the interface, via intermediate values of this malfunction, doesn't conserve energy, because the output side will still add its full power value.  To conserve energy across the interface, use the output side's blockage malfunction instead of this one.
+* *enabled* (default = false):  This is the initial enabled (true) or disabled (false) state of this side of the converter.  Both sides must be enabled for power to flow across the converter.
+* *inputPower* (default = 0 (W)):  This is the initial power load from the output side.  If this link isn't paired with an output-side link, then this value can be used as a constant boundary condition.
+
+h2. Common Problems
+
+* N/A.
+
+h2. References
+
+* N/A

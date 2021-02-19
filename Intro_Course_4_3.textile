@@ -1,0 +1,15 @@
+h1. Intro Course 4.3: Shape and Connection Mechanics
+
+This section covers the basics of Nodes, Links & Spotters and how to configure and connect them together.
+
+p(. 4.3.1 [[Shape Libraries|Intro_Course_4_3_1]]
+4.3.2 [[Adding & Deleting Shapes|Intro_Course_4_3_2]]
+4.3.3 [[Nodes|Intro_Course_4_3_3]]
+4.3.4 [[Node Shape Data|Intro_Course_4_3_4]]
+4.3.5 [[Links & Help Pages|Intro_Course_4_3_5]]
+4.3.6 [[Spotters|Intro_Course_4_3_6]]
+4.3.7 [[Connection Patterns|Intro_Course_4_3_7]]
+
+p>. [[Next Page -->|Intro_Course_4_3_1]]
+
+[[<-- Previous Page|Intro_Course_4_2_4]]

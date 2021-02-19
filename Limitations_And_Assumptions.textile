@@ -1,0 +1,45 @@
+h1. Limitations And Assumptions
+
+These are the limitations & assumptions in our fluid dynamics:
+
+|_.# |_.Limitation/Assumption |_.Notes |
+|  1 | All flows use "Bernoulli's Equation":http://en.wikipedia.org/wiki/Bernoulli%27s_principle with a [[simple correction|Standard_Flow_Equation]] for compressibility. | a, c |
+|  2 | All flows are assumed "steady":http://en.wikipedia.org/wiki/Fluid_dynamics#Steady_vs_unsteady_flow and fully developed. | m |
+|  3 | We usually assume "laminar":http://en.wikipedia.org/wiki/Fluid_dynamics#Laminar_vs_turbulent_flow and one-dimensional flow. | a, c, d |
+|  4 | We usually assume "inviscid":http://en.wikipedia.org/wiki/Inviscid_flow flow. | a, c, e |
+|  5 | Fluid properties are simple approximations to real-world values.  We don't have a thorough characterization of their accuracy. | a, f |
+|  6 | Specific enthalpy assumes a "thermally perfect":http://en.wikipedia.org/wiki/Perfect_gas#Thermally_and_calorically_perfect_gas fluid and is generally inaccurate for fluids other than ideal gas. | a, g |
+|  7 | All gas expansion & compression is assumed "isentropic":http://en.wikipedia.org/wiki/Isentropic_process. | a, h |
+|  8 | Fluid properties in a node are assumed to be homogenous throughout the represented volume.  This limits the accuracy of our molecular & heat "diffusion":http://en.wikipedia.org/wiki/Diffusion effects. | b, i |
+|  9 | We cannot model "2-phase flow":http://en.wikipedia.org/wiki/Two-phase_flow and cannot mix phases in the same location.  A network can have both liquid & gas phases in it, but never present together in the same node or flow. | a, l |
+| 10 | We cannot reliably model mixtures of fluids that are not ideal gas, because all fluid types in a mixture are assumed to have the same "compressibility factor":http://en.wikipedia.org/wiki/Compressibility_factor. | a, j |
+| 11 | We usually ignore all "body forces":http://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_equations#Other_forces. | a, k |
+
+
+h2. Notes
+
+a. With effort, we could improve the GUNNS models to remove or reduce these limitations.
+
+ b. Permanent limitation.
+
+c. In practice, we tune a link's conductance parameter to match a typical desired flow rate and pressure condition, and the actual flow diverges from truth at other conditions. We may eventually implement more accurate flow equations for duct (i.e. "Darcy-Weisbach":http://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation) and choked & non-choked "orifice":http://en.wikipedia.org/wiki/Orifice_plate flows.  
+
+d. We do model some aspects of turbulent and transition (unsteady) flow for wall heat convection.
+
+e. We do model viscosity for wall heat convection.
+
+f. These are usually curve fits or tables as a function of temperature and/or pressure.  They are usually optimized around a certain point, such as STP or the critical point as appropriate, and can sometimes have significant error away from those points.  They are also optimized for speed, i.e. linear or low-order polynomials whenever possible.  See more information about our [[fluid properties here.|Fluid_Properties]] 
+
+g. For all fluid phases, isobaric specific heat _Cp_ & enthalpy _h_ are assumed to be ideal, i.e. only a function of temperature and not a function of pressure & volume.  _Cp_ is modeled as linear with temperature, and _h = Cp*T_, so _h_ is a quadratic with _T_.  This is needed for easy reversibility between enthalpy & temperature at all points.
+
+h. Because of Limitation 6, we can't model "Joule-Thomson":http://en.wikipedia.org/wiki/Joule%E2%80%93Thomson_effect (isenthalpic) expansion/compression.  For cases where the fluid would have a positive J-T coefficient, we can approximate the J-T effect by using isentropic expansion instead and tuning its magnitude on a case-by-case basis, described [[here|fluid_expansion_and_compression#approximating_isenthalpic_effect]].
+
+ i. As a workaround, we can improve the accuracy of diffusion effects by dividing a volume into smaller pieces, like a mesh approach common to CFD's.  This incurs a significant CPU cost, however.
+
+j. This assumption is valid for ideal gasses but is not true for fluids using other equations of state.  Thus we can reliably model mixtures of ideal gasses but mixtures of non-ideal fluid types are discouraged because, unless they have identical compressibility at all times, they incur large [[Fluid_State_Error]]. 
+
+k. GUNNS does not automatically apply gravity or body acceleration.  In practice, we apply it when needed by adding pressure sources across height differences as _p = rho*g*h_, etc.
+
+l. In practice, we model phase changes by moving a mass of gas from a gas node and adding an equal mass of liquid to a liquid node, and vice-versa.
+
+m. A [[linearization|Fluid_Linearization]] of the flow equation is used in the GUNNS linear algebra solution.  This results in error whenever the solution results in a different pressure (non-steady state) across the link than where the linearization was applied at.  This error can be reduced for modeling transient cases by decreasing the time step of the network, but this incurs a large CPU cost.

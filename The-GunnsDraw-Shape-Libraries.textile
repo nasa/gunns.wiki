@@ -1,0 +1,19 @@
+There are several Draw.io shape libraries included in the GUNNS repo at _gunns/draw/libraries_.  These have the shapes for all of the GUNNS classes like networks, nodes, links spotters, as well as a few extra things.
+
+h2. Libraries
+
+The libraries are:
+
+* *GUNNS_Generic* -- Base objects like the network container, basic nodes & links, port connectors
+* *GUNNS_Electric* -- Links specific to the electrical aspect
+* *GUNNS_Fluid* -- Links specific to the fluid aspect, as well as other fluid-specific things like fluid nodes, fluid configurations and states, etc.
+* *GUNNS_Thermal* -- Links specific to the thermal aspect
+* *GUNNS_Spotters* -- All the spotters in the GUNNS repo.
+* *GUNNS_Doxygen* -- Documentation blocks that go into Doxygen tags in the exported code, such as copyright notices, references, etc.
+* *GUNNS_Super* -- Shapes specific to Super-Networks, like the super-network container and super-ports.
+* *GUNNS_Obsolete* -- Obsolete or deprecated links.  These are included for backward-compatibility with old projects, but shouldn't be used in new projects.
+
+h2. Link Help Pages
+
+[[GunnsDraw link help pages|Link_Help_Pages]] has more info for most links and some other objects as well.  These describe how to set up and configure objects in your drawing.
+

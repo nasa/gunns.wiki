@@ -1,0 +1,88 @@
+{{>toc}}
+
+h1. Running Without Trick
+
+Although GUNNS was developed and optimized for the NASA Trick simulation environment, the GUNNS code can be compiled and run without Trick.  We partially do so in our [[unit tests|Unit_Testing]].
+
+h2. Non-Trick Environments
+
+h3.  Boeing's Common Simulation Framework (CSF)
+
+GUNNS has been successfully run in Boeing's CSF environment for their CST-100 training simulation.  This required a custom wrapper to interface GUNNS with the CSF environment and replace the functions that Trick normally supplies.  Contact Boeing for more info about this implementation.
+
+h3.  JPL's Dshell 
+
+JPL's "Dshell":http://dshell.jpl.nasa.gov/DSHELL/index.php is a real-time simulation framework in the same vein as Trick.  To our knowledge, no one has run GUNNS in Dshell yet, but in theory it should be possible.  Dshell already supports interfacing Python to SWIG-wrapped C++, which should make porting GUNNS to it relatively simple.  Dshell is already being used in projects at JSC (notably the "COMPASS":https://www-robotics.jpl.nasa.gov/tasks/showTask.cfm?TaskID=209&tdaID=700018 project), so we hope that someday we'll find an opportunity to run GUNNS in it.
+
+h3.  GUNNS Standalone Environment
+
+We call this the "standalone" or "environment-less" environment, in which GUNNS is not interfaced to any outside simulation environment.  By default, you're in this environment when you source the _gunns/bin/cshrc_ script.  The _lib/test_ and _lib/no_trick_ compiled libraries have no dependencies on any software external to the _gunns/_ folder.  Starting with release v17.0, the unit tests now truly have no Trick dependencies, and make use of the _lib/test_ compiled library.
+
+This environment is mainly used for testing.  GUNNS provides no real-time sim scheduling or other functions that ones uses Trick for, so the capabilities in this environment are limited.
+
+h2. Compile Dependencies
+
+GUNNS code only has dependencies on Trick code indirectly through the Trick memory manager macros defined in _ms-utils/software/SimCompatibility/TsSimCompatibility.hh_.  These macro's all have a non-Trick version, which we can select at compile time via a Makefile definition.  To compile with no Trick dependencies, include this line in your Makefile:
+
+<pre>
+no_TRICK_ENV = 1
+</pre>
+
+Our unit tests include this so that they don't depend on Trick's memory manager.  In Trick sims, GUNNS code will typically allocate & destroy dynamic memory through Trick's Memory Manager.  Thus it integrates the memory with the Trick environment, providing many useful services such as checkpointing, user visibility into the memory, etc.  In the unit tests, however, we don't want Trick dependencies, so we opt out of Trick's Memory Manager by including the above line in the unit test makefile.  This switches to regular C++ *new* & *delete* keywords for handling dynamic memory.
+
+If your simulation environment has its own memory manager, it might be useful to extend the _TsSimCompatibility.hh_ with a compile option and unique macro versions to take advantage of your environment.
+
+h2. The Trick-less Compiled Library
+
+Beginning with release 14.3, we have a way to easily build a compiled object library in your environment with no Trick dependencies.  This library includes all of _gunns/core_, _gunns/aspects_, _gunns/gunns-ts-models_, and the most relevant classes in _gunns/ms-utils_.  Therefore you must have the _gunns-ts-models_ and _ms-utils_ submodules in your _gunns/_ repository for this library to build.
+
+See the _gunns/lib_no_trick/Makefile_.  Its comments at the top detail how to use it.  You can override your compiler (defaults to _g++_) and optimization options (defaults to _-O2_).  It makes Trick-free objects by setting the _no_TRICK_ENV_ flag described above.
+
+The Makefile will output a message indicating successful conclusion of the build.
+
+To use this library in your application, you'll typically include it in your Makefile.  See _gunns/sims/SIM_test_trickless/Makefile_ for an example of how to include it.  This sim is identical to the _SIM_test_ Trick sim except that it is implemented in its own Trick-less main executable.
+
+h2. Link Dependencies
+
+GUNNS classes and networks typically have many dependencies on other compiled objects that have to be resolved in the linker.  Trick makes this easy by providing a place to define every file's dependencies in a _LIBRARY_DEPENDENCY_ comment area at the top of the file.  All GUNNS class header .hh files list their own .o.  For instance at the top of _Gunns.hh_:
+
+<pre><code class="cpp">
+/*
+...
+LIBRARY DEPENDENCY:
+- ((core/Gunns.o))
+...
+*/
+</code></pre>
+
+Likewise, all GUNNS class body .cpp files list the compiled objects they depend on.  For instance at the top of _Gunns.cpp_:
+
+<pre><code class="cpp">
+/*
+...
+LIBRARY DEPENDENCY:
+   (
+    (core/GunnsBasicLink.o)
+    (core/GunnsFluidNode.o)
+    (core/GunnsMinorStepLog.o)
+    (math/linear_algebra/Sor.o)
+    (math/linear_algebra/CholeskyLdu.o)
+    (software/exceptions/TsInitializationException.o)
+    (software/exceptions/TsOutOfBoundsException.o)
+    (software/exceptions/TsNumericalException.o)
+   )
+...
+*/
+</code></pre>
+
+All GUNNS _#include_ and _LIBRARY_DEPENDENCY_ paths assume that the _gunns/core_ and _ms-utils_ folders are already included in the compiler Include directive.
+
+Our unit tests rely on Trick's dependency automation in their makefiles.
+
+This syntax is Trick-unique, but you can extract this information to build the dependencies into your own linker process as needed.
+
+TODO script or fancy makefile stuff to automate this?
+
+h2. Run-Time
+
+Run-time calls are made to each network from a simulation sequencer.  [[See here|trick_sim_products#network-manager-class]] for the network methods that need to be called.

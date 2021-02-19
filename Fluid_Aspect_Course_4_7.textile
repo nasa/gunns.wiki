@@ -1,0 +1,48 @@
+h1. Fluid Aspect Course 4.7: Big Table of Links
+
+Here is a big list of real-world hardware that we can model in GUNNS and the suggested links to use for their fluid aspects.  Use your browser's search feature to find what you're looking for:
+
+|=.*Device or Effect* |=.*GUNNS Fluid Aspect Link*|
+|absorber, adsorber, absorption, adsorption, desiccant, desorber, desorption | [[GunnsFluidAdsorber]], [[GunnsFluidHotAdsorber]]|
+|bag, balloon, inflatable (gas only) | [[GunnsFluidBalloon]] |
+|CO2, LiOH, metox, trace contaminant control cartridges/reactors | [[GunnsFluidAdsorber]], [[GunnsFluidHotAdsorber]], [[GunnsFluidReactor]], [[GunnsFluidHotReactor]]|
+|coldplate | [[GunnsFluidHeatExchanger]] |
+|convection | [[GunnsFluidHeatExchanger]], [[GunnsFluidPipe]], [[GunnsFluidValve]]|
+|electrolysis, electrolyzer | [[GunnsFluidReactor]]|
+|evaporation, evaporator, liquefaction, liquefier, condensation, condenser, boiling, boiler | GunnsFluidPhaseChangeSource|
+|flow source/boundary condition | [[GunnsFluidSource]], [[GunnsFluidSourceBoundary]]|
+|fuel cell, redox reaction | GunnsFluidSimpleH2Redox|
+|gas fan/compressor (any: axial/mixed/radial flow, squirrel-cage, etc) | [[GunnsGasFan]]|
+|gas or liquid fixed volume, bottle, container, tank | [[GunnsFluidCapacitor]], [[GunnsFluidTank]]|
+|gas positive displacement pump/compressor | [[GunnsGasDisplacementPump]]|
+|hatch, door, diffusion | [[GunnsFluidHatch]]|
+|heat exchanger, non-condensing | [[GunnsFluidHeatExchanger]] |
+|heat exchanger, condensing (condensor) | [[GunnsFluidCondensingHxSeparator]], [[GunnsFluidSeparatorLiquid]]|
+|heater, heater coil | [[GunnsFluidHeater]]|
+|human metabolics | [[GunnsFluidMetabolic]], [[GunnsFluidMetabolic2]]|
+|jumper | [[GunnsFluidJumper]]|
+|leak | [[GunnsFluidLeak]]|
+|liquid centrifugal pump (axial/mixed/radial flow) | [[GunnsLiquidCentrifugalPump]]|
+|liquid flexible volume/accumulator/balloon, gas-pressurized | [[GunnsFluidAccumGas]]|
+|liquid flexible volume/accumulator/balloon, not gas-pressurized | [[GunnsFluidAccum]]|
+|liquid positive displacement pump | [[GunnsLiquidDisplacementPump]]|
+|liquid/humidity sensor (water only) | [[GunnsFluidLiquidWaterSensor]]|
+|nafion, selective absorber membrane | [[GunnsFluidSelectiveMembrane]]|
+|pipe, hose, duct, line, orifice, vent, grill | [[GunnsFluidConductor]], [[GunnsFluidPipe]], [[GunnsFluidHiFiOrifice]]|
+|pressure source/boundary condition | [[GunnsFluidPotential]]|
+|quick-disconnect | [[GunnsFluidSimpleQd]]|
+|radiator | [[GunnsFluidHeatExchanger]]|
+|chemical reactor, reaction | [[GunnsFluidReactor]], [[GunnsFluidHotReactor]]|
+|rocket | [[GunnsFluidSimpleRocket]]|
+|sensor | [[GunnsFluidSensor]]|
+|socket, plug | [[GunnsFluidSocket]]|
+|sublimator | [[GunnsFluidSublimator]]|
+|turbine (gas only) | [[GunnsGasTurbine]] |
+|valve, 1-way, one-way, check | [[GunnsFluidCheckValve]], [[GunnsFluidReliefValve]]|
+|valve, 2-way, two-way | [[GunnsFluidValve]], [[GunnsFluidHiFiValve]]|
+|valve, 3-way, three-way | [[GunnsFluid3WayValve]]|
+|valve, regulator, pressure reducing | [[GunnsFluidRegulatorValve]], [[GunnsFluidBalancedPrv]] |
+|valve, relief | [[GunnsFluidReliefValve]]|
+|valve, flow control | [[GunnsFluidFlowController]]|
+
+[[Previous Page|Fluid_Aspect_Course_4_6]] / [[Next Page|Fluid_Aspect_Course_Start]]

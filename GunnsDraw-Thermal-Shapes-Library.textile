@@ -1,0 +1,12 @@
+These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Thermal.xml** shape library.  These are listed by the order they appear in the shape library in Draw.io:
+
+|[[GunnsThermalRadiation]] |=. !gunnshow/docs/shapes/GunnsThermalRadiation.png! |
+|[[GunnsThermalCapacitor]] |=. !gunnshow/docs/shapes/GunnsThermalCapacitor.png! |
+|[[GunnsThermalPotential]] |=. !gunnshow/docs/shapes/GunnsThermalPotential.png! |
+|[[GunnsThermalSource]] |=. !gunnshow/docs/shapes/GunnsThermalSource.png! |
+|[[GunnsThermalHeater]] |=. !gunnshow/docs/shapes/GunnsThermalHeater.png! |
+|[[GunnsThermalPanel]] |=. !gunnshow/docs/shapes/GunnsThermalPanel.png! |
+|[[GunnsThermalMultiPanel]] |=. !gunnshow/docs/shapes/GunnsThermalMultiPanel.png! |
+|[[GunnsThermalPhaseChangeBattery]] |=. !gunnshow/docs/shapes/GunnsThermalPhaseChangeBattery.png! |
+|[[GunnsThermoElectricDevice]] |=. !gunnshow/docs/shapes/GunnsThermoelectricDevice.png! |
+|Thermal Capacitive Node Set |=. *TBD* |

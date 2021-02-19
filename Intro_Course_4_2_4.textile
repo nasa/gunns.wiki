@@ -1,0 +1,13 @@
+h1. Intro Course 4.2.4: Update the Network Config
+
+* Name the network container the same name as your drawing, but without the .xml extension, e.g. _SysSubsysAspect_ from the previous examples.
+** The change the name, select the Network container box, and just type in the new name.  The name is in the label bar of the container box.
+
+* Right-click on the network container and select *Edit Data...* to edit the container's shape data.
+** Change the network [[solver's configuration data|Solver]] as appropriate for your network.
+
+p=. !images/Gunns_Wiki_Intro_4_2_4.PNG!
+
+* Re-save the drawing.  Now you're ready to start modeling!
+
+[[Previous Page|Intro_Course_4_2_2]] / [[Next Page|Intro_Course_4_3]]

@@ -1,0 +1,30 @@
+h1. Fluid Aspect Course 2.6.1: Fluid Transport
+
+h2. Compute Flows
+
+* Once the solver has solved for the new network node potentials, the links' _computeFlows_ method is called to compute the flows resulting from the solution.
+* Example: Conductive flows:
+** _mFlux = A&middot;dp_, where:
+*** A is the link admittance that went into the system of equations just solved,
+*** dp is the new delta-pressure across the link from the solution.
+** _&#7745; = mFlux * MW_, where
+*** MW is the inlet molecular weight.
+* Some links also change the temperature and mixture of the flow passing through them.
+** Heat convection is calculated and fluid exit temperature updated.
+** Reactors & related links add or remove some fluid constituents.
+** The link's _mInternalFluid_ PolyFluid object is typically used to hold these new properties.
+** Some links have multiple internal fluids for handling complex changes.
+
+h2. Fluid Transport
+
+* Once the link knows its flow rate and exit fluid properties, it moves the fluid between the nodes.
+* Flow is removed from the source node at rate &#7745;.
+* Flow is added to the receiving node at rate &#7745;:
+** Links that change the fluid passing through them add their _mInternalFluid_ to the receiving node's _mInflow_.
+** Links that don't change the fluid add the source node's _mContent_ to the receiving node's _mInflow_.
+* Mass is conserved: same &#7745; added to one node as removed from another.
+** Some links may add or remove mass due to adsorption/desorption, chemical reaction models, etc.
+** This is handled in the link's _mInternalFluid_ or similar
+** Mass is conserved between the fluid and link's non-fluid masses associated with the process.
+
+[[Previous Page|Fluid_Aspect_Course_2_6]] / [[Next Page|Fluid_Aspect_Course_2_6_2]]

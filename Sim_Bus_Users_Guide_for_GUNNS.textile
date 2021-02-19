@@ -1,0 +1,16 @@
+h1. Sim Bus User's Guide for GUNNS
+
+This is intended as a mini-user's guide for the Thread-Safe Sim Bus just for GUNNS.
+
+The Sim Bus is like a force multiplier for GUNNS.  The real power of GUNNS lies in using networks of different aspects to model an integrated system, and the Sim Bus is what makes that integration possible.  
+
+[[Example_Sim_Bus_Setup]] - This describes our sim bus demonstration sim in _gunns/_ and how it works.
+
+[[Example_Sim_Bus_in_Action]] - This describes what our sim bus demonstration sim does in run-time.
+
+[[Sim_Bus_in_Your_Project]] - This describes how to apply the examples in our demonstration sim to your project.
+
+[[Common_Sim_Bus_Interfaces]] - This lists the most common interfaces between aspects that we use the sim bus for in GUNNS.
+
+[[Sim_Bus_Troubleshooting]] - Common build and run-time problems with the sim bus and how to fix them.
+

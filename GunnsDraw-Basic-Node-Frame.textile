@@ -1,0 +1,33 @@
+!gunnshow/docs/shapes/GunnsBasicNodeFrame.png!
+
+h2. Background
+
+This is simply a different graphical shape to represent a [[Basic Node|GunnsDraw Basic Node]].  It is useful for symbolizing large regions or enclosures with uniform potential, that we can display other objects inside of.  The frame shape can be resized to enclose other objects as needed.
+
+Note that this is not a container, and simply enclosing other objects does not create a relationship between this node and those objects in the exported network code.  Links must still be connected to this node via [[Link Ports|GunnsDraw Link Ports]].
+
+h2. How To Use In GunnsDraw
+
+h3. Rules
+
+* Same as [[Basic Node|GunnsDraw Basic Node]].
+* Connect [[Link Ports|GunnsDraw Link Ports]] to any edge of the frame.
+* The node number defaults to the top left corner, but this can be moved to suit.
+
+h3. Configuration Data Parameters:
+
+None.
+
+h3. Input Data Parameters:
+
+* **potential** (default = 0.0): Same as [[Basic Node|GunnsDraw Basic Node]].
+
+h2. Common Problems
+
+* N/A.
+
+h2. References
+
+* N/A
+
+

@@ -1,0 +1,131 @@
+{{toc}}
+
+h1. Fluid Properties
+
+h2. Summary
+
+This table shows the fluid types that are modeled in GUNNS, and their pressure & temperature limits.
+
+|_.Fluid Type      |_.Compound           |_.Phase |_.min T (K) |_.max T (K) |_.min P (kPa) |_.max P (kPa) |_.Notes |
+|GUNNS_CO          |Carbon Monoxide      |Gas     |68.16       |2000        |1e-64         |1e6           |1       |
+|GUNNS_CO2         |Carbon Dioxide       |Gas     |100         |2000        |1e-64         |1e6           |1       |
+|GUNNS_H2O         |Water                |Gas     |100         |2000        |1e-64         |1e6           |1       |
+|GUNNS_N2          |Diatomic Nitrogen    |Gas     |64          |2000        |1e-64         |1e6           |1       |
+|GUNNS_O2          |Diatomic Oxygen      |Gas     |54.5        |2000        |1e-64         |1e6           |1       |
+|GUNNS_NH3         |Ammonia              |Gas     |100         |2000        |1e-64         |1e6           |1       |
+|GUNNS_H2          |Diatomic Hydrogen    |Gas     |13.957      |2000        |1e-64         |1e6           |1       |
+|GUNNS_CH4         |Methane              |Gas     |91          |2000        |1e-64         |1e6           |1       |
+|GUNNS_HCL         |Hydrogen Chloride    |Gas     |100         |2000        |1e-64         |1e6           |1       |
+|GUNNS_HCN         |Hydrogen Cyanide     |Gas     |100         |2000        |1e-64         |1e6           |1       |
+|GUNNS_HE          |Monatomic Helium     |Gas     |2.1768      |1500        |1e-64         |1e6           |1       |
+|GUNNS_XE_REAL_GAS |Monatomic Xenon      |Gas     |170         |750         |0             |34473         |2       |
+|GUNNS_N2_REAL_GAS |Diatomic Nitrogen    |Gas     |160         |750         |0             |59090.9       |2, 5    |
+|GUNNS_O2_REAL_GAS |Diatomic Oxygen      |Gas     |160         |750         |0             |59090.9       |2, 5    |
+|GUNNS_WATER       |Water                |Liquid  |200         |470         |1e-64         |1e6           |        |
+|GUNNS_HFE7000     |HFE-7000             |Liquid  |150.65      |470         |1e-64         |1e6           |3       |
+|GUNNS_HFE7100     |HFE-7100             |Liquid  |138.15      |468.45      |1e-64         |1e6           |6       |
+|GUNNS_PG30        |Propylene Glycol 30% |Liquid  |260.45      |640.5122    |1e-64         |1e6           |4       |
+|GUNNS_PG40        |Propylene Glycol 40% |Liquid  |251.56      |638.3176    |1e-64         |1e6           |4       |
+|GUNNS_PG50        |Propylene Glycol 50% |Liquid  |239.65      |636.123     |1e-64         |1e6           |4       |
+|GUNNS_AMMONIA     |Ammonia              |Liquid  |200         |320         |1e-64         |1e6           |        |
+|GUNNS_OXYGEN      |Diatomic Oxygen      |Liquid  |54.5        |160         |1e-64         |1e6           |        |
+|GUNNS_METHANE     |Methane              |Liquid  |91          |190         |1e-64         |1e6           |        |
+|GUNNS_NAK78       |Eutectic NaK 78%     |Liquid  |260.55      |1058.15     |1e-64         |1e6           |7       |
+|GUNNS_GALDEN170   |Galden HT-170        |Liquid  |176.15      |443.15      |1e-64         |1e6           |8       |
+|GUNNS_WATER_PVT   |Water                |Liquid  |273.16      |373.5065    |1e-10         |1075.427      |9       |
+
+Notes:
+
+1. Ideal gas.
+2. Real-gas compressibility via table-lookup, all other properties identical to the ideal gas type.
+3. "3M (TM) Novec (TM) Engineered Fluid HFE-7000":http://products3.3m.com/catalog/us/en001/architecture_construction/fire_protection/node_J8X6XQS1WRbe/root_GST1T4S9TCgv/vroot_634B6SPTJMge/gvel_9Q67RWMGSVgl/theme_us_fireprotectionproducts_3_0/command_AbcPageHandler/output_html
+4. Prior to release 14.2, _PG50_ was called _GUNNS_PROPGLYCOL._  The number in the name represents the percentage of propylene glycol (by mass) in aqueous solution.
+5. Max P was 50000 kPa prior to release 14.2.
+6. "3M (TM) Novec (TM) Engineered Fluid HFE-7100":http://www.galladechem.com/catalog/3m/3m-novec-engineered-fluid-hfe-7100.htm
+7. Liquid metal potassium/sodium in the eutectic 78/22% mixture by mass.  Most source data comes from: "The Thermophysical and Transport Properties of Eutectic NaK Near Room Temperature, O'Donnell, et.al., Feb. 1989":http://www.iaea.org/inis/collection/NCLCollectionStore/_Public/20/078/20078129.pdf .  This fluid is primarily used as a coolant in nuclear fission reactors.  The Specific Heat and Thermal Conductivity properties are optimized in the temperature range of 790-960&deg;K.  Other properties are optimized near room temperature and values above 80&deg;C held constant.  *Note*: the phase-change properties: Critical Temperature, Saturation Pressure & Temperature, and Heat of Vaporization should *not* be used.  We haven't found data for these for NaK-78 and we used the properties for water as a placeholder instead.
+8. "Galden PFPE Perfluoropolyether Fluorinated Fluids":http://www.solvay.com/en/markets-and-products/featured-products/Galden.html .  *Note*: The phase-change properties: saturation curve & Heat of Vaporization are only accurate at 25&deg;C, as data has not been found at other points.  We assumed a Critical Temperature equal to water's and the saturation & heat of vaporization curves will be less accurate away from 25&deg;C.
+9. Liquid water with realistic compressibility and thermal expansion via table lookup, all other properties are identical to the GUNNS_WATER type.
+
+General Notes:
+* The T limits range usually encompasses the fluid's entire saturation curve from triple point to critical point.  The max T value is the upper limit applied to the fluid's density property, and this may be more or less than the critical temperature.
+* Some fluid's minimum T extend below the triple point to support modeling of sublimation/frosting.
+* Although the ideal gasses have a wide T range, their properties are optimized for best accuracy around room temperature, and may diverge significantly from truth near the limits.
+* For some liquid types, compressibility data is unavailable.  We give these liquids the compressibility of water.
+
+h2. Modeled Properties
+
+Most of our properties are approximations to the "NIST Chemistry WebBook":http://webbook.nist.gov/chemistry/.  We consider NIST as our "truth" authority on the real fluid properties.
+
+h3. Molecular Weight
+
+"Molecular Weight":http://en.wikipedia.org/wiki/Molecular_mass is a constant for each compound.  Multiple fluid types can represent the same compound (diatomic oxygen, for example) so they share the same molecular weight value.  We store it in Trick units of (1/mol).  We often abbreviate this as _MW_ or _MWeight_.  More on this subject [[here|Molar_Quantity_and_Flows]].
+
+h3. Critical Temperature
+
+Like molecular weight, the liquid-vapor "critical temperature":http://en.wikipedia.org/wiki/Critical_point_%28thermodynamics%29 _Tc_ is a constant for each compound.  All temperatures in GUNNS are stored in units of Kelvins (K).
+
+h3. Pressure & Density
+
+In GUNNS, the Pressure-Volume-Temperature (PVT or "compressibility":http://en.wikipedia.org/wiki/Compressibility) "equation of state":http://en.wikipedia.org/wiki/Equation_of_state of all fluids is always exactly reversible between P = f(T, V) and V = f(T, P) at a given temperature (isothermal), where density is the inverse of volume.  GUNNS itself is flexible to the type of equation of state used, as long as this isothermal reversibility is always satisfied.  Thus the equation of state is actually implemented in the fluid properties code and not in GUNNS "core" code.  The compressibility between Pressure (kPa) and Density (kg/m3) are implemented differently depending on the equation of state for the type of fluid.  Currently we use these types of compressibility equations of state:
+* *Ideal Gas*, in which the compressibility is linear with temperature, as:
+
+p=. PV/n = RT
+
+* *Real Gas*, in which the compressibility is implemented in table lookups.  The tables are limited to ranges where density & pressure are reversible, i.e. for every (P, T) there is a unique solution for density and vice-versa.
+* *Liquid*, where we model density _&rho;_ as the following function of _P_ & _T_, where _a, b, c, d, e_ and _f_ are constants:
+
+p=. &rho; = (a + b&middot;P) + (c + d&middot;P)&middot;T + (e + f&middot;P)&middot;T ^2^
+
+h3. Dynamic Viscosity
+
+We curve fit "dynamic viscosity":http://en.wikipedia.org/wiki/Viscosity in units of (Pa*s) as a function of temperature.
+
+h3. Specific Heat, Temperature & Specific Enthalpy
+
+We curve fit "specific heat":http://en.wikipedia.org/wiki/Heat_capacity at constant pressure _Cp_ as a function of temperature, with units of (J/kg/K).  This assumes a thermally perfect gas -- it is only a function of temperature and not of pressure.
+ 
+Like with density and pressure, GUNNS demands an exactly reversible conversion between temperature and "specific enthalpy":http://en.wikipedia.org/wiki/Enthalpy#Specific_enthalpy _h_.  Specific enthalpy is related to temperature and specific heat as:
+
+p=. h = Cp &middot; T
+
+Given either _h_ or _T_, we can find the other term via _Cp_.  We fit _Cp_ as a linear function of _T_ so that:
+
+p=. Cp = a + b &middot; T
+
+p=. h = a&middot;T + b&middot;T ^2^
+
+Then we can easily solve _h_ given _T_, and _T_ given _h_ (via the quadratic equation) for reversibility.
+
+h3. Thermal Conductivity
+
+We curve fit fluid "thermal conductivity":http://en.wikipedia.org/wiki/Thermal_conductivity as a function of temperature, in units of (W/m/K).
+
+h3. Prandtl Number
+
+We curve fit "Prandtl Number":http://en.wikipedia.org/wiki/Prandtl_number (unitless) as a function of temperature.
+
+h3. Adiabatic Index
+
+We curve fit adiabatic index, also called gamma _&gamma;_ or the "heat capacity ratio":http://en.wikipedia.org/wiki/Heat_capacity_ratio, as a function of temperature.  It is unitless.  Since
+
+p=. &gamma; = Cp/Cv,
+
+given _Cp_ and this curve fit for _&gamma;_ we can find the specific heat at constant volume _Cv_.
+
+h3. Saturation Pressure & Temperature
+
+Like density & pressure, GUNNS requires saturation pressure, also called "vapor pressure":http://en.wikipedia.org/wiki/Vapor_pressure _Ps_ and saturation temperature _Ts_ to be exactly reversible, so _Ps = f(Ts = f(Ps))_.  This defines the _saturation curve_ for the fluid in pressure and temperature, which is useful for modeling vapor-liquid phase changes (condensation, boiling etc).  Normally saturation pressure is modeled with the "Antoine equation":http://en.wikipedia.org/wiki/Antoine_equation for limited ranges of temperature.  However we need a single fit for the entire range of temperatures, so we fit saturation pressure as:
+
+p=. log10(Ps) = a + b&middot;(1/Tr) + c&middot;(1/Tr) ^2^
+
+where _Tr_ is the _reduced temperature, T/Tc_, and _a, b, c_ are constants.  This quadratic can then be solved for _Tr_ given _Ps_, and then _Ts_ found from _Tr_.  These curve fits are accurate within 5% for the entire range between the triple & critical points.  They also extend below the triple point, but accuracy begins to worsen.  NIST does not give saturation curve data below the triple point, but we still attempt to model it for solid-vapor phase changes (sublimation & frosting).
+
+Saturation pressure is given in units of (kPa).  The saturation curve has no meaning above the critical point, so _Ps_ or _Ts_ is upper-bounded at the critical point before solving for the other parameter.
+
+h3. Latent Heat of Vaporization
+
+Usually denoted as _dHvap_ or _L,_ we approximate the latent "heat (enthalpy) of vaporization":http://en.wikipedia.org/wiki/Enthalpy_of_vaporization, with units (kJ/kg), as this function of reduced temperature _Tr_:
+
+p=. L = A &middot; e ^(-&alpha;&middot;Tr)^ &middot; (1-Tr) ^&beta;^,
+
+where _A, &alpha;_ and _&beta;_ are constants.  _L_ is always zero for _T > Tc_.  For temperatures below the triple point, accuracy begins to worsen but is good enough for modeling sublimation near the triple point.  This equation came from the "NIST webbook for Methane":https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=4#Thermo-Phase, and we applied it to all fluid types.

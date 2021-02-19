@@ -1,0 +1,10 @@
+h1. User's Guide Links References
+
+h2. Links
+
+"Nodal Analysis":http://en.wikipedia.org/wiki/Nodal_analysis - Wikipedia introduction to the Nodal Analysis method that we use in GUNNS.
+"Hydaulic Analogy":http://en.wikipedia.org/wiki/Hydraulic_analogy - Wikipedia article on the Hydraulic-Electric analogy that we make use of in GUNNS.
+
+h2. References
+
+*F. N. Najm (2010). _Circuit Simulation_. Wiley. ISBN 978-0-470-53871-5.*  This has been very valuable to us throughout the development of GUNNS, particularly with respect to electrical aspect models.  It's a good reference on nodal analysis, the companion model and the backward-Euler discretization that we use.

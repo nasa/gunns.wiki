@@ -1,0 +1,15 @@
+h1. Fluid Aspect Course 6.1: General Guidelines
+
+* Choose supply/demand interface locations between fluid networks with care.
+** Stability requires "loosely-coupled" locations
+** Follow guidelines in Section 4.1
+** Common fluid types
+** Simulation Speed
+* Read the link help pages
+** [[GunnsFluidExternalDemand]] and [[GunnsFluidExternalSupply]]
+* Put supply on the larger nearby capacitance side
+** Remember capacitance not equal to volume
+** Gas typically has more capacitance than liquid
+* Run networks at same speed to conserve mass & energy
+
+[[Previous Page|Fluid_Aspect_Course_Start]] / [[Next Page|Fluid_Aspect_Course_6_2]]

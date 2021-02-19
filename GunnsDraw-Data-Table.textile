@@ -1,0 +1,43 @@
+!gunnshow/docs/shapes/GunnsDrawDataTable.png!
+
+h2. Background
+
+This is a custom Draw.io table that sets up a general data table for use by other object in a GUNNS network.  A common use for this is for the SOC/Voc table needed by a [[GunnsElectBattery]].
+
+You can give each table a unique name, column titles and set of data values.
+
+h2. How To Use In GunnsDraw
+
+h3. Rules
+
+* Place a Data Table into the Network container object.
+* Give the table a unique name in the network, by selecting the table and typing the name.  The name appears in the gray title bar.
+** This must be a valid C variable name.
+* You can make as many tables in a network as you want, and they can be placed anywhere inside the Network container, but each must have a unique name among all objects in the network.
+
+You can expand and collapse the table contents by toggling the '+' shape in the title bar.  The default table will appear like this when expanded:
+
+<div align=center>!gunnshow/docs/shapes/GunnsDrawDataTableDefault.png!</div>
+
+To fill out the table:
+* You can change the X & Y column titles to your liking.  However, these will be appended to the table name in the exported network code, so these follow C variable naming rules, like no hyphens, etc.
+* The first column (X) will typically be the independent variable in the table lookup, and the Y column the dependent variable, but this is up to the implementation of the model that uses the table.
+* Double-click a field to edit it.
+* To insert data rows, select a data row and click &lt;Ctrl+Enter&gt;.
+* To delete data rows, select the rows to delete and click &lt;Delete&gt; or &lt;Backspace&gt;.
+* Don't have more than one column title row.
+* There is no upper limit to the number of data rows, but there must be at least 2 data rows or the network code will not export properly.
+
+Here is an example of a filled-out table:
+
+<div align=center>!gunnshow/docs/shapes/GunnsDrawDataTableExample.png!</div>
+
+h2. Common Problems
+
+* N/A.
+
+h2. References
+
+* N/A
+
+

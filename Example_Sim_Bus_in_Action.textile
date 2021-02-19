@@ -1,0 +1,19 @@
+h1. Example Sim Bus in Action
+
+h2. Building
+
+You can build SIM_simbus_example and see it work!  The only thing you need is the _icd-tools_ repository or equivalent Sim Bus source code location (see above).  For this sim to build right out of the box, you need to have it at your: _${HOME}/repos/icd-tools_.  Or you can modify the _sims/SIM_simbus_example/S_overrides.mk_ to point to wherever your version is [[(see here.)|sim_bus_in_your_project#sim-bus-source-repository-simbus_home]]
+
+To build, make sure you are in the [[GUNNS or equivalent environment|Environment_Setup]].  Then just do a _CP_ in the _SIM_simbus_example_ folder like any other Trick sim.  If it works, you'll note all the generated Sim Bus stuff in a new _thread_safe_bus_ folder in your sim folder.
+
+h2. Running
+
+Run the sim with:
+
+ $ ./S_main* RUN_test/input.py
+
+It should pop up a Sim Control window and a Trick View window with the relevant terms in it, like so:
+
+p=. !images/Gunns_Wiki_SimBus_Example_TV.PNG!
+
+To see the Sim Bus doing its job, set the _potential.mSourcePotential_ term to 300.0 -- this will drive the _capacitor.mTemperature_ to 300.0, and then the Sim Bus will move that value into the _tank.mShellTemperature_ term.  We've just demonstrated network-network communication via the Sim Bus!

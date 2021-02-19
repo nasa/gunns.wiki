@@ -1,0 +1,135 @@
+{{>toc}}
+
+h1. Standard Flow Equation
+
+The flow equation built into most fluid conductors is "Bernoulli's Equation":http://en.wikipedia.org/wiki/Bernoulli%27s_principle with a simple correction for compressibility.  We inherited this from the legacy PFN software that GUNNS replaced.  Below is an attempt to derive it.
+
+Start with Bernoulli:
+
+p=. v ^2^/2 + gz + p/&rho; = constant
+
+We assume g = 0 since our applications are usually in a micro-gravity environment.  In applications where we need it, we have a way to include it back in to fluid networks using potential source links, described in [[Fluid_Aspect_Course_2_3_6]].
+
+From conservation of mass:
+
+p=. v = &#7745; / &rho;a
+
+Then our Bernoulli's is:
+
+p=. (&#7745; / &rho;a) ^2^/2 + p/&rho; = constant
+
+Multiply by _2&middot;&rho; ^2^_ to group _&rho;_ in one term:
+
+p=. (&#7745; / a) ^2^ + 2&middot;p&middot;&rho; = constant
+
+h2. Incompressible Flow
+
+Let's apply this to incompressible flow through a duct.  We have a duct of some constant cross-sectional area _a_ with some mass flow through it _&#7745;_.  Feeding the inlet of the duct we assume is a pressurized flow of pressure _p0_ and cross-sectional area _a0_.  At the exit of the duct we have pressure _p1_.  We assune _a0_ to be large compared to _a_.  We assume the mass flow _&#7745;_ is the same at points 0 and 1, by conservation of mass.  Since the flow is incompressible, density _&rho;_ is constant and the same at both points.
+
+p=. (&#7745; / a0) ^2^ + 2&middot;p0&middot;&rho; = (&#7745; / a) ^2^ + 2&middot;p1&middot;&rho;
+
+Being _a0_ is large, _1 / a0 ^2^_ goes to zero and we can drop that term:
+
+p=. 2&middot;p0&middot;&rho; = (&#7745; / a) ^2^ + 2&middot;p1&middot;&rho;
+
+Grouping the pressure and density terms together:
+
+p=. (&#7745; / a) ^2^ = 2&middot;&rho;&middot;(p0 - p1)
+
+Define the delta-pressure _dp_ between the inlet & exit:
+
+p=. dp = p0 - p1
+
+Substituting and re-arranging, we get a relationship for mass flow as a function of the delta-pressure:
+
+p=. (&#7745; / a) ^2^ = 2&middot;dp&middot;&rho;
+
+p=. &#7745; / a = (2&middot;dp&middot;&rho;) ^1/2^
+
+p=. &#7745; = a&middot;(2&middot;dp&middot;&rho;) ^1/2^
+
+h2. Compressible Flow
+
+Now let's consider compressible flow through the duct, by allowing that the fluid densities at the inlet & exit can be different.  The inlet density is _&rho;0_ and the exit is _&rho;1_.  Bernoulli's is usually only applied to incompressible flow, and this is the basis for our correction for compressibility.
+
+p=. (&#7745; / a0) ^2^ + 2&middot;p0&middot;&rho;0 = (&#7745; / a) ^2^ + 2&middot;p1&middot;&rho;1
+
+As before, we can drop the term with the large _a0_ in the demoninator:
+
+p=. 2&middot;p0&middot;&rho;0 = (&#7745; / a) ^2^ + 2&middot;p1&middot;&rho;1
+
+Grouping the pressure and density terms together:
+
+p=. (&#7745; / a) ^2^ = 2(p0&middot;&rho;0 - p1&middot;&rho;1)
+
+Now we assume that for our fluid, density is proportional to pressure.  This is true for ideal gasses at constant temperature (which we also assume):
+
+p=. p0/&rho;0 = p1/&rho;1
+
+p=. p0&middot;&rho;1 - p1&middot;&rho;0 = 0
+
+Since this relationship equals zero we can add it into the flow equation above:
+
+p=. (&#7745; / a) ^2^ = 2(p0&middot;&rho;0 - p1&middot;&rho;1 + p0&middot;&rho;1 - p1&middot;&rho;0)
+
+This reduces to:
+
+p=. (&#7745; / a) ^2^ = 2(p0 - p1)(&rho;0 + &rho;1)
+
+Define the delta-pressure _dp_ between the inlet & exit, and the average of the inlet & exit densities, _&rho;_avg_:
+
+p=. dp = p0 - p1
+&rho;_avg = (&rho;0 + &rho;1) / 2
+
+Substituting:
+
+p=. (&#7745; / a) ^2^ = 4&middot;dp&middot;&rho;_avg
+
+p=. &#7745; / a = (4&middot;dp&middot;&rho;_avg) ^1/2^
+
+p=. &#7745; = 2&middot;a&middot;(dp&middot;&rho;_avg) ^1/2^
+
+We then define the duct conductance _G_ and the final flow equation is:
+
+p=. *&#7745; = G&middot;(dp&middot;&rho;_avg) ^1/2^, G = 2&middot;a*
+
+h2. Tuning
+
+The above is our standard flow equation used in all conductive fluid flows in GunnsFluidConductor and derived links.  This has many simplifying assumptions, including "adiabatic":http://en.wikipedia.org/wiki/Adiabatic_process and "inviscid":http://en.wikipedia.org/wiki/Inviscid_flow flow, ideal gas (in the compressible case) and constant cross-sectional area with no obstructions or bends.  All of these simplifications amount to significant inaccuracies when compared to real-world cases.  We correct for this by tuning the conductance _G_ term to match the desired _&#7745;_ vs. _dP_ point.  Usually the ideal _G = 2a_ value is a good starting point, and the actual tuned _G_ value will be less, because most of the effects we ignore in our equation are effects that retard the flow, such as friction.  In practice we find that the tuned _G_ is usually within an order of magnitude of the ideal _2a_ value.
+
+h2. Comparison to Theory
+
+h3. Orifice Flows
+
+We can compare the GUNNS flow equation to orifice flow theory.  For the theory, we use these compressible choked & non-choked orifice flow equations derived from the continuity equation and isentropic relationships for an ideal gas.  These are commonly used in industry:
+
+Compressible critical (choked flow) orifice:
+
+p=. &#7745; = C ~d~ &middot;a&middot;[ &gamma;&middot;&rho;0&middot;p0&middot;(2/(&gamma;+1)) ^&gamma;+1 / &gamma;-1^ ] ^1/2^,
+
+Compressible subcritical (non-choked flow) orifice:
+
+p=. &#7745; = C ~d~ &middot;a&middot;[ 2&middot;&rho;0&middot;p0&middot;&gamma;/(&gamma;-1)&middot;( (p1/p0) ^2/&gamma;^ - (p1/p0) ^&gamma;+1 / &gamma;^ ) ] ^1/2^,
+
+Critical pressure:
+
+p=. p* = p0&middot;(2/(&gamma;+1)) ^&gamma;/(&gamma;-1)^,
+
+where _C ~d~_ is the coefficient of discharge of the orifice, and _&gamma;_ is the ratio of specific heats (gamma) of the fluid.
+
+In this case, the orifice effective throat area is 6.5e-5 m ^2^ which is the product of true throat area _a_ = 1e-4 m ^2^ and _C ~d~_ = 0.65.  The fluid is dry air with _&gamma;_ = 1.4, exit pressure _p1_ of 725 kPa and exit density _&rho;1_ = 3.1233 kg/m ^3^.  The tuned inlet pressure point _p0_ is 2000 kPa and inlet density _&rho;0_ = 8.616 kg/m ^3^.  The tuned GUNNS conductance _G_ is 6.75e-5 m ^2^.  Holding _G_ constant for the GUNNS result and _C ~d~ &middot;a_ constant for the theoretical result, we sweep the inlet pressure and density through a range and compare the resulting flow rates in the plot below.  The theoretical orifice flow is choked at the tuned point and is non-choked below (Inlet Pressure / Tuned Point) < 0.5 or so.
+
+p=. !images/Gunns_Wiki_Fluid_Orifice_Flow_Accuracy.PNG!
+
+The new Hi-Fi Orifice & derived linkes in release v14.3 implement and match the above theory exactly.  More information on their performance [[here|Hi_Fi_Flows]].
+
+
+h3. Pipe Flows
+
+We can compare the GUNNS flow equation to pipe flow theory.  We use the "Darcy-Weisbach":http://en.wikipedia.org/wiki/Darcy%E2%80%93Weisbach_equation equation for the theoretical pressure drop across a straight pipe with circular cross-section and constant area for fully-developed incompressible flow due to friction.  We use "Serghides's solution":http://en.wikipedia.org/wiki/Darcy_friction_factor_formulae#Serghides.27s_solution to calculate the Darcy friction factor for turbulent flow.  For Laminar flow, the Darcy friction factor is 64 / Re (Reynold's number).  For the transition regime we linearly interpolate between the laminar (Re = 2300) and turbulent (Re = 4000) limits.
+
+For the comparison plot below, we simulate a 20 ft long pipe with 1 inch inner diameter and inner surface roughness of 1e-6 m.  The fluid is liquid water with inlet kinematic viscosity of 1.35e-6 m ^2^/s and density of 999.3 kg/m ^3^.  The tuned point has _&#7745;_ = 3000 lbm/hr, and we sweep the _&#7745;_ through a range and show the resulting pressure drop of the theory and GUNNS flow equations in the plot below.  The GUNNS conductance _G_ is 2.85e-4 m ^2^, compared to the real cross-sectional area of 5.07e-4 m ^2^.  The tuned point is in the turbulent flow regime with Re = 14100.  The transition to laminar flow can be seen in the theory as the rapid dip in _dp_ for (Flow Rate / Tuned Point) < 0.25 or so.  The GUNNS flow equation doesn't distinguish between turbulent vs. laminar flow.  Laminar flow rate trends linearly with delta-pressure, whereas GUNNS continues the trend of _&#7745; = f(dp ^1/2^)_ in the laminar regime.  For this reason, the GUNNS flow equation is particularly poor at modelling laminar pipe flow.
+
+Note in this chart we have swapped the axis from the orifice flow plot above.  The general trend of _&#7745; = f(dp ^1/2^)_ is seen in both both orifice and pipe flows.
+
+p=. !images/Gunns_Wiki_Fluid_Pipe_Flow_Accuracy.PNG!

@@ -1,0 +1,14 @@
+h1. Internal ER User Access
+
+NASA/ER users sitting in JSC Building 16 can get access to our internal Windows remote desktop server and GunnShow Visio farm.  This way you don't have to mess about with your own Visio license and getting the GunnShow plug-in installed.  
+
+Contact our system administrator to request access.  Mention that you are using this access for GunnShow:
+
+ Michael Woodruff
+michael.r.woodruff@nasa.gov
+281-244-7110
+JSC Building 16, Rm 290
+
+See here for how to logon to the _rd1_ server: [[Intro_Course_3_2_1]].
+
+*%{color:red}PLEASE NOTE:%* Licenses are limited, so please remember to close Visio when you're not using it.

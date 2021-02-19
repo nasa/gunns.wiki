@@ -1,0 +1,24 @@
+h1. Fluid Aspect Course 6.4: Alternate Setups
+
+h3. One-way Pressure Boundary
+
+Sometimes we might want to constrain one network to follow an "ambient" pressure supplied by another network, without actually flowing between them.
+* Simplifies sim bus interface.
+* Note this doesn't conserve mass -- mass is gained or lost in the "other" networks.
+
+p=. !images/Gunns_Wiki_Fluid_6_4.PNG!
+
+h3. Isolating External Interfaces
+
+During run-time, you can break the connection between a supply/demand pair with the demand link's _mMalfBlockage_ malf:
+
+* In the demand link, set mMalfBlockageValue = 1.0
+* In the demand link, set mMalfBlockageFlag = true
+* Don't use the supply link's malfunction.
+* This isolates the demand node from the supply node.
+** The demand node stops mirroring the supply node, and no flow occurs between the networks.
+* This can be useful for debugging or tuning.
+* Note that the demand link no longer functions as a pressure source.
+** The pressure constraint is now removed from the demand node, and the demand node's pressure may drift to some other value based on network conditions.
+
+[[Previous Page|Fluid_Aspect_Course_6_3]] / [[Next Page|Fluid_Aspect_Course_Start]]

@@ -1,0 +1,9 @@
+h1. Intro Course 4.5: Some Aspect Specifics
+
+All 3 aspects have unique things in a GunnsDraw drawing.  This course won't cover them all, but just the things that are mandatory:
+
+h2. Fluid Aspect
+
+The fluid aspect has special shapes that specify which fluid types (N2, O2, NH3, etc) are in the network, and initial fluid states.  These are covered in the [[Fluid Aspect Tutorial|Fluid_Aspect_Course_Start]].
+
+[[Previous Page|Intro_Course_4_3]] / [[Next Page|Intro_Course_4_6]]
