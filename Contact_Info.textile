@@ -7,12 +7,15 @@ We develop & maintain GUNNS for NASA/ER7 and give some support to NASA contracts
 Jason Harvey _(Project Lead, Core, GunnsDraw)_
 jason.l.harvey@nasa.gov
 
-Tim Caldwell _(Thermal aspect)_
-timothy.g.caldwell@nasa.gov
+Alex Lin _(NASA Lead)_
+alexander.s.lin@nasa.gov
 
 Collin Blake _(Radiation aspect)_
 collin.w.blake@nasa.gov
- 
+
+Keaton Dodd _(Radiation, Fluid aspects)_
+keaton.c.dodd@nasa.gov
+
 h2. GunnSlingers
 
 These are our primary points of contact for GUNNS in current major projects:
@@ -32,9 +35,6 @@ h3. GUNNS in NASA/NExSyS Projects
 
 Jason Harvey
 jason.l.harvey@nasa.gov
-
-Tim Caldwell
-timothy.g.caldwell@nasa.gov
 
 Collin Blake
 collin.w.blake@nasa.gov
