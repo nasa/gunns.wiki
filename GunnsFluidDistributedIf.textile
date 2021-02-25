@@ -28,6 +28,7 @@ These are extra rules you should always try to follow:
 
 * The connected node must be capacitive, as this link requires a pointer to the node's capacitor link in its config data (below).
 * Both nodes in the paired networks should should have the same default volume, via their capacitor links.  These GunnsFluidDistributedIf links unify the two nodes to act like one of those volumes.
+* If there are multiple of these links in the same network that can 'see' each other through conductive pathways, then they should be told about each other, to avoid interfering with each other.  See the *Input File Setup* section below.
 
 h3. Configuration Data Parameters:
 
@@ -40,6 +41,15 @@ h3. Input Data Parameters:
 
 * *malfBlockageFlag* (default = false):  Just like [[GunnsFluidExternalDemand]], this malfunction can be used to isolate the pair from each other.
 * *malfBlockageValue* (default = 0.0, must be (0-1)):  Same as [[GunnsFluidExternalDemand]].
+
+h3. Input File Setup:
+
+Whenever there are multiple of these links in the same network with a conductive path between them, they will interfere with each other unless you tell them about each other.  This interference can lead to instability and 'blow ups' in the interface.  To tell the link about other such links, call each link's addOtherIf function in the input file with the names of the other links.   For example, here we have a network with 2 of these links, A and B:
+
+```# Input file: tell GunnsFluidDistributedIf links about each other:
+network.A.addOtherIf(network.B)
+network.B.addOtherIf(network.A)
+```
 
 h2. Common Problems
 
