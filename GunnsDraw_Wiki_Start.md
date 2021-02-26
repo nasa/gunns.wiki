@@ -6,27 +6,27 @@ This Wiki is a work in progress, and we will add detail and organize in the futu
 
 [GunnsDraw Dependencies](GunnsDraw-Dependencies)
 
-[The GunnsDraw Workflows](The GunnsDraw Workflows)
+[The GunnsDraw Workflows](The-GunnsDraw-Workflows)
 
 TBD - Making GunnsDraw Networks in Draw.io
 
-[The GunnsDraw Shape Libraries](The GunnsDraw Shape Libraries)
+[The GunnsDraw Shape Libraries](The-GunnsDraw-Shape-Libraries)
 
-[Exporting GunnsDraw Networks](Exporting GunnsDraw Networks) - _gunns/draw/netexport.py_
+[Exporting GunnsDraw Networks](Exporting-GunnsDraw-Networks) - _gunns/draw/netexport.py_
 
-[Custom User Shapes and Libraries](Custom User Shapes and Libraries)
+[Custom User Shapes and Libraries](Custom-User-Shapes-and-Libraries)
 
-[Migrating GunnShow/Visio Drawings to GunnsDraw](Migrating GunnShow Visio Drawings to GunnsDraw) - _gunns/draw/gsmigrate.py_
+[Migrating GunnShow/Visio Drawings to GunnsDraw](Migrating-GunnShow-Visio-Drawings-to-GunnsDraw) - _gunns/draw/gsmigrate.py_
 
-[Super-Network Drawings with GunnsDraw](Super-Network Drawings with GunnsDraw) - _gunns/draw/supcreate.py_ and _gunns/draw/supexport.py_
+[Super-Network Drawings with GunnsDraw](Super-Network-Drawings-with-GunnsDraw) - _gunns/draw/supcreate.py_ and _gunns/draw/supexport.py_
 
 # More notes, needs organized:
 
 ## Workflow
 
-Summary of the usual [workflow](The GunnsDraw Workflows):
+Summary of the usual [workflow](The-GunnsDraw-Workflows):
 * Use the Draw.io app to create & modify drawings, and save them in your model file space.  More notes on Draw.io below.
-* In a separate shell, run the gunns/draw/netexport.py script to [generate the run-time network code](Exporting GunnsDraw Networks) from the drawing. More notes on that below.
+* In a separate shell, run the gunns/draw/netexport.py script to [generate the run-time network code](Exporting-GunnsDraw-Networks) from the drawing. More notes on that below.
 
 ## Notes for Using Draw.io
 
@@ -92,14 +92,14 @@ Summary of the usual [workflow](The GunnsDraw Workflows):
 
 ### Data tables
 
-* See [GunnsDraw Data Table](GunnsDraw Data Table)
+* See [GunnsDraw Data Table](GunnsDraw-Data-Table)
   * These are used for things like the battery link's Soc/Voc table, etc.
   * This gets turned into a TsLinearInterpolator object in the network.  This is a linear table lookup/interpolator.
   * Values in the data rows must be integer or floating point format, no strings, as these are loaded into the table lookup interpolator.
 
 ### Sockets & Jumpers
 
-* See [GunnsDraw Socket List](GunnsDraw Socket List)
+* See [GunnsDraw Socket List](GunnsDraw-Socket-List)
 * Our design allows any custom link to have a jumper plug function on any port.  In the link shape XML, add the attribute plugs="#" to the <gunns> element, where # is a comma-separated list of the link's port numbers that are to be plugs.  Then also add configuration data fields to the link's shape data named Plug#="0", where # is the port number, for each plug.  These have to be c## config items, but can be anywhere in the c## items order.  For example, this makes ports 0 & 1 of this link into jumper plugs:
   * `<object label="" About="Custom Link" c00.conductance="0.0" c01.Plug0="0" c02.Plug1="0" c03.otherConfigItem="0.0" ... >`
   * `<gunns type="Link" subtype="path/file" numPorts="2" reqPorts="0,1" plugs="0,1"/>`
