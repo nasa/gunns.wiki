@@ -1,6 +1,6 @@
 [See here for a review of super-networks](Super-Networks).
 
-[Review the general workflow for super-networks with GunnsDraw here](The GunnsDraw Workflows#super-network).
+[Review the general workflow for super-networks with GunnsDraw here](The-GunnsDraw-Workflows#super-network).
 
 In Trick simulations, super-networks are configured by a Trick input file.
 
@@ -14,7 +14,7 @@ The general process is listed here, and each step is detailed below:
 
 ## Create a new Super-Network: supcreate.py
 
-The Python script _gunns/gunnsdraw/supcreate.py_ can be used to create a new super-network drawing.  **NOTE** that it requires the Python _Tkinter_ package -- [see here for more information](GunnsDraw Dependencies).
+The Python script _gunns/gunnsdraw/supcreate.py_ can be used to create a new super-network drawing.  **NOTE** that it requires the Python _Tkinter_ package -- [see here for more information](GunnsDraw-Dependencies).
 
 This script can't modify an existing drawing.  Use Draw.io and the _supexport.py_ script for that.
 
