@@ -1,10 +1,10 @@
 This Wiki is a work in progress, and we will add detail and organize in the future.
 
-[What is Draw.io?](What is Draw.io)
+[What is Draw.io?](What-is-Draw.io?)
 
-[What is GunnsDraw?](What is GunnsDraw) - Summary of current capabilities and future plans
+[What is GunnsDraw?](What-is-GunnsDraw) - Summary of current capabilities and future plans
 
-[GunnsDraw Dependencies](GunnsDraw Dependencies)
+[GunnsDraw Dependencies](GunnsDraw-Dependencies)
 
 [The GunnsDraw Workflows](The GunnsDraw Workflows)
 
