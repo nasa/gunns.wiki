@@ -22,7 +22,8 @@ _This is for the 'GunnSlingers' who just want to use the existing GUNNS tools to
 * Setup:
   * [[Getting Started|Getting_Started]]
   * [[Dependencies]]
-  * [[Environment Setup|Environment_Setup]]
+  * [[Environment Setup|Environment_Setup]] - Setting up a native Linux environment...
+  * [[Docker Environments|Docker-Environment]] - ...or you can just use Docker
 * [[Training_Courses]]
 * [[Link help pages|Link_Help_Pages]]
 * [[Sim Bus User's Guide for GUNNS|Sim_Bus_Users_Guide_for_GUNNS]]
