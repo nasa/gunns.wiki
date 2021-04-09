@@ -1,2 +1,13 @@
-TBD: this needs to be re-written for the open-source environment.
-
+# (Major release only) Submit NASA New Technology Disclosure, get approval
+# (Major release only) Submit NASA Software Release Request (open source), get approval
+# Final update to compile libs:
+## make sure all new source folders are in the lib makefiles
+## check linux (gcc) and OSX (clang) compilations, clean up all compile warnings
+# Final check all UT's and test sims
+# Update wiki:
+## Document new features
+## Add new GunnsDraw shape help pages
+## Update release notes
+# Tag final commit
+# Email release news to the mailing list
+# Notify NASA Software Release Coordinator of new release
