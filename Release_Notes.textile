@@ -4,12 +4,16 @@ This is in work, release date is TBD.
 
 Here is a summary of the major changes already in the master branch:
 
-* The GunnsDraw Visio migration script _draw/gsmigrate.py_ has been changed to support Visio 2013+ .vsdx files, and no longer supports the old .vsd file format.
-* New fluid types MMH and NTO (hypergolic liquid propellants) have been added.
+* To resolve a name collision with another project, _ms-utils/math/Math.hh_ was renamed to MsMath.hh, and all other code refactored to match.  *Note that if you have any code that depends on Math.hh, you'll need to refactor.*
+* The GunnsDraw [[Visio migration|Migrating-GunnShow-Visio-Drawings-to-GunnsDraw]] script _draw/gsmigrate.py_ has been changed to support Visio 2013+ .vsdx files, and no longer supports the old .vsd file format.
+* New [[Dockerfiles|Docker-Environments]] have been added to allow users to easily build & run in a Trick/GUNNS linux environment.
+* New fluid types "MMH":https://en.wikipedia.org/wiki/Monomethylhydrazine and "NTO":https://en.wikipedia.org/wiki/Dinitrogen_tetroxide (hypergolic liquid propellants) have been added.  The [[fluid properties|Fluid_Properties]] have been added to allow modeling of tanks & plumbing, but note we've not yet added the combustion model & thermodynamic coefficients for use in the [[GunnsFluidSimpleRocket|GunnsFluidSimpleRocket]] link.
+* The solver's [[minor step log|Solver#minor-step-log]] (for debugging non-linear or electrical networks) was re-designed.  It outputs more useful data in a more human-readable format.
 * Added an optional mutex lock around network updates to thread-safe handshaking with other models (non-trick sim bus interfaces).
-* Fixed some stability problems with the GunnsElectPvArray link, and added a spreadsheet to aid with tuning it to _aspects/electrical/SolarArray/_.
-* Super-network auto-generation script _draw/supexport.py_ has new options to update embedded sub-networks from their source drawings.  Should be less need to re-draw super-network drawings from scratch every time you tweak a sub-network drawing.
-* To resolve a name collision with another project, _ms-utils/math/Math.hh_ was renamed to MsMath.hh, and all other code refactored to match.  If you have any code that depends on Math.hh, you'll need to refactor.
+* Fixed some stability problems with the [[GunnsElectPvArray|GunnsElectPvArray]] link, and added a spreadsheet to aid with tuning it to _aspects/electrical/SolarArray/_.
+* An optional simple electrical fuse model was added in series with [[user loads|GunnsElectUserLoad]].  This can model the fuse blowing if the user load pulls too much current.
+* Super-network [[auto-generation|Super-Network-Drawings-with-GunnsDraw#modify--export-a-super-network-supexportpy]] script _draw/supexport.py_ has new options to update embedded sub-networks from their source drawings.  Should be less need to re-draw super-network drawings from scratch every time you tweak a sub-network drawing.
+
 
 h2. v19.1
 
