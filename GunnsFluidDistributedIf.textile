@@ -41,6 +41,8 @@ h3. Input Data Parameters:
 
 * *malfBlockageFlag* (default = false):  Just like [[GunnsFluidExternalDemand]], this malfunction can be used to isolate the pair from each other.
 * *malfBlockageValue* (default = 0.0, must be (0-1)):  Same as [[GunnsFluidExternalDemand]].
+* *forceDemandMode* (default = false):  Setting this to _true_ forces this side of the interface to always be in Demand mode regardless of the relative capacitances of both sides.  This can be useful when interfacing with another implementation that doesn't support Demand mode, for instance.  This should be used with caution.
+* *forceSupplyMode* (default = false):  Setting this to _true_ forces this side of the interface to always be in Supply mode regardless of the relative capacitances of both sides.
 
 h3. Input File Setup:
 
