@@ -1,11 +1,10 @@
 These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Spotters.xml** shape library.  These are listed by the order they appear in the shape library in Draw.io:
 
-|Sensor Analog Wrapper |=. *TBD* |
-|Minor Step Log Dumper |=. *TBD* |
-|Basic Island Analyzer |=. *TBD* |
-|Electrical Resistive User Load |=. *TBD* |
-|Electrical Constant Power User Load |=. *TBD* |
-|Fluid Island Analyzer |=. *TBD* |
-|Fluid Flow Integrator |=. *TBD* |
-|Fluid Volume Monitor |=. *TBD* |
-|Fluid Network Conservation Errors |=. *TBD* |
+|Sensor Analog Wrapper |
+|Basic Island Analyzer |
+|[[Electrical Resistive User Load|GunnsElectUserLoad]] |
+|[[Electrical Constant Power User Load|GunnsElectUserLoad]] |
+|Fluid Island Analyzer |
+|Fluid Flow Integrator |
+|Fluid Volume Monitor |
+|Thermal Capacitor Heat Queues |
