@@ -10,5 +10,6 @@
 ## Add new GunnsDraw shape help pages
 ## Update release notes
 # Tag final commit
+# Close issues & tag with release milestone
 # Email release news to the mailing list
 # Notify NASA Software Release Coordinator of new release
