@@ -59,6 +59,8 @@ for the magic power option.</p>
         <li><b>resistanceStandby</b> or <b>powerStandby</b> (default = 0.0 (ohm or W), must be >= 0):
         This is the default resistance or power load of the resistive or constant-power user load,
         respectively, when it is in the LoadSTANDBY mode.</li>
+        <li><b>fuseCurrentLimit</b> (default = 0.0 (amp)): this is the electrical current limit above which
+        the fuse trips.</li>
         </ul>
         
 <p><b>Input Data Parameters:</b></p>
