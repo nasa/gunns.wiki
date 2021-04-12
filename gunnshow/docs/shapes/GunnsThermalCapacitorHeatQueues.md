@@ -4,7 +4,7 @@ This spotter interfaces a [[GunnsThermalCapacitor]] link with a Trick thread-saf
 
 The contrast between using or not using this spotter is illustrated below.  In this example, the GunnsThermalCapacitor is running in Network A, and is wanting heat flux values from a faster model running in Network B:
 
-<div align=center>![](images/Aspects_Timing_Different_Rates.PNG)</div>
+![](images/Aspects_Timing_Different_Rates.PNG)
 
 In the non-queued case, the capacitor only sees the last value from the faster model in Network B, and must assume that value is constant for the entire previous time step.  In the queued case, the capacitor gets the average of all 3 values in the queue, and this results in a more accurate integration of the heats from the faster model, and better conservation of energy.
 
