@@ -8,28 +8,20 @@
 <p>These are GUNNS Spotter classes that provide a flexible interface between vehicle equipment models
 and the electrical circuit that powers them.  These can be used as the electrical aspect of equipment
 such as valve controllers, pump motors, heaters, etc.</p>
-<p>There are currently two variants User Load Spotters that you can use:
+<p>There are currently two variants of User Load Spotters that you can use:
         <ul>
         <li><b>GunnsElectResistiveUserLoad</b>: models a resistive load.</li>
         <li><b>GunnsElectConstantPowerUserLoad</b>: models a constant-power load.</li>
         </ul>
 </p>
 
-
-<h3><u>How To Use in Gunnshow</u></h3>
-<p>Because these classes are GUNNS spotters, not links, they don't have ports or associated port
+<h3><u>How To Use in GunnsDraw</u></h3>
+<p>You'll find these in the <i>gunns/draw/libraries/GUNNS_Spotters.xml</i> shape library.
+Because these classes are GUNNS spotters, not links, they don't have ports or associated port
 connection rules.  They do have configuration and input data, which are discussed below.</p>
-<p>You don't have to put these spotters in a GunnShow drawing, but you can.  If you do, you must use
-its "Add an object reference to the spotter" control in the New Spotter window to give it the
-addresses of its configuration & input data objects contained elsewhere in the network.  These should
-be exactly: <i>&netConfig.Instance</i> and <i>&netInput.Instance</i>, in that order, where <i>Instance</i>
-is the name of the spotter instance on the drawing.  Below is an example of an instance called
-<i>resistiveLoad</i> and what its shape data would look like after you completed adding it to the
-drawing:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectUserLoadShapeData.png" alt="default_img"></div>
 
-<h3><u>How To Use Outside of Gunnshow</u></h3>
-<p>You can also define these spotters in any other class, not just GunnShow networks.  This can be
+<h3><u>How To Use Outside of GunnsDraw</u></h3>
+<p>You can also define these spotters in any other class, not just GunnsDraw networks.  This can be
 useful to group the user loads for a particular subsystem model into its own "electrical aspect"
 class.  Since it only contains user loads, and not an actual circuit, this electrical aspect class
 doesn't need to be a GUNNS network.</p>
@@ -48,6 +40,12 @@ for the magic power option.</p>
 
 <div align=center><img src="gunnshow/docs/shapes/GunnsElectUserLoadNonGunnShow.png" alt="default_img"></div>
 
+<p><b>ConstructorArgs Parameter:</b></p>
+        <ul>
+        <li>This should be: <i>&amp;netConfig.THIS_NAME, &amp;netInput.THIS_NAME</i>, where THIS_NAME is replaced with
+        the actual instance name of the spotter object.  This tells the spotter object where to find its configuration
+        and input data in the network.</li>
+        </ul>
 
 <p><b>Configuration Data Parameters:</b></p>
         <ul>
@@ -73,7 +71,6 @@ for the magic power option.</p>
         constant voltage output to interfaced models.</li>
         </ul>
 
-
 <h3><u>Common Problems</u></h3>
 <p>
         <ul>
@@ -81,14 +78,12 @@ for the magic power option.</p>
         </ul>
 </p>
 
-
 <h3><u>References</u></h3>
 <p>
         <ul>
         <li>N/A</li>
         </ul>
 </p>
-
 
 </body>
 </html>
