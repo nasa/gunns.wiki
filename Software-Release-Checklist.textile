@@ -1,5 +1,6 @@
 # (Major release only) Submit NASA New Technology Disclosure, get approval
 # (Major release only) Submit NASA Software Release Request (open source), get approval
+# Review code changes
 # Final update to compile libs:
 ## make sure all new source folders are in the lib makefiles
 ## check linux (gcc) and OSX (clang) compilations, clean up all compile warnings
