@@ -1,8 +1,12 @@
+h2. v19.3
+
+Release date is TBD.
+
 h2. v19.2
 
-This is in work, release date is TBD.
+Released on 4/14/21.
 
-Here is a summary of the major changes already in the master branch:
+Here is a summary of the major changes in this release.  *Possible backwards-compatibility issues for users are in bold:*
 
 * To resolve a name collision with another project, _ms-utils/math/Math.hh_ was renamed to MsMath.hh, and all other code refactored to match.  *Note that if you have any code that depends on Math.hh, you'll need to refactor.*
 * The GunnsDraw [[Visio migration|Migrating-GunnShow-Visio-Drawings-to-GunnsDraw]] script _draw/gsmigrate.py_ has been changed to support Visio 2013+ .vsdx files, and no longer supports the old .vsd file format.
@@ -14,6 +18,15 @@ Here is a summary of the major changes already in the master branch:
 * An optional simple electrical fuse model was added in series with [[user loads|GunnsElectUserLoad]].  This can model the fuse blowing if the user load pulls too much current.
 * Super-network [[auto-generation|Super-Network-Drawings-with-GunnsDraw#modify--export-a-super-network-supexportpy]] script _draw/supexport.py_ has new options to update embedded sub-networks from their source drawings.  Should be less need to re-draw super-network drawings from scratch every time you tweak a sub-network drawing.
 
+Issues closed in this release:
+
+GitHub: #3, #4, #5, #6, #7, #8, #9, #10
+
+ESGL GitLab: #3, #11, #94, #120, #126, #134, #135, #136, #137, #138, #139, #140, #142, #143, #144, #146, #147, #148, #149, #150, #152
+
+Issues with partial implementation in this release:
+
+ESGL GitLab: #151
 
 h2. v19.1
 
