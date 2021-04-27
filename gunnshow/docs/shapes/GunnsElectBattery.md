@@ -84,6 +84,9 @@ can. Port 0 is the negative terminal and Port 1 is the positive terminal.  This 
         <li><b>malfBlockageValue</b>: same as [[GunnsBasicConductor]].</li>
         <li><b>soc</b> (default = 0.0, must be (0-1)): Initial State of Charge of the battery and
         each individual cell.</li>
+        <li><b>malfThermalRunawayFlag</b> (default = false): This sets the initial active state of the thermal runaway malfunction.  This malfunction starts a thermal runaway effect in all of the battery cells.  It starts with cell 0 and chains to each successive cell in order.</li>
+        <li><b>malfThermalRunawayDuration</b> (default = 0 (s)): This sets the time that each cell takes to convert its stored energy into heat during its thermal runaway.</li>
+        <li><b>malfThermalRunawayInterval</b> (default = 0 (s)): This sets the interval between the start of the runaway in each cell.</li>
         </ul>
 
 
