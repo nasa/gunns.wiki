@@ -12,15 +12,31 @@ Here's an example picture of such a "gravity-fed" terrestrial system from Wikipe
 
 p=. !https://upload.wikimedia.org/wikipedia/commons/e/e6/Headpressure.GIF!
 
-The problem is that GUNNS doesn't model this effect automatically so you have to take extra steps to model it.
+There are two ways to model this, depending on whether your acceleration field is constant (such as a fixed structure on a planetary surface) or varies (such as on a moving vehicle):
 
-1) In a [[GunnsFluidAccum]] link, you configure its internal bellows pressure curve to add pressure in proportion to the bellows position.
+h2. Constant Acceleration & Density
 
-2) You can use a [[GunnsFluidPotential]] link between two nodes as a conductor that can also model the pressure head.  Calculate the delta-pressure in an external model (like a Spotter) and give it to the link's source pressure term.
+This is the simpler of the two methods to implement.  This would be appropriate for any fixed liquid plumbing system on a planetary surface, where the density of the liquid doesn't change significantly (constant mixtures or pure fluids, etc.)  Here, we simply build in the constant _dp = &rho;gh_ effect into the liquid tank (GunnsFluidAccum) and pipes (GunnsFluidPotential) links, based on the constant height of each component relative to the acceleration (gravity).
 
-GUNNS doesn't know about directionality, so it is up to you to find the component of the acceleration along the column of interest.
+For GunnsFluidPotential and similar links, calculate the constant _dp = &rho;gh_ value by hand and add this value to its *sourcePressure* input data.  The link creates a positive _dp_ from its port 0 to 1.  So for a positive _dp_, you'd have Port 1 be at the bottom end, relative to the gravity.
 
-Here is a GunnsDraw fluid network drawing that is equivalent to the above picture, demonstrating both methods:
+For GunnsFluidAccum and similar links, calculate the constant _dP = &rho;gh_ value by hand, where _h_ in this case is the height from the accumulator fill/drain port at the bottom, to the very top of the liquid level when the accumulator is at maximum fill.  Add this _dp_ value to its *springCoeff1* config data.
+
+This picture shows the GunnsDraw network drawing that represents the example picture above:
+
+<div align=center>!images/Gunns_Wiki_Fluid_2_3_6.PNG!</div>
+
+h2. Changing Acceleration or Density
+
+If the plumbing changes orientation relative to the acceleration field, or if the acceleration itself is changing, then this method is more accurate.  This is basically any moving vehicle.  You'd also use this if density changes a lot.  Normally this won't happen since this effect is only significant for liquid, and liquids tend to be incompressible (constant density) and we don't model mixtures of liquids in GUNNS. 
+
+Here instead of putting constant _dp_ values in the link's config & input data, you use a _GunnsFluidPressureHead_ spotter to dynamically drive the _dp_ for each link.  Use a separate spotter for each link that needs to have the effect.  The acceleration vector probably resides in a separate dynamics model, outside of the fluid network.  You need to supply this acceleration vector to each spotter.  If the acceleration vector resides outside the fluid network, in some dynamics model, you can't set this pointer in the drawing; rather you need to set the spotter's config data in the input file.  For example in a Trick sim where the network has variable _system.subsystem.network_, containing a spotter named _link2accel_, this would look like:
+
+```
+system.subsystem.network.netConfig.link2accel.mAcceleration = <acceleration vector's variable>
+```
+
+Here is the same GunnsDraw network as above, but now we have the spotters in place:
 
 <div align=center>!images/Gunns_Wiki_Fluid_2_3_6.PNG!</div>
 
