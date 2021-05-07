@@ -7,4 +7,5 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Sp
 |Fluid Island Analyzer |
 |Fluid Flow Integrator |
 |Fluid Volume Monitor |
+|[[Fluid Pressure Head|GunnsFluidPressureHead]] |
 |[[Thermal Capacitor Heat Queues|GunnsThermalCapacitorHeatQueues]] |
