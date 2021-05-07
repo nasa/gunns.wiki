@@ -38,6 +38,6 @@ system.subsystem.network.netConfig.link2accel.mAcceleration = <acceleration vect
 
 Here is the same GunnsDraw network as above, but now we have the spotters in place:
 
-<div align=center>!images/Gunns_Wiki_Fluid_2_3_6.PNG!</div>
+<div align=center>!images/Gunns_Wiki_Fluid_2_3_6_spotters.PNG!</div>
 
 [[Previous Page|Fluid_Aspect_Course_2_3_5]] / [[Next Page|Fluid_Aspect_Course_2_3_7]]
