@@ -58,6 +58,6 @@ _This is for 'GunnSmiths' or those who need to develop or extend GUNNS code.  Mo
 * Electrical Aspect design specifics (TBD)
 * Thermal Aspect design specifics (TBD)
 * [[Running Outside of the Trick Environment|Running_Without_Trick]]
+* [[Continuous Integration|Continuous Integration]]
 * [[Unit Testing|Unit_Testing]]
-* Integration Testing & Continuous Integration (TBD)
 * [[Validation Plan|Validation_Plan]]
