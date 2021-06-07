@@ -26,6 +26,8 @@ Not all C++ classes are included.  By default, we start with the list of files t
 
 Also, by default this test assumes that classes are named the same as their file, and they have default no-argument constructors.  Exceptions to this rule are handled by the _sims/SIM_class_test_compile/class_custom_construction.py_ file.   If you add a new class that has a different name from its file, or doesn't have a default no-argument constructor (as is common with 'spotter' classes), then add a section to the python dictionary in that file to inform the test how to instantiate your class.
 
+It takes a long time to run this on the whole repo, but you can save time by running the test sim for individual classes.  Use the _sims/SIM_class_test_compile/test_class.sh_ script - just supply your class path/file name as an argument.
+
 This job depends on Trick.  
 
 This CI job is defined by the _.github/workflows/lib_deps.yml_ file.
