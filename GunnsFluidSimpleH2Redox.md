@@ -10,7 +10,6 @@ This link has many simplifications which may limit its usefulness:
 
 * H2, O2 and H2O are in gaseous phase and are ideal gas.  Only gas phase is supported and this can't support liquid water or H2 & O2 in solution with liquid H2O.
 * Effects of temperature are not modeled.
-* Heats of reaction and phase change are not modeled.
 * Energy is not conserved, because of the lack of reaction heat.
 * Output voltage is not a function of temperature or load.
 * Reaction efficiency is not a function of temperature, load, or fluid concentration.
