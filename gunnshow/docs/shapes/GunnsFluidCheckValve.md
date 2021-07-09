@@ -50,7 +50,7 @@ volume on the exit node:</p>
         A lower rate limit makes the valve more stable, but can make the valve too unresponsive and
         allow more backflow before it can close.  Real pneumatic valves can typically move very fast, and we recommend setting this parameter
         such that the model can move full-travel in one pass (so = 1 / timestep).  Lower this value
-        if chatter becomes a problem (discussed below).</li>
+        if chatter becomes a problem (discussed below).  <b>NOTE:</b> setting this to zero is allowed, but zero will prevent the valve from moving, so you probably want to use a value > 0.  We recommend starting with 0.1, and then changing it from there if needed.</li>
         <li><b>openPressure</b> (default = 0.0 (kPa, must be >= <b>closePressure</b>)): Also sometimes
         called "crack" or "full-open" pressure, this is the forward pressure gradient at and beyond
         which the valve will move to fully open.</li>
