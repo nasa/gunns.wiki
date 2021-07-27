@@ -47,7 +47,7 @@ h3. Configuration Data Parameters:
 
 * *inputVoltageSensor* (default = 0):  This is an optional pointer to a [[GunnsSensorAnalogWrapper]] spotter in the network.  When provided, the link will use the sensor embedded in that spotter as its input voltage sensor, for feeding the trip logic.  To omit using a sensor, leave this value 0.  To use a spotter named _SensorInV_, this field would be _&network->SensorInV_.
 * *tripPriority* (default = 0):  This is the network solver converged minor step on which the trip logic will be evaluated.  Trips with lower priority numbers evaluate before higher numbers.  Leave this value 0 to disable all trip logic, and set it > 0 to enable all the trip logic.
-* *inputUnderVoltageTripLimit* (default 0.0 (V)):  This is the trip limit for the input under-volt trip logic.  Setting this <0 will disable this trip logic.
+* *inputUnderVoltageTripLimit* (default 0.0 (V)):  This is the trip limit for the input under-volt trip logic.  Setting this = 0 will disable this trip logic.
 * *inputOverVoltageTripLimit* (default 0.0 (V), must be > *inputUnderVoltageTripLimit*):  This is the trip limit for the input over-volt trip logic.  Setting this to a much larger value than could be possible in the network is a good way to disable this trip logic.
 
 h3. Input Data Parameters:
