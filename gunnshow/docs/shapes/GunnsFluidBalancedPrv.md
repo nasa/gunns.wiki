@@ -43,6 +43,7 @@ are:
     (errors are small).</li>
     <li>It can only control the immediate downstream node, whereas GunnsFluidRegulator can also
     control the upstream node or any other nearby node.</li>
+    <li>It does not allow backflow.</li>
     </ul></p>
 <p>Other important differences are:
     <ul>
