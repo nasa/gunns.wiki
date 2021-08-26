@@ -59,6 +59,8 @@ for the magic power option.</p>
         respectively, when it is in the LoadSTANDBY mode.</li>
         <li><b>fuseCurrentLimit</b> (default = 0.0 (amp)): this is the electrical current limit above which
         the fuse trips.</li>
+        <li><b>dutyCycleFraction</b> (default = 0.0, must be in (0-1)): this configures the fraction of time the user load is in the ON state in the optional automatic duty cycle function.  This function, when enabled, drives the user load's state to alternate between ON and OFF over the given period.  When enabled, this takes over the user load's state and prevents other models from driving it.</li>
+        <li><b>dutyCyclePeriod</b> (default = 0.0 (s)): this configures the duration of each cycle in the optional automatic duty cycle function.  Setting this > 0 enables the function. Setting it = 0 disables the function and allows other models to drive the user load's state.</li>
         </ul>
         
 <p><b>Input Data Parameters:</b></p>
@@ -69,6 +71,7 @@ for the magic power option.</p>
         <li><b>initialVoltage</b> (default = 0 (v), must >= 0): This is the initial voltage input to
         the user load from its power supply.  In the "magic power" case, this value persists as a
         constant voltage output to interfaced models.</li>
+        <li><b>dutyCycleTimer</b> (default = 0 (s)): This is the elapsed time in the initial duty cycle.  When the duty cycle function is enabled, the timer increments over the given <b>dutyCyclePeriod</b>.  This is the initial value of that timer at the sim start.  When the duty cycle function is enabled, the load is in the ON state for the first <b>dutyCycleFraction</b> of each cycle, and is OFF for the remainder of the cycle.</li>
         </ul>
 
 <h3><u>Common Problems</u></h3>
