@@ -61,6 +61,7 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Fl
 |[[GunnsFluidHiFiOrifice]] |=. !gunnshow/docs/shapes/GunnsFluidHiFiOrifice.png! |
 |[[GunnsFluidHiFiValve]] |=. !gunnshow/docs/shapes/GunnsFluidHiFiValve.png! |
 |[[GunnsFluidFireSource]] |=. !gunnshow/docs/shapes/GunnsFluidFireSource.png! |
+|[[GunnsFluidMultiSeparator]] |=. !gunnshow/docs/shapes/GunnsFluidMultiSeparator.png! |
 |[[GunnsFluidSeparatorGas]] |=. !gunnshow/docs/shapes/GunnsFluidSeparatorGas.png! |
 |[[GunnsFluidSeparatorLiquid]] |=. !gunnshow/docs/shapes/GunnsFluidSeparatorLiquid.png! |
 |[[GunnsFluidSimpleRocket]] |=. !gunnshow/docs/shapes/GunnsFluidSimpleRocket.png! |
