@@ -28,6 +28,7 @@ This table shows the fluid types that are modeled in GUNNS, and their pressure &
 |GUNNS_PG50        |Propylene Glycol 50% |Liquid  |239.65      |636.123     |1e-64         |1e6           |4       |
 |GUNNS_AMMONIA     |Ammonia              |Liquid  |200         |320         |1e-64         |1e6           |        |
 |GUNNS_OXYGEN      |Diatomic Oxygen      |Liquid  |54.5        |160         |1e-64         |1e6           |        |
+|GUNNS_HYDROGEN    |Diatomic Hydrogen    |Liquid  |13.957      |33.145      |1e-64         |1e5           |        |
 |GUNNS_METHANE     |Methane              |Liquid  |91          |190         |1e-64         |1e6           |        |
 |GUNNS_NAK78       |Eutectic NaK 78%     |Liquid  |260.55      |1058.15     |1e-64         |1e6           |7       |
 |GUNNS_GALDEN170   |Galden HT-170        |Liquid  |176.15      |443.15      |1e-64         |1e6           |8       |
