@@ -19,6 +19,7 @@ This table shows the fluid types that are modeled in GUNNS, and their pressure &
 |GUNNS_XE_REAL_GAS |Monatomic Xenon      |Gas     |170         |750         |0             |34473         |2       |
 |GUNNS_N2_REAL_GAS |Diatomic Nitrogen    |Gas     |160         |750         |0             |59090.9       |2, 5    |
 |GUNNS_O2_REAL_GAS |Diatomic Oxygen      |Gas     |160         |750         |0             |59090.9       |2, 5    |
+|GUNNS_H2_REAL_GAS |Diatomic Hydrogen    |Gas     |64          |1000        |0             |80000         |2       |
 |GUNNS_WATER       |Water                |Liquid  |200         |470         |1e-64         |1e6           |        |
 |GUNNS_HFE7000     |HFE-7000             |Liquid  |150.65      |470         |1e-64         |1e6           |3       |
 |GUNNS_HFE7100     |HFE-7100             |Liquid  |138.15      |468.45      |1e-64         |1e6           |6       |
