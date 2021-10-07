@@ -48,6 +48,33 @@ p=. &#7745; / a = (2&middot;dp&middot;&rho;) ^1/2^
 
 p=. &#7745; = a&middot;(2&middot;dp&middot;&rho;) ^1/2^
 
+h2. From the Momentum Equation
+
+We can also derive our flow equation from the Momentum Equation.  The integral form of the momentum equation for fluid in a control volume is:
+
+p=. d/dt( &#8749;<sub>V</sub> &rho; u dV ) = -&#8748;<sub>S</sub> (&rho; u dS)u -&#8748;<sub>S</sub> p dS + &#8749;<sub>V</sub> &rho; f<sub>body</sub> dV + F<sub>surf</sub>
+
+This is really just Newton's Second Law, F = ma, or force is equal to the change in momentum.
+
+We neglect the 1st, 3rd, and 4th terms on the right hand side: these are the convection of momentum into the volume, body forces, and external (surface shear) forces.  This leaves us with:
+
+p=. d/dt( &rho;&middot;u&middot;V ) = -p&middot;a
+
+From continuity, &#7745;/a = &rho;&middot;u.  Substituting:
+
+p=. d/dt( &#7745;&middot;V / a ) = -p&middot;a
+
+Substituting volume V = mass m over density &rho;,
+
+p=. &#7745;<sup>2</sup> / (rho&middot;a) = -p&middot;a
+
+Rearranging and using delta-pressure dp as the inlet minus exit pressure:
+
+p=. &#7745;<sup>2</sup> = dp&middot;&rho;&middot;a<sup>2</sup>
+
+p=. &#7745; = a &middot; (dp&middot;&rho;)<sup>1/2</sup>
+
+
 h2. Compressible Flow
 
 Now let's consider compressible flow through the duct, by allowing that the fluid densities at the inlet & exit can be different.  The inlet density is _&rho;0_ and the exit is _&rho;1_.  Bernoulli's is usually only applied to incompressible flow, and this is the basis for our correction for compressibility.
