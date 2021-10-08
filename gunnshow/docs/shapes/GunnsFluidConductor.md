@@ -9,10 +9,10 @@
 <p>This link is the simplest fluid conductor and the base class for most other conductors such as
 pipes, valves, etc.  The link flows <i>w</i> in proportion to the node delta-pressure <i>dp</i>
 as:</p>
-<p><div align=center>w = G * sqrt( dp * rho_avg ),</div></p>
-<p>where <i>G</i> is the link's effective conductivity, and <i>rho_avg</i> is the average of the node
-fluid densities.  This is the Bernoulli equation with a simple correction for compressibility.
-Conductivity is tuned to give the desired flow at a given delta-pressure.</p>
+<p><div align=center>w = G * ( dp * rho_avg )<sup>x</sup>,</div></p>
+<p>where <i>G</i> is the link's effective conductivity, <i>rho_avg</i> is the average of the node
+fluid densities, and <i>x</i> is a configurable exponent on the pressure effect (defaults to 1/2).  With the default exponent of 1/2, this is the momentum equation for steady one-dimensional flow, with a simple correction for compressibility.
+Conductivity <i>G</i> is tuned to give the desired flow at a given delta-pressure.  This equation ignores body forces, viscous shear forces and momentum exchange with the outside - the viscous effect is usually included in the tuning of <i>G</i>.</p>
 <p>The link models the cooling of a gas as it expands across the pressure drop. This is called isentropic expansion,
 and the amount of this effect can also be tuned.  Apart from this optional temperature change due to
 expansion, this link does not model any thermal effects and no other changes to temperature are done.<p>
@@ -66,6 +66,7 @@ Putting both ports on Ground is a good way to store spare links.</p>
         <br><div align=center> T1 / T0 = (P1 / P0) ^ ((gamma-1) / gamma),</div>
         <br>where <i>gamma</i> is the fluid's adiabatic index (ratio of specific heats).  An expansionScaleFactor
         value of 0.0 turns this effect off.  This effect only applies to gas phase, and for liquids the term is ignored.</li>
+        <li><b>mPressureExponent</b> (Input file only) (default = 0.5, must be (0.5-1)): This is the exponent <i>x</i> in the flow equation (above).  It defaults to 0.5, which is typical of most flows.  A value of 1 is useful for modeling the linear flow vs. pressure trend of laminar flow.  Note that this term is not in the GunnsDraw shape data, so if a value other than the default 0.5 is needed, you must set it via the input file.  For example, for a conductor link named "myConductor" in network "myNetwork", it would appear like this in the input file: <i>myNetwork.netConfig.myConductor.mPressureExponent = 1.0</i>.  </li>
         </ul>
         
 <p><b>Input Data Parameters:</b></p>
