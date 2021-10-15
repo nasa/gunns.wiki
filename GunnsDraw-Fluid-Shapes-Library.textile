@@ -67,5 +67,6 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Fl
 |[[GunnsFluidSimpleRocket]] |=. !gunnshow/docs/shapes/GunnsFluidSimpleRocket.png! |
 |[[GunnsFluidSublimator]] |=. !gunnshow/docs/shapes/GunnsFluidSublimator.png! |
 |[[GunnsGasTurbine]] |=. !gunnshow/docs/shapes/GunnsGasTurbine.png! |
+|[[GunnsFluidTypeChangeConductor]] |=. !gunnshow/docs/shapes/GunnsFluidTypeChangeConductor.png! |
 |[[GunnsFluidSimpleH2Redox]] |=. !gunnshow/docs/shapes/GunnsFluidSimpleH2Redox.png! |
 |Fluid Capacitive Node Set |=. *TBD* |
