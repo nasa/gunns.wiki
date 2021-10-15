@@ -1,4 +1,4 @@
-![default_img](gunnshow/docs/shapes/GunnsFluidFluidTypeChangeConductor.png)
+![default_img](gunnshow/docs/shapes/GunnsFluidTypeChangeConductor.png)
 
 ## Background
 
