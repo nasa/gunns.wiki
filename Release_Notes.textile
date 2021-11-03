@@ -1,6 +1,18 @@
 h2. v19.3
 
-Release date is TBD.
+This release is planned for November 2021.
+
+Here is a summary of the changes in this release:
+
+* New [[Fluid properties types|Fluid_Properties]] for liquid and real-gas compressible hydrogen.
+* A [[new Spotter class|GunnsFluidPressureHead]] for automating modeling of [[pressure head of fluid columns under acceleration.|Fluid_Aspect_Course_2_3_6]]
+* A thermal runaway malfunction is added to the [[electrical battery|GunnsElectBattery]].
+* [[GunnsDraw export scripts|Exporting-GunnsDraw-Networks]] can support drawings saved from Draw.io in the uncompressed XML format.
+* The exponent in the fluid [[flow equation|Standard_Flow_Equation#from-the-momentum-equation]] in most [[fluid conductors|GunnsFluidConductor]] can now be configured, giving better ability to match real-world performance.
+* Heat of reaction is added to the [[H2 Redox|GunnsFluidSimpleH2Redox]] model for better modeling of fuel cells and electrolysis.
+* A duty cycle model is added to the [[electrical user loads|GunnsElectUserLoad]].
+* A new and improved [[fluid separator link|GunnsFluidMultiSeparator]] that can separate multiple compounds, trace compounds, and allows for perfect separation.
+* A new conductor link that can [[convert fluid types|GunnsFluidTypeChangeConductor]] across it, for using different equation of state fluid properties for a compound in the same network.
 
 h2. v19.2
 
