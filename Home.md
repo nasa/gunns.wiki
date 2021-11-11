@@ -46,7 +46,7 @@ _This is for 'GunnSmiths' or those who need to develop or extend GUNNS code.  Mo
 
 * [[Open source submission guidelines|Open-Source-Submission-Guidelines]]
 * [[File structure of the GUNNS repositories|File_Structure]]
-* [[Coding & Design Standards|Coding-&-Design-Standards]]
+* [[Coding & Design Standards|Coding-and-Design-Standards]]
 * [[Run-Time Architecture & Class Diagrams|Run-Time_Architecture]]
 * Run-Time Sequence & Sequence Diagrams (TBD)
 * Using Links vs. Spotters (TBD)
