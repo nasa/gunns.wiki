@@ -30,6 +30,7 @@ Note that we violate some of these in special cases where it is justifiable.
 22. **Do not use ../ in include paths.**  All include paths should be the full spelled-out path from either the gunns/, gunns/ms-utils/, or gunns/gunns-ts-models/ folders.  For example, gunns/core/test/UtGunnsBasicLink.hh includes core/GunnsBasicLink.hh not ../GunnsBasicLink.hh.
 23. **Remain consistent with the existing code style.**  Please honor the style used throughout the rest of GUNNS.  This helps us all read and maintain it.  Even if it's not your style, it helps everyone if you adhere to it.  This applies to comments and whitespace as well as the executable code.
 24. **No tabs, only spaces for whitespace.**  Tabs are evil because different code editors display them at different widths, misaligning  the visual indentation when there is a mix of spaces and tabs in the code.  Configure your editor to replace tabs with inserting 4 spaces instead.  4 spaces is the standard indentation used throughout the code base.
+25. **No multiple inheritance.**  This prevents the diamond inheritance problem.
 
 Extra standards specific to NASA Trick:
 
