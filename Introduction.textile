@@ -30,6 +30,8 @@ h2. Fidelity
 
 We think of GUNNS as being a "medium-fidelity" model.  It is generally less accurate than more specialized tools.  For instance in the fluid aspect, GUNNS is not a true CFD and has many simplifying assumptions and limitations.
 
+GUNNS is a 'steady-state' solver.  That is, the computed flows are assumed to be constant during each step, and do not include higher order dynamic effects that a ODE or PDE solver would model.  GUNNS does have time-dependent effects, such as Capacitance, and models are time- and input-dependent and change their state and flows from step to step.  However because of the steady-state nature of the solution, GUNNS models tend to be inaccurate over short time scales.  GUNNS is therefore not good at modeling most high-frequency, transient effects.  This can be somewhat improved by cycling the model at smaller time steps, at the expense of using more CPU.
+
 GUNNS' pedigree is training simulation - it was designed as the successor to the flow system solvers used in NASA's legacy Space Station Training Facility (SSTF) from the 90's and 00's.  Training simulation is still its biggest application, as NASA's Flight Operations Division uses it in several large integrated vehicle trainers.  NASA's Engineering Directorate views GUNNS as a useful tool for making 1st-pass analysis and trade studies for new system designs, before more specialized higher-fidelity tools are applied.
 
 h2. Value
