@@ -31,6 +31,7 @@ Note that we violate some of these in special cases where it is justifiable.
 23. **Remain consistent with the existing code style.**  Please honor the style used throughout the rest of GUNNS.  This helps us all read and maintain it.  Even if it's not your style, it helps everyone if you adhere to it.  This applies to comments and whitespace as well as the executable code.
 24. **No tabs, only spaces for whitespace.**  Tabs are evil because different code editors display them at different widths, misaligning  the visual indentation when there is a mix of spaces and tabs in the code.  Configure your editor to replace tabs with inserting 4 spaces instead.  4 spaces is the standard indentation used throughout the code base.
 25. **No multiple inheritance.**  This prevents the diamond inheritance problem.
+26. **Floating-point literal constants should specify at least one decimal place.**  This ensures that both the compiler and programmers viewing the code will interpret the literal as a floating-point, not an integer.  So this: ```double x = y * 2.0;```, not this: ```double x = y * 2;``` 
 
 Extra standards specific to NASA Trick:
 
