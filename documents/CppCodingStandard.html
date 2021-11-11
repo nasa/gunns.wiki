@@ -1,0 +1,4156 @@
+<HTML xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<HEAD>
+   <meta http-equiv="content-type" content="text/html; charset=UTF-8" >
+   <meta name="generator" content="Bluefish 2.0.0" >
+   <TITLE> C++ Coding Standard </TITLE>
+   
+   <style type="text/css">
+	   .req { font-family:"Times New Roman", Times, serif; font-style:normal; font-size: 12px; ; }
+	   .justification { font-family:"Times New Roman", Times, serif; font-style:normal; font-size: 12px; }
+	   .example { font-family:"Courier New", Courier, monospace; font-style:normal; font-size: 12px;}
+   </style>
+
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:revision msdt:dt="string">Baseline</mso:revision>
+<mso:_dlc_DocId msdt:dt="string">MTPRF2K4PDY3-2004775651-2885</mso:_dlc_DocId>
+<mso:_dlc_DocIdItemGuid msdt:dt="string">61a57d13-d954-435d-840c-565b1be0721a</mso:_dlc_DocIdItemGuid>
+<mso:_dlc_DocIdUrl msdt:dt="string">https://fod1.sp.jsc.nasa.gov/FOD/CD/projects/ts21/ts21_internal/_layouts/15/DocIdRedir.aspx?ID=MTPRF2K4PDY3-2004775651-2885, MTPRF2K4PDY3-2004775651-2885</mso:_dlc_DocIdUrl>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+
+<CENTER>
+<H1>
+Training Systems for the 21st Century (TS21)</H1></CENTER>
+
+<CENTER>
+<H1>
+C++ Coding Standard</H1></CENTER>
+
+<CENTER>
+<H2>
+<B>Last Modified: January 30, 2012</B></H2></CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+&nbsp;
+<BR>&nbsp;
+<HR WIDTH="100%">
+<H1>
+Table of Contents</H1>
+
+<UL>
+<LI>
+<B><A HREF="#intro">1.0&nbsp;&nbsp;&nbsp; Introduction</A></B></LI>
+
+<UL>
+<LI>
+<A HREF="#important">1.1&nbsp;&nbsp;&nbsp; The Importance of Standardization</A></LI>
+
+<ul>
+<li><A HREF="#Section1.1.1">1.1.1&nbsp;&nbsp;&nbsp; Good Points</A></LI>
+<li><A HREF="#Section1.1.2">1.1.2&nbsp;&nbsp;&nbsp; Discussion</A></LI>
+</ul>
+
+<LI>
+<A HREF="#interp">1.2&nbsp;&nbsp;&nbsp; Interpretation</A></LI>
+
+<LI>
+<A HREF="#enforce">1.3&nbsp;&nbsp;&nbsp; Standards Enforcement</A></LI>
+
+
+<LI>
+<A HREF="#waiver">1.4&nbsp;&nbsp;&nbsp; Waiver Process</A></LI>
+
+<LI>
+<A HREF="#reuse">1.5&nbsp;&nbsp;&nbsp; Reused Code</A></LI>
+</UL>
+
+<LI>
+<B><A HREF="#misc">2.0&nbsp;&nbsp;&nbsp; Miscellaneous</A></B></LI>
+
+<ul>
+<LI>
+<A HREF="#organization">2.1&nbsp;&nbsp;&nbsp; Code Organization</A></LI>
+
+<ul>
+<li><A HREF="#Section2.1.1">2.1.1&nbsp;&nbsp;&nbsp; File Names</A></li>
+</ul>
+
+<LI>
+<A HREF="#charset">2.2&nbsp;&nbsp;&nbsp; Character Set</A></LI>
+</UL>
+
+<LI>
+<B><A HREF="#names">3.0&nbsp;&nbsp;&nbsp; Naming Conventions</A></B></LI>
+
+<UL>
+<LI>
+<A HREF="#Section3.1">3.1&nbsp;&nbsp;&nbsp; General Rules and Conventions</A></LI>
+
+
+<UL>
+<LI>
+<A HREF="#Section3.1.1">3.1.1&nbsp;&nbsp;&nbsp; Uniqueness </A></LI>
+
+<LI>
+<A HREF="#Section3.1.2">3.1.2&nbsp;&nbsp;&nbsp; Style</A></LI>
+
+<LI>
+<A HREF="#Section3.1.3">3.1.3&nbsp;&nbsp;&nbsp; Use Meaningful Names</A></LI>
+
+<LI>
+<A HREF="#Section3.1.4">3.1.4&nbsp;&nbsp;&nbsp; Name Length Policy</A></LI>
+
+<LI>
+<A HREF="#Section3.1.5">3.1.5&nbsp;&nbsp;&nbsp; Use of Suffixes and Prefixes</A></LI>
+
+<LI>
+<A HREF="#Section3.1.6">3.1.6&nbsp;&nbsp;&nbsp; Use of Abbreviations</A></LI>
+</UL>
+
+<LI>
+<A HREF="#Section3.2">3.2&nbsp;&nbsp;&nbsp; Class Names</A></LI>
+
+<LI>
+<A HREF="#Section3.3">3.3&nbsp;&nbsp;&nbsp; Class Library Names</A></LI>
+
+<LI>
+<A HREF="#Section3.4">3.4&nbsp;&nbsp;&nbsp; Method Names</A></LI>
+
+<LI>
+<A HREF="#Section3.5">3.5&nbsp;&nbsp;&nbsp; Class Attribute Names</A></LI>
+
+<LI>
+<A HREF="#Section3.6">3.6&nbsp;&nbsp;&nbsp; Method Argument Names</A></LI>
+
+<LI>
+<A HREF="#Section3.7">3.7&nbsp;&nbsp;&nbsp; Method Argument Lists</A></LI>
+
+<LI>
+<A HREF="#Section3.8">3.8&nbsp;&nbsp;&nbsp; Global Constants</A></LI>
+
+<LI>
+<A HREF="#Section3.9">3.9&nbsp;&nbsp;&nbsp; Type Names</A></LI>
+
+<LI>
+<A HREF="#Section3.10">3.10&nbsp;&nbsp;&nbsp; Enum Names</A></LI>
+
+<LI>
+<A HREF="#Section3.11">3.11&nbsp;&nbsp;&nbsp; Macro Names</A></LI>
+
+<LI>
+<A HREF="#Section3.12">3.12&nbsp;&nbsp;&nbsp; C Function Names</A></LI>
+
+<LI>
+<A HREF="#Section3.13">3.13&nbsp;&nbsp;&nbsp; Namespaces</A></LI>
+
+</UL>
+
+<LI>
+<B><A HREF="#Section4.0">4.0&nbsp;&nbsp;&nbsp; Layout</A></B></LI>
+
+<UL>
+<LI>
+<A HREF="#Section4.1">4.1&nbsp;&nbsp;&nbsp; Code Indentation Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.2">4.2&nbsp;&nbsp;&nbsp; Braces Policies</A></LI>
+
+<UL>
+<LI>
+<A HREF="#Section4.2.1">4.2.1&nbsp;&nbsp;&nbsp; Keyword Braces Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.2.2">4.2.2&nbsp;&nbsp;&nbsp; Function Braces Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.2.3">4.2.3&nbsp;&nbsp;&nbsp; Class, Structure, and Enumeration
+Braces Policy</A></LI>
+</UL>
+
+
+<LI>
+<A HREF="#Section4.3">4.3&nbsp;&nbsp;&nbsp; Alignment Policies</A></LI>
+
+
+<LI>
+<A HREF="#Section4.4">4.4&nbsp;&nbsp;&nbsp; Comment Policies</A></LI>
+
+<UL>
+<LI>
+<A HREF="#Section4.4.1">4.4.1&nbsp;&nbsp;&nbsp; Endline Comment Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.4.2">4.4.2&nbsp;&nbsp;&nbsp; Comment Line Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.4.3">4.4.3&nbsp;&nbsp;&nbsp; Function/Method Comment Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.4.4">4.4.4&nbsp;&nbsp;&nbsp; Source File Comment Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.4.5">4.4.5&nbsp;&nbsp;&nbsp; Trick Header File Comment Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.4.6">4.4.6&nbsp;&nbsp;&nbsp; Header File Comment Policy</A></LI>
+</UL>
+
+<LI>
+<A HREF="#Section4.5">4.5&nbsp;&nbsp;&nbsp; Maximum Characters Per Line</A></LI>
+
+<LI>
+<A HREF="#Section4.6">4.6&nbsp;&nbsp;&nbsp; <I>If-Then-Else</I> Formatting</A></LI>
+
+<LI>
+<A HREF="#Section4.7">4.7&nbsp;&nbsp;&nbsp; <I>Switch</I> Formatting</A></LI>
+
+<LI>
+<A HREF="#Section4.8">4.8&nbsp;&nbsp;&nbsp; <I>While</I> Formatting</A></LI>
+
+<LI>
+<A HREF="#Section4.9">4.9&nbsp;&nbsp;&nbsp; Statements Per Line</A></LI>
+
+<LI>
+<A HREF="#Section4.10">4.10&nbsp;&nbsp;&nbsp; Source File Layout</A></LI>
+
+<LI>
+<A HREF="#Section4.11">4.11&nbsp;&nbsp;&nbsp; Header File Layout Policy</A></LI>
+
+<LI>
+<A HREF="#Section4.12">4.12&nbsp;&nbsp;&nbsp; Class Layout Policy</A></LI>
+</UL>
+
+<LI>
+<B><A HREF="#Section5.0">5.0&nbsp;&nbsp;&nbsp; Design Guidelines</A></B></LI>
+
+<UL>
+<LI>
+<A HREF="#Section5.1">5.1&nbsp;&nbsp;&nbsp; Usage Policy</A></LI>
+
+<UL>
+<LI>
+<A HREF="#Section5.1.1">5.1.1&nbsp;&nbsp;&nbsp; Use of <I>Goto</I></A></LI>
+
+<LI>
+<A HREF="#Section5.1.2">5.1.2&nbsp;&nbsp;&nbsp; Use of <I>Continue</I> and <I>Break</I></A></LI>
+
+<LI>
+<A HREF="#Section5.1.3">5.1.3&nbsp;&nbsp;&nbsp; Use of <I>?:</I></A></LI>
+
+<LI>
+<A HREF="#Section5.1.4">5.1.4&nbsp;&nbsp;&nbsp; Keywords to Avoid</A></LI>
+</UL>
+
+<LI>
+<A HREF="#Section5.2">5.2&nbsp;&nbsp;&nbsp; Error Return Check Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.3">5.3&nbsp;&nbsp;&nbsp; Object Constructor Usage Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.4">5.4&nbsp;&nbsp;&nbsp; Throwing Exceptions</A></LI>
+
+<ul>
+<li><A HREF="#Section5.4.1">5.4.1&nbsp;&nbsp;&nbsp; General Exception Handling</A></LI>
+<li><A HREF="#Section5.4.2">5.4.2&nbsp;&nbsp;&nbsp; Destructor Exceptions</A></LI>
+</ul>
+
+<LI>
+<A HREF="#Section5.5">5.5&nbsp;&nbsp;&nbsp; Make Functions Reentrant</A></LI>
+
+<LI>
+<A HREF="#Section5.6">5.6&nbsp;&nbsp;&nbsp; Usage Policy for Enumerations,
+Constants, #defines</A></LI>
+
+<LI>
+<A HREF="#Section5.7">5.7&nbsp;&nbsp;&nbsp; Macro Function Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.8">5.8&nbsp;&nbsp;&nbsp; Variable Initialization Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.9">5.9&nbsp;&nbsp;&nbsp; Idiom for Initializing Objects</A></LI>
+
+<LI>
+<A HREF="#Section5.10">5.10&nbsp;&nbsp;&nbsp; Braces for Conditional Code</A></LI>
+
+<LI>
+<A HREF="#Section5.11">5.11&nbsp;&nbsp;&nbsp; Function/Method Length Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.12">5.12&nbsp;&nbsp;&nbsp; Document Null Statements</A></LI>
+
+<LI>
+<A HREF="#Section5.13">5.13&nbsp;&nbsp;&nbsp; Embedded Assignments</A></LI>
+
+<LI>
+<A HREF="#Section5.14">5.14&nbsp;&nbsp;&nbsp; The Law of Demeter</A></LI>
+
+<LI>
+<A HREF="#Section5.15">5.15&nbsp;&nbsp;&nbsp; Liskov's Substitution Principle
+(LSP)</A></LI>
+
+<LI>
+<A HREF="#Section5.16">5.16&nbsp;&nbsp;&nbsp; Open/Closed Principle</A></LI>
+
+<LI>
+<A HREF="#Section5.17">5.17&nbsp;&nbsp;&nbsp; Operator Overloading Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.18">5.18&nbsp;&nbsp;&nbsp; Class Implementation Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.19">5.19&nbsp;&nbsp;&nbsp; Const Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.20">5.20&nbsp;&nbsp;&nbsp; Streams Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.21">5.21&nbsp;&nbsp;&nbsp; Function/Method Argument
+Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.22">5.22&nbsp;&nbsp;&nbsp; Accessor Style Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.23">5.23&nbsp;&nbsp;&nbsp; Magic Number Policy</A></LI>
+
+<LI>
+<A HREF="#Section5.24">5.24&nbsp;&nbsp;&nbsp; Required Class Elements</A></LI>
+
+<LI>
+<A HREF="#Section5.25">5.25&nbsp;&nbsp;&nbsp; Virtual Methods</A></LI>
+
+<LI>
+<A HREF="#Section5.26">5.26&nbsp;&nbsp;&nbsp; Data Files</A></LI>
+
+<LI>
+<A HREF="#Section5.27">5.27&nbsp;&nbsp;&nbsp; Interfaces</A></LI>
+
+<LI>
+<A HREF="#Section5.28">5.28&nbsp;&nbsp;&nbsp; Templates</A></LI>
+
+<LI>
+<A HREF="#Section5.29">5.29&nbsp;&nbsp;&nbsp; Null Pointer Checks</A></LI>
+
+<LI>
+<A HREF="#Section5.30">5.30&nbsp;&nbsp;&nbsp; Division Satefy</A></LI>
+
+<LI>
+<A HREF="#Section5.31">5.31&nbsp;&nbsp;&nbsp; Min/Max Value checking</A></LI>
+
+<LI>
+<A HREF="#Section5.32">5.32&nbsp;&nbsp;&nbsp; Private Data in Trick</A></LI>
+
+<LI>
+<A HREF="#Section5.33">5.33&nbsp;&nbsp;&nbsp; Relative Include Paths</A></LI>
+
+<LI>
+<A HREF="#Section5.34">5.34&nbsp;&nbsp;&nbsp; Namespaces</A></LI>
+
+<LI>
+<A HREF="#Section5.35">5.35&nbsp;&nbsp;&nbsp; Inline Functions</A></LI>
+</UL>
+
+
+</UL>
+
+<HR><A NAME="intro"></A>
+<H1>
+1.0&nbsp;&nbsp;&nbsp; Introduction</H1>
+This document provides the coding standards for the TS21 software integration and development team. 
+The coding standards in this document cover best practices for making code more readable, testable, 
+and maintainable. Standards need to be reviewed and changed as new circumstances arise in software 
+applications and design philosophy. Standards may be waived with the approval of the lead software 
+engineer and the appropriate accompanying documentation. All violations shall be documented and 
+discussed in code inspections.
+
+It is important to realize that these standards apply as long as the Trick environment allows it.
+Any given version of Trick may require deviations of this standard due to compatibility issues 
+between the C++ language and the constructs that Trick allows the project to use. 
+
+<A NAME="important"></A>
+<H2>
+1.1&nbsp;&nbsp;&nbsp; The Importance of Standardization</H2>
+The primary goal of applying these standards is to enable others to use
+and maintain your code.&nbsp; It is necessary to put yourself in the perspective
+of the user looking at your code.&nbsp; Is this person going to find the
+information that is expected?&nbsp; Will it be clear what algorithms you
+used, and why you used them?&nbsp; Is your code easily reusable?
+<H3><A NAME="Section1.1.1"></A>
+1.1.1&nbsp;&nbsp;&nbsp; Good Points</H3>
+When a project tries to adhere to common standards a few good things happen:
+<UL>
+<LI>
+programmers can go into any code and figure out what's going on</LI>
+
+<LI>
+new people can get up to speed quickly</LI>
+
+<LI>
+people new to C++ are spared the need to develop a personal style</LI>
+
+<LI>
+people new to C++ are spared making common mistakes</LI>
+
+<LI>
+people make fewer mistakes in consistent environments</LI>
+
+<LI>
+programmers have a common enemy :-)</LI>
+</UL>
+Programs coded according to a standard are more likely to be:
+<UL>
+<LI>
+free of common mistakes</LI>
+
+<LI>
+easy to maintain</LI>
+
+<LI>
+based on a consistent style</LI>
+
+<LI>
+easier to read and understand than code without standards </LI>
+
+<LI>
+portable to other architectures</LI>
+
+<LI>
+free of common types of errors</LI>
+
+<LI>
+maintainable by programmers other than the original author</LI>
+</UL>
+
+<H3><A NAME="Section1.1.2"></a>
+1.1.2&nbsp;&nbsp;&nbsp; Discussion</H3>
+The experience of many projects leads to the conclusion that using coding
+standards makes the project go smoother. Are standards necessary for success?
+Of course not. But they help, and we need all the help we can get! 
+
+<P>
+<HR WIDTH="100%"><A NAME="interp"></A>
+<H2>
+1.2&nbsp;&nbsp;&nbsp; Interpretation</H2>
+
+<H3>
+1.2.1&nbsp;&nbsp;&nbsp; Conventions</H3>
+The use of the word "<B>shall</B>" in this document requires that any project
+using this document <B><I><U>must</U></I></B> comply with the stated standards.&nbsp;
+There are no exceptions.&nbsp; Code that does not conform to a "<B>shall</B>"-requirement
+will not be accepted into a formal release.
+
+<P>The use of the word "<B>should</B>" is intended to allow wiggle room
+for exceptions to a requirement.&nbsp; Any noncompliance to a "<B>should</B>"-requirement
+must be based upon sound justification and can be challenged/overturned
+in peer review and standards compliance audits.
+
+<P>The use of the word "<B>may</B>" designates optional requirements.
+<H3>
+1.2.2&nbsp;&nbsp;&nbsp; Terminology</H3>
+For the sake of simplicity, the use of the word "compiler" means compiler
+or translator.
+
+<P>"C++ Coding Standard" refers to this document whereas "C++ ANSI Standard"
+refers to the standard C++ language definition.
+
+<P>&nbsp;The term "method" means function. Usually, a method is a function
+that is a member of a class.
+
+<P>
+<HR WIDTH="100%">&nbsp;<A NAME="enforce"></A>
+<H2>
+1.3&nbsp;&nbsp;&nbsp; Standards Enforcement</H2>
+First, any serious concerns about the standard should be brought up and
+worked out within the group. Maybe the standard is not quite appropriate
+for your situation. It may have overlooked important issues or maybe someone
+in power vehemently disagrees with certain issues.
+
+<P>It should be understood by the reader that the standards documented here
+are necessarily affected by current or future limitations levied by the Trick
+environment. Those requirements will supersede these standards when conflict
+occurs. This document will be updated to reflect those requirements as it becomes
+necessary.
+<P>Adherence to this standard is required. Period.&nbsp; Code written in C++ will not
+be accepted into formal customer releases unless that code conforms to this standard.
+
+<P>
+<HR WIDTH="100%">&nbsp;<A NAME="waiver"></A>
+<H2>
+1.4&nbsp;&nbsp;&nbsp; Waiver Process</H2>
+There may be cases where adherence to some aspect of the standard is not feasible. In those cases, 
+the rationale should be brought to the team leads for discussion. Isolated exceptions should be 
+described briefly in a code comment. Global exceptions may influence changing the standard.
+
+<P>
+<HR WIDTH="100%">&nbsp;<A NAME="reuse"></A>
+<H2>1.5&nbsp;&nbsp;&nbsp; Reused Code</H2>
+Code that is developed by other organizations and then reused (integrated) into the TS21 
+does not need to follow the coding standards listed in this document. Minor updates made to 
+reused code should follow as closely as possible the coding style used by the originators.
+
+<P>
+<HR><A NAME="misc"></A>
+<H1>
+2.0&nbsp;&nbsp;&nbsp; Miscellaneous</H1>
+<A NAME="organization"></A>
+<H2>
+2.1&nbsp;&nbsp;&nbsp; Code Organization</H2>
+<H3>
+<A NAME="Section2.1.1"></A></H3>
+<H3>
+2.1.1&nbsp;&nbsp;&nbsp; File Names</H3>
+
+<UL>
+<LI> C++ header files <B>shall</B><sup id="note1">[1]</sup> be given the suffix ".hh".</li>
+<li> C++ implemtation files <B>shall</B><sup id="note2">[2]</sup> be given the suffix ".cpp".</li>
+<li> Filenames <b>will</b> be the same as the class name to follow the naming convention specified in <a href="#Section3.2">Section 3.2</a>.
+</ul>
+
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+Promotes consistency.</LI>
+</UL>
+
+<A NAME="charset"></A>
+<H2>
+2.2&nbsp;&nbsp;&nbsp; Character Set</H2>
+
+<UL>
+<LI>
+Only characters belonging to the American Standard Code for Information Interchange (ASCII) 
+set <B>shall</B><sup id="note7">[7]</sup> be used in the code development.</LI>
+</UL>
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+Unprintable characters can cause strange or hard to find error's and different programs expand tabs 
+to different lengths and can interfere with tool operation and editor viewing.</LI>
+</UL>
+
+<P>
+<HR><A NAME="names"></A>
+<H1>
+3.0&nbsp;&nbsp;&nbsp; Names</H1>
+<A NAME="Section3.1"></A>
+<H2>
+3.1&nbsp;&nbsp;&nbsp; General Rules and Conventions</H2>
+
+<H3>
+<A NAME="Section3.1.1"></A></H3>
+
+<H3>
+3.1.1&nbsp;&nbsp;&nbsp; Uniqueness</H3>
+
+<UL>
+<LI>Identifiers <b>shall</b><sup id="note8">[8]</sup> be unique with their differences being more than: </LI>
+<ul>
+<li>The presence or absence of underscores.</li>
+<li>The interchange of the letter O with the number 0 or the letter D.</li>
+<li>The letter I with the number 1 or lower-case letter l.</li>
+<li>The letter S with the number 5.</li>
+<li>The letter Z with the number 2.</li>
+</ul>
+</ul>
+
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+It is easy to misread code with these characters.
+</LI>
+</UL>
+
+<H3>
+<A NAME="Section3.1.2"></A></H3>
+
+<H3>
+3.1.2&nbsp;&nbsp;&nbsp; Style</H3>
+
+<UL>
+<LI>
+Style <b>shall</b><sup id="note9">[9]</sup> be consistent within a file.
+</LI>
+</ul>
+
+<H3>
+<A NAME="Section3.1.3"></A></H3>
+
+<H3>
+3.1.3&nbsp;&nbsp;&nbsp; Use Meaningful Names</H3>
+
+<UL>
+<LI>
+All software projects <B>shall</B><sup id="note10">[10]</sup>:</LI>
+
+<UL>
+<LI>
+use nouns to name data objects such as classes, structures, and variables.</LI>
+
+<LI>
+use verbs to name methods and functions, e.g. calculateError() rather than
+error().</LI>
+
+<LI>
+use meaningful names that represent a variable's or constant's usage.&nbsp;
+currentDate and lastUpdateDate are much better than date1 and date2.</LI>
+
+<LI>
+use meaningful names that represent a method's or function's responsibility.&nbsp;
+runSimulation() is much better than doIt().</LI>
+
+<LI>
+use names that refer to the problem domain rather than to computing aspects,
+e.g. printerReady rather than printerBitFlag.</LI>
+
+
+<LI>
+use meaningful loop counter names and/or array index names if the loop
+and/or the scope of the array is longer than a few lines (e.g. score[teamIndex]
+[eventIndex] rather than score[i][j]).</LI>
+
+<LI>
+name a class after what it is.&nbsp; If you can't think of what it is that
+is a clue you have not thought through the design well enough.</LI>
+
+<LI>
+avoid the temptation of bringing the name of the base class into the derived
+class's name. A class should stand on its own. It doesn't matter what it
+derives from.</LI>
+</UL>
+</UL>
+
+<H4>
+Example</H4>
+
+<pre class="example">
+&nbsp;&nbsp; // Notice how redundant "stack" becomes. 
+&nbsp;&nbsp; //There's no need to use the word "stack" in methods and variables.
+
+&nbsp;&nbsp; template &#60;Type&#62;
+
+&nbsp;&nbsp; class Stack {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int stackSize();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void addItemToStack(Type item);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; Stack myStack;
+&nbsp;&nbsp; myStack.addItemToStack(4);
+&nbsp;&nbsp; int tmp = myStack.stackSize;
+
+</PRE>
+
+</LI>
+</UL>
+
+
+<H3>
+<A NAME="Section3.1.4"></A></H3>
+
+<H3>
+3.1.4&nbsp;&nbsp;&nbsp; Name Length Policy</H3>
+
+<UL>
+<LI>
+The use of short, non descriptive variable names (e.g. "i") <b>shall</b><sup id="note11">[11]</sup> 
+be limited to cases where the variable has a very short scope and its intended usage is self-evident (e.g. a loop counter).  
+</LI>
+<li>Single variable names that are not loop counters will be allowed when:</li>
+<ul>
+<li>The logic consists of lengthy equations where more descriptive names would detract from the larger view of what 
+the equations are doing. References should be supplied so that the publish equations can be easily identifiable in 
+the source code.
+</li>
+<li> The logic is from well know formulations and follows a convention commonly used in the formulation. For example: 
+y = mx + b
+</li>
+<li>The logic is within a method that is very short and performs a very simple and generic task. For example:
+<pre class="example"> 
+&nbsp;&nbsp; double vMult(double a[3], double b[3]) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;   double c[3];
+
+&nbsp;&nbsp;&nbsp;&nbsp;   c[0] = a[0]*b[0];
+&nbsp;&nbsp;&nbsp;&nbsp;   c[1] = a[1]*b[1];
+&nbsp;&nbsp;&nbsp;&nbsp;   c[2] = a[2]*b[2];
+
+&nbsp;&nbsp;   return c;
+&nbsp;&nbsp; }
+</pre>
+</li>
+</ul>
+</UL>
+
+<H4>
+Justification</H4>
+
+<UL class="just">
+<LI>
+Intention-revealing names should be used to help readers understand the code.</LI>
+</UL>
+
+
+<H3>
+<A NAME="Section3.1.5"></A></H3>
+
+<H3>
+3.1.5&nbsp;&nbsp;&nbsp; Use of Suffixes and Prefixes</H3>
+
+<UL>
+<LI>
+All variable names, constant/enumeration names, and function/method names
+<B>shall</B><sup id="note12">[12]</sup> :</LI>
+
+<UL>
+<LI>
+make consistent use of suffixes and prefixes.</LI>
+
+<LI>
+place qualifiers (e.g. Avg, Max) at the end of the name.</LI>
+
+<LI>
+use common "opposites" consistently, e.g. Add/Remove, Min/Max, Begin/End,
+First/Last, etc.</LI>
+
+<LI>
+use "is" to prefix methods that return boolean values.</LI>
+</UL>
+</UL>
+
+<H4>
+Justification</H4>
+
+<UL class="just">
+<LI>
+Consistent use of suffixes and prefixes renders the code easier to comprehend.</LI>
+
+<LI>
+Placing qualifiers at the end of the name ensures that the most prominent
+and descriptive part of the name gets read first.</LI>
+</UL>
+
+<H4>
+Examples</H4>
+
+If one variable is called
+<UL>
+<pre class="example">numPoints</PRE>
+</UL>
+then another variable should be called
+<UL>
+<pre class="example">numEvents</PRE>
+</UL>
+rather than
+<UL>
+<pre class="example">eventCount</PRE>
+</UL>
+
+
+<H3>
+<A NAME="Section3.1.6"></A></H3>
+
+<H3>
+3.1.6&nbsp;&nbsp;&nbsp; Use of Abbreviations</H3>
+
+<UL>
+<LI>
+All upper case abbreviations <B>shall</B><sup id="note13">[13]</sup> not be permitted.&nbsp; </li>
+<li>Abbreviations <B>shall</B><sup id="note14">[14]</sup> use an initial upper case letter followed by all lower case
+letters.</LI>
+</UL>
+
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+Using all uppercase for the base name will give conflicts with the naming conventions above. A variable of this type would have 
+to be named eCLSS or cT which is obviously not very readable. Also, when the abbreviation is embedded with other names, the
+readability is seriously reduced; the word following the abbreviation does not stand out as it should.</LI>
+
+
+<P>Take for example <I>NetworkABCKey</I>. Notice how the C from ABC and
+K from key are confused. Some people don't mind this and others just hate
+it so you'll find different policies in different code so you never know
+what to call something.</UL>
+
+<H4>
+Example</H4>
+
+<pre class="example">&nbsp;&nbsp; class FluidOz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // NOT FluidOZ
+&nbsp;&nbsp; class NetworkAbcKey&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // NOT NetworkABCKey</PRE>
+
+<HR WIDTH="100%">
+<BR><A NAME="Section3.2"></A>
+<H2>
+3.2&nbsp;&nbsp;&nbsp; Class Names</H2>
+
+<UL>
+<LI>
+All class names <B>shall</B><sup id="note15">[15]</sup> use upper case letters for word separators,
+with lower case for the rest of a word.</LI>
+
+<LI>
+The first character in a class name <B>shall</B><sup id="note16">[16]</sup> be upper case.</LI>
+
+<LI>
+Underscores ('_') <B>shall</B><sup id="note17">[17]</a></sup> not be permitted.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Of all the different naming strategies most people found this one the best compromise.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">&nbsp;&nbsp; class NameOneTwo
+&nbsp;&nbsp; class Name</PRE>
+
+<HR><A NAME="Section3.3"></A>
+<H2>
+3.3&nbsp;&nbsp;&nbsp; Class Library Names</H2>
+
+<UL>
+<LI>
+Libraries in danger of conflicting with other libraries <B>should</B> choose
+some sort of unique prefix to avoid name conflicts.</LI>
+
+<LI>
+It's common for a prefix to be two characters, but a longer length is fine.</LI>
+</UL>
+
+<H3>
+Example</H3>
+A set of X-Windows classes could use Xw as a prefix, so a class name could
+be:
+<pre class="example">&nbsp;&nbsp; class XwMenuBar {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp; }</PRE>
+
+<HR><A NAME="Section3.4"></A>
+<H2>
+3.4&nbsp;&nbsp;&nbsp; Method Names</H2>
+
+<UL>
+<LI>
+Method names <B>shall</B><sup id="note18">[18]</sup> adhere to the same rule as for class names except that the first
+letter is to be lower case..</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Common practice in the C++ development community. This is identical to variable names, but functions in C++ are 
+distinguishable from variables by their specific form.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">&nbsp;&nbsp; class XwMenuBar {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; addMenu( void );
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; addMenuOption( int menuNum );</PRE>
+
+<pre class="example">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp; }</PRE>
+
+<HR><A NAME="Section3.5"></A>
+<H2>
+3.5&nbsp;&nbsp;&nbsp; Class Attribute Names</H2>
+
+<UL>
+<LI>
+All attribute names <B>shall</B><sup id="note19">[19]</sup> use upper case letters for word separators, 
+with lower case for the rest of a word.</LI>
+
+<LI>
+The first character in a class name <B>shall</B><sup id="note20">[20]</sup> be lower case.</LI>
+
+<LI>
+Underscores ('_') <B>shall</B><sup id="note21">[21]</sup> not be permitted as word separators.</LI>
+
+<LI>
+Prefixing with an "m" for member variable <B>should</B> be used to indicate scope.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<li>This convention makes variables easy to distinguish from types and effectively resolves potential naming collisions as
+in the declaration :
+<pre class="example">
+Line line</li>
+</pre>
+<LI>
+Attributes should use intention-revealing names to indicate their use. </LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">&nbsp;&nbsp; class XwMenuBar {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; addMenu();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; addMenuOption( int menuNum );
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Menu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mMenu[maxMenus];
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; mNumMenus;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp; }</PRE>
+
+<HR><A NAME="Section3.6"></A>
+<H2>
+3.6&nbsp;&nbsp;&nbsp; Method Argument Names</H2>
+
+<UL>
+<LI>
+The first character <B>shall</B><sup id="note22">[22]</sup> be lower case.</LI>
+
+<LI>
+All word beginnings after the first letter <B>shall</B><sup id="note23">[23]</sup> be upper case as
+with class names.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Within the method body, you will always be able to tell which variables
+were passed as arguments to the method.</LI>
+
+<LI>
+You can use names similar to class names without conflicting with class
+names.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; class NameOneTwo {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int&nbsp; startYourEngines( Engine someEngine,&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Engine anotherEngine);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp; }</PRE>
+
+<HR><A NAME="Section3.7"></A>
+<H2>
+3.7&nbsp;&nbsp;&nbsp; Method Argument Lists</H2>
+
+<UL>
+<LI>
+All methods <B>shall</B><sup id="note24">[24]</sup> 
+have their argument list ordered like the following: output variables, 
+input/output variables, input variables.
+</LI>
+ </UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Promotes usability and consistency of code. Additionally, having the input variables last allows usage of default values.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; class Matrix {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void&nbsp; dotProduct( Vector &result, Vector left, Vector right);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...
+&nbsp;&nbsp; }</PRE></PRE>
+
+<HR><A NAME="Section3.8"></A>
+<H2>
+3.8&nbsp;&nbsp;&nbsp; Global Constants</H2>
+
+<UL>
+<LI>
+Global constants <B>shall</B><sup id="note27">[27]</sup> be all caps with '_' separators.</LI>
+<LI>Global constants <B>shall</B><sup id="note28">[28]</sup> be unique throughout the 
+system regardless of scope.</LI>
+<LI>All constants and/or conversion factors <B>shall</B><sup id="note29">[29]</sup> reside in a common project location.</a></sup></LI>
+<LI>Constants and/or conversions <B>shall</B><sup id="note30">[30]</sup> be reused from the following locations by order of precedence:</a></sup></LI>
+<ul>
+<li>Standard C, C++ libs </li>
+<li>CxTF Common</li>
+<li>Trick </li>
+<li>Jeod </li>
+<li>Antares (maybe, if easily separable, i.e. standalone .h) </li>
+<li>Justification</li>
+</ul>
+<LI>It's tradition for global constants to be named this way. You must be careful to not conflict with other global #defines and enum labels. 
+</LI>
+<LI>Duplicate declarations of reusable constants and conversion factors should be avoided. Unexpected behavior can result when interfacing components use the same constant defined with different accuracies. Subsystem-specific constants should be kept in a common project location to make them more accessible across the project. 
+</LI>
+<LI>When possible, the constants and conversions need to be reused. Care must also be taken to avoid including libraries that will result in undesired overhead by bring in its own dependent libraries.  The overhead and likelihood of duplication can be minimized by using the above order of precedence.
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+It's tradition for global constants to named this way. You must be careful
+to not conflict with other global <I>#define</I>s and enum labels.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">&nbsp;&nbsp;&nbsp; const int A_GLOBAL_CONSTANT = 5;</PRE>
+
+<HR><A NAME="Section3.9"></A>
+<H2>
+3.9&nbsp;&nbsp;&nbsp; Type Names</H2>
+
+<UL>
+<LI>
+When possible for types based on native types, you <B>should</B> make a
+typedef.</LI>
+
+<LI>
+Typedef names <B>should</B> use the same naming policy as for a class with
+the word <I>Type</I> appended.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Of all the different naming strategies many people found this one to be
+the best compromise.</LI>
+
+<LI>
+Types are things so should use upper case letters. <I>Type</I> is appended
+to make it clear this is not a class.</LI>
+</UL>
+
+<H3>
+Example</H3>
+<pre class="example">&nbsp;&nbsp; typedef uint16&nbsp; ModuleType;
+&nbsp;&nbsp; typedef uint32&nbsp; SystemType;
+</pre>
+
+<P>
+<HR><A NAME="Section3.10"></A>
+<H2>
+3.10&nbsp;&nbsp;&nbsp; Enum Names</H2>
+
+<UL>
+<LI>
+Enum names <B>shall</B><sup id="note31">[31]</sup> follow the naming convention for type
+names.</LI>
+
+<LI>
+Each enumeration constant (member of an enumerated type) <B>shall</B><sup id="note32">[32]</sup> be explicitly assigned a value. </LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+This is the standard rule for enum labels.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">&nbsp;&nbsp; enum PinStateType {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PIN_OFF = 0,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PIN_ON = 1
+&nbsp;&nbsp; }</PRE>
+
+<HR><A NAME="Section3.11"></A>
+<H2>
+3.11&nbsp;&nbsp;&nbsp; Macro Names</H2>
+
+<UL>
+<LI>
+Macro names <B>shall</B><sup id="note33">[33]</sup> be in all upper case using '_' separators.</LI>
+<li>Macro function names <B>shall</B><sup id="note34">[34]</sup> be prefixed by "TS".</li>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+This makes it very clear that the value is not alterable and in the case
+of macros, makes it clear that you are using a construct that requires
+care.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">&nbsp;&nbsp;#define TS_MAX( a, b ) blah
+&nbsp;&nbsp;#define TS_IS_ERR( err ) blah</PRE>
+
+<HR><A NAME="Section3.12"></A>
+<H2>
+3.12&nbsp;&nbsp;&nbsp; C Function Names</H2>
+
+<UL>
+<LI>
+In a C++ project there <B>should</B> be very few C functions.</LI>
+
+<LI>
+The heading for functions <B>shall</B><sup id="note35">[35]</sup> be 
+defined as shown in the example.</LI>
+
+<li>For C functions you <b>shall</b><sup id="note36">[36]</sup> use the GNU convention 
+of all lower case letters with '_' as the word delimiter. 
+</li>
+<LI>
+When "#including" a C header that does not have that wrapper (from an externally developed library, like ANTARES), 
+the header <B>shall</B><sup id="note37">[37]</sup> be wrapped in extern "C" { ... }</LI>
+
+<li>C functions <b>shall</b><sup id="note38">[38]</sup> have header files wrapped with the following:
+<pre class="example">
+&nbsp;&nbsp; #ifdef __cplusplus
+
+&nbsp;&nbsp; extern "C" {
+&nbsp;&nbsp; #endif
+&nbsp;&nbsp; ...
+</pre>
+
+</li>
+
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<li>These forms of function main shown in the example are explicitly sanctioned by the American National Standards Institute (ANSI)-C standard.  Other common forms, such as void main(void), only work on some platforms.
+</li>
+<LI>
+It makes C functions very different from any C++ related names.</LI>
+</UL>
+
+<HR><A NAME="Section3.13"></A>
+<H2>
+3.13&nbsp;&nbsp;&nbsp; Namespaces</H2>
+<UL>
+<LI>
+All namespaces names <B>shall</B><sup id="note39">[39]</sup> use upper case letters for word separators, with lower case for the rest of a word.</LI>
+<li>The first character in a namespace <B>shall</B><sup id="note40">[40]</sup> be uppercase.</LI>
+</li>
+<li>Underscores ('_')  <B>shall</B><sup id="note41">[41]</sup> not be permitted.</LI></li>
+</ul>
+
+<H3>
+Justification</H3>
+
+<UL>
+<li>Of all the different naming strategies most people found this one the best compromise.
+</li>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp;namespace Vendor1 {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class String { ... };
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;namespace Vendor2 {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class String { ... };
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp;...
+
+&nbsp;&nbsp;using namespace Vendor1;
+&nbsp;&nbsp;using namespace Vendor2;
+
+&nbsp;&nbsp;Vendor1::String s1;
+&nbsp;&nbsp;Vendor2::String s2;
+
+&nbsp;&nbsp;...
+</PRE>
+
+<P>
+<HR><A NAME="Section4.0"></A>
+<H1>
+4.0&nbsp;&nbsp;&nbsp; Layout</H1>
+<A NAME="Section4.1"></A>
+<H2>
+4.1&nbsp;&nbsp;&nbsp; Code Indentation Policy</H2>
+
+<UL>
+<li>Indentation should be done using at 4 spaces for each level. </li>
+<LI>
+Tabs <B>shall</B><sup><a href="#foot42" id="note42">[42]</a></sup> not be permitted.</LI>
+<li>Indent as many levels as needed, but no more. There are no arbitrary rules as to the maximum indenting level. If the indenting level is more than 4 or 5 levels you may think about factoring out code. 
+</li>
+</ul>
+
+<H3>
+Justification</H3>
+
+<UL>
+<li>Tabs aren't used because different word processors handle tabs in different ways.  The code should be word processor independent. 
+</li>
+<li>Studies have shown that 3-4 spaces results in the best code reading comprehension. 
+</li>
+<li>As much as people would like to limit the maximum indentation levels it never seems to work in general. We'll trust that programmers will choose wisely how deep to nest code. 
+</li>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; void func( void ){
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (something bad) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (another thing bad) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (more input) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
+&nbsp;&nbsp;}
+</PRE>
+
+<HR>
+<BR>&nbsp;<A NAME="Section4.2"></A>
+<H2>
+4.2&nbsp;&nbsp;&nbsp; Braces Policies</H2>
+
+<H3><A NAME="Section4.2.1"></A>
+4.2.1&nbsp;&nbsp;&nbsp; Keyword Braces Policies</H3>
+
+<UL>
+<LI>
+If-then-else blocks of code  <B>shall</B><sup id="note43">[43]</sup> adhere to the following layout options:</LI>
+<ul>
+  <li>Option 1:</li>
+  <ul>
+    <li>Opening brace on the line immediately following the last member of the function argument list or conditional test indented to 
+    the same level as the control statement.</li>
+    <li>The closing brace at the end of a function residing in the same column as the opening brace.</li>
+  </ul>
+  <pre class="example">
+&nbsp;&nbsp;&nbsp;&nbsp; Example:
+
+&nbsp;&nbsp;&nbsp;&nbsp; if (condition){
+&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp; } 
+&nbsp;&nbsp;&nbsp;&nbsp; else if (condition){
+&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp; else{
+&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp; }
+
+</ul>
+<ul>
+  <li> Option 2:
+  <ul>
+    <li>The opening brace resides on the same line after the last member of the function argument list or conditional test.</li>
+    <li>The closing brace resides in the same column as the beginning of the function or control statement without any 
+    relative indentation.</li>
+  </ul>
+  <pre class="example">
+&nbsp;&nbsp;&nbsp;&nbsp; Example:
+
+&nbsp;&nbsp;&nbsp;&nbsp; if (condition) 
+&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp; } 
+&nbsp;&nbsp;&nbsp;&nbsp; else if (condition) 
+&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp; else 
+&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp; }
+</pre>
+</ul>
+
+</ul>
+<ul>
+</ul>
+</ul>
+
+<H3><A NAME="Section4.2.2"></A>
+4.2.2&nbsp;&nbsp;&nbsp; Function Braces Policies</H3>
+<ul>
+<li>The initial brace and trailing brace will follow the following convention:</li>
+<ul>
+<li>Option 1: The initial brace and the trailing brace <b>shall</b><sup id="note44">[44]</sup> be both be placed on their own lines.</li>
+<li>Option 2: The initial brace <b>shall</b><sup id="note45">[45]</sup> be placed at the end of the line after the last member of the 
+function argument list or conditional test. </li>
+</ul>
+<li>All control statement braces within a given function <b>shall</b><sup id="note46">[46]</sup> follow the same format throughout that function.</li>
+<li>All function braces within a given file <b>shall</b><sup id="note47">[47]</sup> follow the same format throughout that file.</li> 
+</ul>
+
+<H3>
+Justification</H3>
+
+<UL>
+<li>Either option is acceptable provided they are used consistently throughout the function/file/class.  
+</li>
+</ul>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; Option 1: 
+
+&nbsp;&nbsp; void myFunc( void )
+&nbsp;&nbsp; {
+&nbsp;&nbsp; ...
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; Option 2:
+
+&nbsp;&nbsp; void myFunc( void ){
+&nbsp;&nbsp; ...
+&nbsp;&nbsp; }
+
+</pre>
+
+<H3><A NAME="Section4.2.3"></A>
+4.2.3&nbsp;&nbsp;&nbsp; Class, Structure, and Enumeration Braces Policy</H3>
+<ul>
+<li>Classes, structures, and enumerations <b>shall</b><sup id="note48">[48]</sup> follow the same brace policy as keywords. 
+</li>
+</ul>
+
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; class MyClass{ 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void myFunc( void )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; enum EventModeEnum {
+
+&nbsp;&nbsp;&nbsp;&nbsp; MODE_SINGLE_EVENT = 1,
+&nbsp;&nbsp;&nbsp;&nbsp; MODE_MULTIPLE_EVENTS = 2
+
+&nbsp;&nbsp; }
+
+</pre>
+
+<HR>
+<A NAME="Section4.3"></A>
+<H2>
+4.3&nbsp;&nbsp;&nbsp; Alignment Policies</H2>
+
+
+<UL>
+<LI>Blocks of variable declarations <b>should</b> be aligned. </li>
+<li>Blocks of related code, e.g. variable assignments, <b>should</b> be aligned.</LI>
+<li>Function arguments that must be spread across multiple lines <b>should</b> be aligned (in both function 
+prototypes and function calls).</LI>
+<li>Keyword arguments that must be spread across multiple lines <b>should</b> be aligned.</LI>
+<li>Assignment statements that must be spread across multiple lines <b>should</b> be indented after the 
+assignment operator.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; DWord       dWord;
+&nbsp;&nbsp; DWord*      myDWord;
+&nbsp;&nbsp; char*       myChar;
+&nbsp;&nbsp; char        anotherChar;
+
+&nbsp;&nbsp; dWord        = 0;
+&nbsp;&nbsp; myDWword     = NULL;
+&nbsp;&nbsp; myChar       = NULL;
+&nbsp;&nbsp; anotherChar  = 0;
+
+&nbsp;&nbsp; if ( ('0' <= myChar && myChar <= '9') || 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;('a' <= myChar && myChar <= 'z') || 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;('A' <= myChar && myChar <= 'Z') ) {
+&nbsp;&nbsp; ...
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; scale = (someObject[someIndex].maxX() - someObject[someIndex].minX) \ (plotWin.maxX() - plotWin.minX());
+
+&nbsp;&nbsp; void myFunction( double arg1, double arg2, ...double argn ){
+&nbsp;&nbsp; ...
+&nbsp;&nbsp; }
+</pre>
+
+<HR>
+<A NAME="Section4.4"></A>
+<H2>
+4.4&nbsp;&nbsp;&nbsp; Comment Policies</H2>
+
+<H3>
+<A NAME="Section4.4.1"></A></H3>
+
+<H3>
+4.4.1&nbsp;&nbsp;&nbsp; Endline Comment Policy</H3>
+
+<UL>
+<LI>
+The use of endline comments (i.e. comments appended to the end of a line)
+<B>shall</B><sup id="note49">[49]</sup> be limited to two cases:</LI>
+
+<UL>
+<LI>
+Comments to describe function arguments</LI>
+
+<LI>
+Comments to describe class or structure members</LI>
+</UL>
+
+<LI>
+Endline comments <B>shall</B><sup id="note50">[50]</sup> be aligned within a file.</LI>
+
+<LI>
+Endline comments <B>shall</B><sup id="note51">[51]</sup> begin with '//' and a single space or any 
+style that simultaneously satisfies both with Trick and Doxygen as documented in the best practices.</LI>
+</UL>
+
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+Endline comments are not as visible as full-line comments and are easily
+overlooked while visually scanning the code.</LI>
+
+<LI>
+Endline comments within code are difficult to maintain.&nbsp; When lines
+of code are changed, the code will grow/shrink in column width, and the
+endline comments must be realigned.</LI>
+
+<LI>
+Endline comments used to describe class/structure members and function
+arguments should not change as often as code comments.</LI>
+
+<LI>
+Endline comments that are 
+
+</li>
+
+</UL>
+
+<H4>
+Example</H4>
+
+<PRE class="example">
+&nbsp;&nbsp; double interpolate( double* xArray,&nbsp;&nbsp; // Array of x-values
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double* yArray,&nbsp;&nbsp; // Array of y-values
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double&nbsp; xVal &nbsp;&nbsp;&nbsp;&nbsp; // Value to interpolate to
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )
+&nbsp;&nbsp;{
+&nbsp;&nbsp; ...
+&nbsp;&nbsp;}
+
+&nbsp;&nbsp; class ViewPort {
+
+&nbsp;&nbsp; public:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+&nbsp;&nbsp; private:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mXorigin;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Screen x-coordinate of viewport
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mYorigin;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Screen y-coordinate of viewport
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mWid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Width of viewport in pixels
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mHgt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Height of viewport in pixels
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mDt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // (--) Ok for Trick, not seen by doxygen
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mTolerance;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /**< (--) Ok for Trick AND doxygen
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;}</PRE>
+
+
+<A NAME="Section4.4.2"></A>
+<H3>
+4.4.2&nbsp;&nbsp;&nbsp; Comment Line Policy</H3>
+The following policies apply to comments within the code, not including
+comment blocks for source and header files or for functions/methods.
+<UL>
+
+<LI>
+A comment line <B>shall</B><sup id="note52">[52]</sup> immediately precede the code that it describes,
+with no blank line between the comment and the code.</LI>
+
+<LI>
+A comment line <B>shall</B><sup id="note53">[53]</sup> be indented to the same level of the code that
+it describes.</LI>
+
+<LI>
+A comment line not intended for doxygen capture <B>shall</B><sup id="note54">[54]</sup> begin with "//".</LI>
+</UL>
+
+<H4>
+Justification</H4>
+
+<UL>
+
+<LI>
+Placing a comment line at the same indentation level as the code which it describes removes all ambiguity
+regarding what code is described by the comment.</LI>
+
+<LI>
+The use of "//" preceding a comment provides a further visual clue that helps separate the code into discrete subtasks.</LI>
+</UL>
+
+<H4>
+Example</H4>
+
+<pre class="example">
+&nbsp;&nbsp; void setupWindow( void )
+&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Coord      x,y,hotx,hoty;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dimension  width, height;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BitMap     user_bitmap;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // prompt user for environmental settings
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; getWindowSettings( x,y,width,height );
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; getCursorSettings( hotx,hoty,user_bitmap );
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // set window positions and size
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; window.x      = x;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; window.y      = y;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; window.width  = width;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; window.height = height;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+</pre>
+
+<H3>
+<A NAME="Section4.4.3"></A></H3>
+
+<H3>
+4.4.3&nbsp;&nbsp;&nbsp; Function/Method Comment Policy</H3>
+
+<UL>
+<LI>
+Each class method and standalone function <B>shall</B><sup id="note55">[55]</sup> be 
+preceded by a block of comments following the format that follows the Doxygen convention.</LI>
+<ul>
+<li>To be picked up by doxygen, comments must be in the ".h" or ".hh" file and begin with "///" or the combination 
+of  "/**" and end with a closing "*/".  </li>
+</ul>
+
+<LI>
+The function declaration <B>shall</B><sup id="note56">[56]</sup> immediately precede the comment block
+with no blank line between the comment and the declaration.</LI>
+<LI>
+Unimplemented pure virtual functions <B>shall</B><sup id="note57">[57]</sup> be commented.</LI>
+
+<LI>
+The comment <B>should</B> be constructed to follow the general look and feel as specified on the project wiki located at: 
+<a href="https://orion.jsc.nasa.gov/index.php?n=Main.DoxygenGuidelines">https://orion.jsc.nasa.gov/index.php?n=Main.DoxygenGuidelines</a>.</LI>
+
+</UL>
+
+
+<A NAME="Section4.4.4"></A>
+<H3>
+4.4.4&nbsp;&nbsp;&nbsp; Source File Comment Policy</H3>
+
+<UL>
+<LI>
+Each source code file <B>shall</B><sup id="note58">[58]</sup> begin with a block trick header. See the Trick reference document 
+in the code repository for examples.</LI>
+</UL>
+
+<A NAME="Section4.4.5"></A>
+<H3>
+4.4.5&nbsp;&nbsp;&nbsp; Header File Comment Policy</H3>
+
+<UL>
+<LI>Each header file <B>shall</B><sup id="note59">[59]</sup> begin with a trick header as required by Trick. See the Trick reference document 
+in the code repository for examples.
+</LI>
+<li>The LIBRARY DEPENDENCY line <b>shall</b><sup id="note60">[60]</sup> only be included if there are dependencies. Unneeded dependencies should be eliminated.
+</li>
+</UL>
+
+
+
+<A NAME="Section4.4.6"></A>
+<H3>
+4.4.6&nbsp;&nbsp;&nbsp; Header File Comment Policy</H3>
+
+<UL>
+<LI>Each source code file  <B>shall</B><sup id="note61">[61]</sup> contain a block 
+of comments following the format as specified in the Example. The comment should be constructed to follow 
+the general look and feel as specified on the project wiki located at: 
+<a href="https://pmwiki/index.php?n=Main.DoxygenGuidelines">https://pmwiki/index.php?n=Main.DoxygenGuidelines</a>. 
+
+Note that Trick 10 may allow us combine doxygen and trick headers.
+</LI>
+
+</UL>
+
+
+<HR WIDTH="100%">
+<H1>
+<A NAME="Section4.5"></A></H1>
+
+<H2>
+4.5&nbsp;&nbsp;&nbsp; Maximum Characters Per Line</H2>
+
+<UL>
+<LI>
+Lines <B>shall</B><sup id="note62">[62]</sup> not exceed 180 characters.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+This limit provides plenty of wiggle room to have intention revealing names and adequately comment our code using endline comments.</LI>
+
+<LI>
+This limit still allows viewing of code in a single lab monitor.</LI>
+</UL>
+
+
+<HR><A NAME="Section4.6"></A>
+<H2>
+4.6&nbsp;&nbsp;&nbsp; <I>If Then Else</I> Structure</H2>
+
+<UL>
+<LI>
+Floating point comparisons <B>shall</B><sup id="note63">[63]</sup> use the >= or <= operators.</LI>
+<LI>
+The constant <B>shall</B><sup id="note64">[64]</sup> be placed on the left-hand side of an "==" comparison.</LI>
+
+
+<LI>
+If you have <I>else if</I> statements then it is usually a good idea to
+always have an else block for finding unhandled cases. Maybe put a log
+message in the else even if there is no corrective action taken.</LI>
+
+<LI>
+Comments can go before the "if" and "else if" lines, to describe the condition
+being checked, and/or after the "if" and "else if" lines, to describe the
+actions being taken.&nbsp; In both cases the comment <b>shall</b><sup id="note65">[65]</sup> adhere to all
+commenting policies, i.e. should be preceded by a blank line, indented
+appropriately, etc.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Floating point comparisons should always be made with the >= and <= operators rather than the equality operators (==, !=) 
+because the underlying representation and precision for floating point values may differ from machine to machine, and may 
+not be exact.
+</LI>
+
+<LI>
+ If = is used instead of ==, the error is caught at compile time. Normally the condition is written such as x == 7 with the variable name on the left and the constant on the right. By reversing these so that the constant is on the left and the variable name is on the right as in 7 == x, the programmer who accidentally replaces the == operator with = is protected by the compiler. Use the text editor to search for all occurrences of =, and check that the correct operator is used for each occurrence.
+</LI>
+</UL>
+
+<H4>
+Example</H4>
+
+<PRE class="example">
+&nbsp;&nbsp;&nbsp;&nbsp;if (numArrays > 3) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;} 
+
+&nbsp;&nbsp;&nbsp;&nbsp;else if (0 == numArrays) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;...
+
+&nbsp;&nbsp;&nbsp;&nbsp;} 
+
+&nbsp;&nbsp;&nbsp;&nbsp;else {
+
+&nbsp;&nbsp;&nbsp;&nbsp;...
+
+&nbsp;&nbsp;&nbsp;&nbsp;}
+
+</PRE>
+
+<HR><A NAME="Section4.7"></A>
+<H2>
+4.7&nbsp;&nbsp;&nbsp; <I>Switch</I> Formatting</H2>
+
+<UL>
+<LI>
+All cases <B>shall</B><sup id="note66">[66]</sup> be terminated 
+by a break statement unless a fall through comment is included.</LI>
+
+<LI>
+The <I>default</I> case <B>shall</B><sup id="note67">[67]</sup> always be present and trigger an
+error if it should not be reached, yet is reached.</LI>
+
+<LI>
+If you need to create variables you <B>should</B> put all the code in a
+block enclosed by braces.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">&nbsp;&nbsp; switch (...) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case 1:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // FALL THROUGH
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; case 2:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int v;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; default:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break;
+&nbsp;&nbsp; }</PRE>
+
+
+<pre class="example">
+<HR></PRE>
+<A NAME="Section4.8"></A>
+<H2>
+4.8&nbsp;&nbsp;&nbsp; <i>While</i> Formatting</H2>
+
+<UL>
+<LI>
+Placement of braces <B>shall</B><sup id="note68">[68]</sup> follow the same braces policy as switch policy.</LI>
+
+<LI>
+All loops <B>shall</B><sup id="note69">[69]</sup> be bounded so that only a finite number of iterations is possible.
+</LI>
+
+<LI>
+All loops <B>should</B> be controlled with integer values.
+
+<LI>
+Within the body of a while structure, there <B>shall</B><sup id="note70">[70]</sup> be an action provided that 
+eventually causes the condition in the while to become false.
+</LI>
+
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+The error is called an "infinite loop" in which the repetition structure never terminates. Infinite loops are caused 
+when the loop-continuation condition in a while, for, or do/while structure never becomes false. To prevent this, 
+make sure the value of the condition does change somewhere in the header or body of the loop so the condition can 
+eventually become false.</LI>
+</ul>
+
+<HR>
+<A NAME="Section4.9"></A>
+<H2>
+4.9&nbsp;&nbsp;&nbsp; Statements Per Line</H2>
+
+<UL>
+<LI>
+There <B>should</B> be only one statement per line.</LI>
+</UL>
+
+<HR>
+<H2>
+<A NAME="Section4.10"></A></H2>
+
+<H2>
+4.10&nbsp;&nbsp;&nbsp; Source File Layout</H2>
+
+<UL>
+<LI>
+Every source file <b>shall</b><sup id="note71">[71]</sup> have a corresponding header file.</LI>
+
+<LI>
+Source files <b>shall</b><sup id="note72">[72]</sup> be less than 1000 lines including 
+blank lines and comments. </LI>
+
+<li> #include statements <b>should</b> be located in a single block at the head of the file. Block should be divided into, and ordered by, the following categorization:
+</li>
+<UL>
+<LI>System headers (C, C++ or TS21-approved extension, e.g. POSIX).</LI>
+<LI>C System Headers <b>shall</b><sup id="note73">[73]</sup> be included within an extern "C" code block.</li>
+<LI>#include statements for project-related header files</LI>
+<LI>Angle brackets (< >) <b>shall</b><sup id="note74">[74]</sup> be used for:</li>
+<ul>
+<li>Trick headers where absolutely necessary.</li>
+<li>TS21 headers that are not a part of this model.
+</li>
+<li>Predefined system libraries.</li>
+</ul>
+<li>To the maximum extent feasible, source code files <b>should</b> follow this order: </li>
+<ul>
+<li>a source code comment block. 
+</li>
+<li>#include statements for standard library header files</li>
+<li>#include statements for project-related header files </li>
+<li>macro constant definitions </li>
+<li>macro function definitions </li>
+<li>enumerated constants and other declared constants </li>
+<li>declarations/prototypes for global variables and functions imported, e.g. "extern char *getenv( void );" </li>
+<li>declarations/prototypes for global variables and functions exported </li>
+<li>declarations/prototypes for static variables and functions that are private to this module </li>
+<li>inline function definitions </li>
+<li>the functions themselves, each with a function comment block </li>
+</ul>
+</ul>
+
+<LI>
+Functions <B>should</B> appear in the following order:</LI>
+
+<UL>
+<LI>
+all public methods for the class</LI>
+
+<UL>
+<LI>
+constructor(s)</LI>
+
+<LI>
+destructor(s)</LI>
+
+<LI>
+access function(s)</LI>
+
+<LI>
+operator(s)</LI>
+</UL>
+
+<LI>
+all protected methods for the class</LI>
+
+<UL>
+<LI>
+constructor(s)</LI>
+
+<LI>
+destructor(s)</LI>
+
+<LI>
+access function(s)</LI>
+
+<LI>
+operator(s)</LI>
+</UL>
+
+<LI>
+all private methods for the class; this includes methods for any structures
+and classes that are declared internally to the class</LI>
+
+<UL>
+<LI>
+constructor(s)</LI>
+
+<LI>
+destructor(s)</LI>
+
+<LI>
+access function(s)</LI>
+
+<LI>
+operator(s)</LI>
+</UL>
+
+<LI>
+all static functions, i.e. functions that are private to this source file</LI>
+</UL>
+</UL>
+
+
+
+<H2>
+
+<HR WIDTH="100%"></H2>
+
+<H2>
+<A NAME="Section4.11"></A></H2>
+
+<H2>
+4.11&nbsp;&nbsp;&nbsp; Header File Layout Policy</H2>
+
+<UL>
+<li>
+Every header file <b>shall</b><sup id="note75">[75]</sup> contain a comment header. </li>
+<li>
+Inclusion of a header file <b>shall</b><sup id="note76">[76]</sup> not adversely affect 
+source file compilation, memory or resources. </li>
+<li>
+Every header file  <b>shall</b><sup id="note77">[77]</sup> contain 
+protection against problems caused by multiple inclusions.
+Do not use #pragma once; it has been obsolete for ten years.</li>
+
+<h3> Example </h3>
+<pre class="example">
+&nbsp;&nbsp;&nbsp;&nbsp; &lt comments and blank lines only! &gt
+&nbsp;&nbsp;&nbsp;&nbsp; #ifndef < ClassName>_EXISTS
+&nbsp;&nbsp;&nbsp;&nbsp; #define < ClassName>_EXISTS
+&nbsp;&nbsp;&nbsp;&nbsp; &lt file body &gt
+&nbsp;&nbsp;&nbsp;&nbsp; #endif
+</pre>
+
+<ul>
+Replace ClassName with the name of the class contained in the file. Use the exact class name. 
+Some standards say use all upper case. This is a mistake because someone could actually name a 
+class the same as yours but using all upper letters. If the files end up be included together 
+one file will prevent the other from being included and you will be one very confused puppy. 
+It's happened! 
+<br><br>
+When the include file is not for a class then the file name should be used as the guard name.
+</ul>
+
+<li>
+To the maximum extent feasible, header files <b>should</b> follow this order: 
+</li>
+
+<UL>
+<li>a header file comment block </li>
+<li>#include statements for standard library header files </li>
+<li>#include statements for project-related header files.</li>
+<li>macro constant definitions </li>
+<li>macro function definitions </li>
+<li>inline function definitions </li>
+<li>enumerated constants and other declared constants</li> 
+<li>forward declarations of classes </li>
+<li>class declarations</li>
+<li>declarations for global variables</li>
+<li>function prototypes </li>
+
+</ul>
+</ul>
+
+<H2>
+
+<HR WIDTH="100%"></H2>
+
+<H2>
+<A NAME="Section4.12"></A></H2>
+
+<H2>
+4.12&nbsp;&nbsp;&nbsp; Class Layout Policy</H2>
+
+<UL>
+<LI>
+&nbsp;The ordering of class contents <B>shall</B><sup id="note78">[78]</sup> be public, protected,
+private.</LI>
+
+<LI>
+A blank line <B>shall</B><sup id="note79">[79]</sup> precede the "public:", "private:", and "protected:"
+lines.</LI>
+
+<LI>
+Comment lines <B>shall</B><sup id="note80">[80]</sup> be used to group the local structures/classes,
+data members, the "lifecycle" methods, access methods, operations, and
+operators.&nbsp; These groups are defined as follows:</LI>
+
+<UL>
+<LI>
+Local structures/classes:&nbsp; structures and classes that are declared
+within the class itself</LI>
+
+<LI>
+Data members:&nbsp; the attributes of the class.</LI>
+
+<LI>
+Lifecycle methods:&nbsp; constructors and destructors.</LI>
+
+<LI>
+Access methods:&nbsp; methods that retrieve or set attribute values.&nbsp;
+This includes "inquiry" methods such as queue.Isfull().</LI>
+
+<LI>
+Operations:&nbsp; non-access methods that do the bulk of the class's work.</LI>
+
+<LI>
+Operators:&nbsp; unary and binary operators (e.g. "+") that are overloaded
+by this class.</LI>
+</UL>
+
+<LI>
+Within each of the three sections (i.e. public, private, and protected),
+the order of groupings <B>should</B> be: local structures/classes, data
+members, lifecycle methods, access methods, operations, and operators.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Programmers using the class need to see the public interface more than
+the implementation details.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">class LinkedList {
+
+&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Lifecycle
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; LinkedList( void );
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ~LinkedList( void );
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Access Methods
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ptr getFirst( void );
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ptr getLast( void );
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ptr getCurrent( void );
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Operations
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void sort( (int *userFct)(Ptr, Ptr) );
+
+&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Link Structure
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; struct Link {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link* prev;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link* curr;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link* next;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Data Members
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link* first;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link* last;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link* current;
+}
+
+
+<HR WIDTH="100%"></PRE>
+
+<pre class="example"><A NAME="Section5.0"></A></PRE>
+
+<H1>
+5.0&nbsp;&nbsp;&nbsp; Design Guidelines</H1>
+<A NAME="Section5.1"></A>
+<H2>
+5.1&nbsp; Usage Policy for <I>goto,continue, break</I> and <I>?:</I></H2>
+
+<H3>
+<A NAME="Section5.1.1"></A></H3>
+
+<H3>
+5.1.1&nbsp;&nbsp;&nbsp; Use of <I>Goto</I></H3>
+
+<UL>
+<LI>
+Goto statements <B>shall</B><sup id="note81">[81]</sup> not be used.</LI>
+</UL>
+
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+The dangers of using goto statements are well documented in the literature
+and it is a widely accepted that the usage of goto's is poor programming
+practice.</LI>
+</UL>
+
+<H3>
+<A NAME="Section5.1.2"></A></H3>
+
+<H3>
+5.1.2&nbsp;&nbsp;&nbsp; Use of <I>Continue</I> and <I>Break</I></H3>
+
+<UL>
+<LI>
+The use of continue and break statements <B>should</B> be minimized.</LI>
+
+<LI>
+Continue and break statements <B>should</B> not be both used within the
+same loop.</LI>
+</UL>
+
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+Continue and break statements are just goto statements in disguise.</LI>
+
+<LI>
+Use of these statements make the code harder to understand and to trace.</LI>
+
+<LI>
+These statements may inadvertently/unintentionally bypass the test condition</LI>
+
+<LI>
+These statements may inadvertently/unintentionally bypass the increment/decrement
+expression</LI>
+</UL>
+
+<H3>
+<A NAME="Section5.1.3"></A></H3>
+
+<H3>
+5.1.3&nbsp;&nbsp;&nbsp; Use of <I>?:</I></H3>
+
+<ul>
+<li>The conditional expression operator "?" <b>shall</b><sup id="note82">[82]</sup> not be 
+used in statements other than macro definitions
+</li>
+</ul>
+
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+This operator makes code more difficult to read and maintain.</LI>
+</ul>
+
+<H3>
+<A NAME="Section5.1.4"></A></H3>
+
+<H3>
+5.1.4&nbsp;&nbsp;&nbsp; Keywords to Avoid</H3>
+The following keywords <b>should</b> be avoided. Care must be taken when using these 
+keywords as better options are often available.
+<ul>
+<li>__attribute__</li>
+<li>#pragma (including pragma once)</li>
+<li>asm</li>
+<li>flag</li>
+<li>mutable</li>
+<li>register</li>
+<li>struct</li>
+<li>typedef (exception for when defining a function pointer or native types (see 3.9)</li>
+<li>union</li>
+<li>using</li>
+<li>volatile</li>
+</ul>
+<H4>
+Justification</H4>
+
+<UL>
+<LI>
+These keywords make code more difficult to understand and maintain. All 'structs' and 'typedefs' should be made into classes. </b>
+<LI>Exceptions to this rule will be made for communication across sockets.</LI>
+</ul>
+
+
+<pre class="example">
+<HR></PRE>
+<A NAME="Section5.2"></A>
+<H2>
+5.2&nbsp;&nbsp;&nbsp; Error Return Check Policy</H2>
+
+<UL>
+<LI>
+All function/method calls <B>should</B> be checked for an error return
+when the function/method provides error information.</LI>
+
+<LI>
+The system error text <B>should</B> be output for every system function
+that provides an error message.</LI>
+</UL>
+
+<HR WIDTH="100%">
+<BR><A NAME="Section5.3"></A>
+<H2>
+5.3&nbsp;&nbsp;&nbsp; Object Constructor Usage Policy</H2>
+
+<UL>
+<LI>
+An object's constructor <B>should</B> not be used to do any work other
+than initializing variables and/or actions that cannot fail.</LI>
+
+<LI>
+An object <B>should</B> use an init() method (or other equivalent method) to complete its construction.
+The init() should be called after object instatiation.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Constructors can't return an error.&nbsp; Object instantiators must check
+an object for errors after construction.&nbsp; This idiom is often forgotten.</LI>
+
+<LI>
+Thrown exceptions inside a constructor can leave an object in an inconsistent
+state.</LI>
+
+<LI>
+When an object is a member attribute of another object, the constructors
+of the containing object's object can get called at different times depending
+on implementation.&nbsp; Assumptions about available services can be violated
+by these subtle changes.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; class Noise
+&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Noise();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Noise(std::map<string, double> curveFitConstants);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double calculateScaleFactor();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double getScaleFactor() const;
+
+&nbsp;&nbsp;&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double scaleFactor;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void init(std::map<string, double> curveFitConstants) throw ();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .
+
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; Noise::Noise(map<string, double> curveFitConstants)
+&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; try
+&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; init(curveFitConstants);
+&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp; catch(InitializationException)
+&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // If the initialization was not done correctly, just call the default constructor that
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // sets up reasonable values.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Noise();
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //Log that an exception has occurred and corrective action taken.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; send_hs_msg("Initialization exception occurred. Setting to default constructor values.", "Noise Class");
+&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp; catch()
+&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Catch the exception that occurred for some unknown reason.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Noise();
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; //Log that an exception has occurred and corrective action taken.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; send_hs_msg("Unknown exception occurred in Constructor. Setting to default constructor values.", "Noise Class");
+&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp; void Noise::init(std::map<string, double> curveFitConstants) throw ()
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; // Initialize the scale factor to 0, so no noise is the default.
+&nbsp;&nbsp;&nbsp;&nbsp; this->scaleFactor = 0.0;
+
+&nbsp;&nbsp;&nbsp;&nbsp; this->s = curveFitConstants["s"];
+
+&nbsp;&nbsp;&nbsp;&nbsp; // Check to see if the element was initialized. If not, throw an exception.
+&nbsp;&nbsp;&nbsp;&nbsp; if(abs(s) < minTolerance )
+&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; throw exception();
+&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp; .
+&nbsp;&nbsp;&nbsp;&nbsp; .
+&nbsp;&nbsp;&nbsp;&nbsp; .
+
+</PRE>
+
+<HR><A NAME="Section5.4"></A>
+<H2>
+5.4&nbsp;&nbsp;&nbsp; General Exceptions</H2>
+
+<H3>
+<A NAME="Section5.4.1"></A></H3>
+<h3>5.4.1&nbsp;&nbsp;&nbsp;General Exception Handling</h3>
+
+<UL>
+<LI>When handling exceptions, software <b>shall</b><sup id="note83">[83]</sup> place the more specific catch alternatives prior to the more general alternatives.
+</li>
+<LI>Placing catch ( ... ) before other catch blocks would prevent those blocks from ever being executed; if present, catch (...) 
+should always be placed last in the list of handlers following a try block. Placing a catch that catches a base-class object 
+before a catch that catches an object of a class derived from that base class is a logic error. The base class catch will 
+catch all objects of classes derived from that base-class, so the derived-class catch would never be executed. Placing an 
+exception handler with a void * argument type before exception handlers with other pointer types causes a logic error. The 
+void * handler would catch all exceptions of pointer types, so the other handlers would never execute.
+</li>
+<LI>All software <b>shall</b><sup id="note84">[84]</sup> explicitly catch exceptions thrown from called methods/functions.
+</li>
+<LI>A class should throw an exception, rather than a return code, whenever errors occur that are better handled by the caller. 
+</li>
+<LI>Exceptions thrown <b>shall</b><sup id="note85">[85]</sup> be named in descriptive manner to indicate the nature of the exception.
+</li>
+</ul>
+
+
+<H3>
+<A NAME="Section5.4.2"></A></H3>
+<h3>5.4.2&nbsp;&nbsp;&nbsp;Destructor Exceptions</h3>
+
+<ul><li>
+An object is presumably created to do something. Some of the changes made
+by an object should persist after an object dies (is destructed) and some
+changes should not. Take an object implementing a SQL query. If a database
+field is updated via the SQL object then that change should persist after
+the SQL objects dies. To do its work the SQL object probably created a
+database connection and allocated a bunch of memory. When the SQL object
+dies we want to close the database connection and deallocate the memory,
+otherwise if a lot of SQL objects are created we will run out of database
+connections and/or memory.
+</li>
+
+
+<P>The logic might look like:
+<PRE class="example">Sql::~Sql()
+
+{
+
+&nbsp;&nbsp; delete connection;
+&nbsp;&nbsp; delete buffer;
+
+}</PRE>
+
+Let's say an exception is thrown while deleting the database connection.
+Will the buffer be deleted? No. Exceptions are basically non-local gotos
+with stack cleanup. The code for deleting the buffer will never be executed
+creating a gaping resource leak.
+
+<P>Special care must be taken to catch exceptions which may occur during
+object destruction. Special care must also be taken to fully destruct an
+object when it throws an exception.
+
+</ul>
+
+<P>
+<HR><A NAME="Section5.5"></A>
+<H2>
+5.5&nbsp;&nbsp;&nbsp; Make Functions Reentrant</H2>
+
+<UL>
+<LI>
+Functions <B>should</B> not keep static variables that prevent a function
+from being reentrant.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Functions can declare variables static.&nbsp; Some C library functions
+in the past, for example, kept a static buffer to use a temporary work
+area.&nbsp; Problems happen when the function is called one or more times
+at the same time.&nbsp; This can happen when multiple tasks are used or
+say from a signal handler.&nbsp; Using the static buffer caused results
+to overlap and become corrupted.</LI>
+<p>
+The moral is make your functions reentrant by not using static variables
+in a function. Besides, every machine has 128MB of RAM now so we don't
+worry about buffer space any more :-)
+</UL>
+
+<P>
+<HR><A NAME="Section5.6"></A>
+<H2>
+5.6&nbsp;&nbsp;&nbsp; Usage Policy for Enumerations, Constants, #defines</H2>
+
+<UL>
+<LI>
+The use of #defines <B>should</B> be avoided unless it can be justified
+as necessary.</LI>
+
+<LI>
+Constants that represent the allowable discrete values for a variable of
+a given type <B>should</B> be declared using an enum.</LI>
+
+<LI>
+Other constants <B>should</B> be declared using const.</LI>
+
+<LI>
+Constants which are only used by a class <B>should</B> be declared as "static
+const" within the class.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+C++ introduces the "const" specifically to overcome some of the shortfalls
+of the #define.</LI>
+
+<LI>
+Both const and enum are understood by the debugger, and their use enables
+type checking to be performed.</LI>
+
+<LI>
+The use of an enum and an enum-typed variable explicitly limits the variable's
+allowable values.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; enum EventMode {
+&nbsp;&nbsp;&nbsp;&nbsp; MODE_SINGLE_EVENT = 1,
+&nbsp;&nbsp;&nbsp;&nbsp; MODE_MULTIPLE_EVENTS = 2
+&nbsp;&nbsp; };
+</PRE>
+
+<pre class="example">
+&nbsp;&nbsp; ...
+&nbsp;&nbsp; EventMode currEventMode;
+&nbsp;&nbsp; ...
+&nbsp;&nbsp; if ( MODE_SINGLE_EVENT == currEventMode ) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp; }</PRE>
+
+<PRE class="example">
+&nbsp;&nbsp;class Variables {
+
+&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; static const int&nbsp; A_VARIABLE;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; static const int&nbsp; B_VARIABLE;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; static const int&nbsp; C_VARIABLE;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+}</PRE>
+
+
+<HR><A NAME="Section5.7"></A>
+<H2>
+5.7&nbsp;&nbsp;&nbsp; Macro Function Policy</H2>
+
+<UL>
+<LI>
+Code syntax <B>shall</B><sup id="note86">[86]</sup>  not be changed via macro substitution.&nbsp; It
+makes the program unintelligible to all but the perpetrator.</LI>
+
+<LI>
+Inline functions <b>should</b> be considered before the use of a macro. In C++ macros are not needed for code efficiency.&nbsp; 
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Inline functions are type safe and scope bound. Whereas a macro is global in scope and not type safe.
+</li>
+</ul>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; #define&nbsp; MAX(x,y)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (((x) > (y) ? (x) : (y))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Get the maximum</PRE>
+&nbsp;&nbsp; The macro above can be replaced for integers with the following inline
+&nbsp;&nbsp; function with no loss of efficiency:
+<PRE class="example">
+&nbsp;&nbsp; inline int max( int x, int y ) {
+&nbsp;&nbsp;&nbsp;&nbsp; return (x > y ? x : y);
+}</PRE>
+
+<HR><A NAME="Section5.8"></A>
+<H2>
+5.8&nbsp;&nbsp;&nbsp; Variable Initialization Policy</H2>
+
+<UL>
+<LI>
+Variables <B>shall</B><sup id="note87">[87]</sup> always be initialized. Always. Every time.</LI>
+</UL>
+
+<H2>
+Justification</H2>
+
+<UL>
+<LI>
+More problems than you can believe are eventually traced back to a pointer
+or variable left uninitialized.&nbsp; C++ tends to encourage this by spreading
+initialization to each constructor.&nbsp; See <A HREF="#Section5.10">Idiom
+for Initializing Objects </A>.</LI>
+</UL>
+
+<HR><A NAME="Section5.9"></A>
+<H2>
+5.9&nbsp;&nbsp;&nbsp; Idiom for Initializing Objects</H2>
+
+<UL>
+<LI>
+All objects <B>should</B> use the initialization strategy documented using the config/init
+strategy documented on the wiki at the location: <a href="https://orion.jsc.nasa.gov/index.php?n=Main.CodingBestPractices#toc2">CodingBestPractices</a></LI>
+</UL>
+
+<HR><A NAME="Section5.10"></A>
+<H2>
+5.10&nbsp;&nbsp;&nbsp; Braces for Conditional Code</H2>
+
+<UL>
+<LI>
+In C++, the conditionally executed code for an <I>if</I> statement or a
+<I>for</I> loop need not be enclosed in braces if the code is only one
+line.&nbsp; You <B>shall</B><sup id="note88">[88]</sup> enclose the code in braces anyway.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+This explicitly identifies the conditionally executed code.</LI>
+
+<LI>
+This removes the potential for forgetting to add the braces if the conditionally
+executed code is later expanded.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; // DON'T DO IT THIS WAY - no braces enclosing "exit" 
+&nbsp;&nbsp; if (-1 == ret_val )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; exit( -1 );
+
+&nbsp;&nbsp; // DO IT THIS WAY
+&nbsp;&nbsp; if ( -1 == ret_val ) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; exit( -1 );
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; // DO IT THIS WAY
+&nbsp;&nbsp; factorial = 1;
+&nbsp;&nbsp; for (i=1; i&lt;n; i++) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; factorial = factorial * i;
+&nbsp;&nbsp; }</PRE>
+</ul>
+
+<HR><A NAME="Section5.11"></A>
+<H2>
+5.11&nbsp;&nbsp;&nbsp; Function/Method Length Policy</H2>
+
+<UL>
+<LI>
+Functions and methods <B>should</B> limit themselves to 200 lines of code,
+including blank lines and comments (but not the function/method comment
+header block).</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+The idea is that each function or method represents a technique for achieving
+a single objective.&nbsp; If the routine is longer than about 70 lines
+of code, it probably needs to be broken down into subtasks.</LI>
+
+<LI>
+Studies have indicated that optimal reading comprehension is achieved when
+functions are restricted to about a single page.</LI>
+</UL>
+
+<HR><A NAME="Section5.12"></A>
+<H2>
+5.12&nbsp;&nbsp;&nbsp; Document Null Statements</H2>
+
+<UL>
+<LI>
+You <B>shall</B><sup id="note89">[89]</sup> always document a null body for a for or while statement
+so that it is clear that the null body is intentional and not missing code.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">&nbsp;&nbsp; // Find the first nonblank character in the label
+&nbsp;&nbsp; i = 0;
+<TT>&nbsp;&nbsp; while (' ' == label[i++] ) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // NULL
+&nbsp;&nbsp; }</TT></PRE>
+
+<pre class="example">
+<HR></PRE>
+<A NAME="Section5.13"></A>
+<H2>
+5.13&nbsp;&nbsp;&nbsp; Embedded Assignments</H2>
+
+<UL>
+<LI>
+You <B>should</B> avoid the use of embedded assignments when possible.&nbsp;
+In some constructs it is appropriate and conventional, for example:</LI>
+</UL>
+
+<PRE class="example"><TT>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; while ((c = getchar()) != EOF) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Process the character
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ( NULL == (f = fopen("myfile","w")) ) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Print error message and exit
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }</TT></PRE>
+
+<UL>
+<LI>
+The ++ and -- operators count as assignment statements and <B>should</B>
+only be embedded within other statements when the meaning and order of
+execution is absolutely unambiguous.&nbsp; For example,</LI>
+</UL>
+
+<PRE class="example"><TT>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; printf( "%d %d\n", ++i, i+2 );</TT></PRE>
+
+<UL>will give different results on different compilers because the order
+of evaluation is undefined.</UL>
+
+<HR><A NAME="Section5.14"></A>
+<H2>
+5.14&nbsp;&nbsp;&nbsp; The Law of Demeter</H2>
+
+<UL>
+<LI>
+The <I>Law of Demeter</I> states that you <B>should</B> not access an object
+directly if it is contained within another object.&nbsp; The containing
+object <B>should</B> provide in its interface the methods required to access
+the contained object.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+The purpose of this law is to break dependencies so implementations can
+change without breaking code.&nbsp; If an object wishes to remove one of
+its contained objects it won't be able to do so because some other object
+is using it.&nbsp; If instead the service was through an interface the
+object could change its implementation anytime without ill effect.</LI>
+</UL>
+
+<H3>
+Caveat</H3>
+
+<UL>
+<LI>
+As for most laws, the <I>Law of Demeter</I> should be ignored in certain
+cases. If you have a really high level object that contains a lot of subobjects,
+like a car contains thousands of parts, it can get absurd to created a
+method in car for every access to a subobject.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">&nbsp;&nbsp; class SunWorkstation {
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; SoundCard&nbsp;&nbsp;&nbsp;&nbsp; sound;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; upVolume( int amount ) { sound.Up( amount ); }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+&nbsp;&nbsp;&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GraphicsCard&nbsp; graphics;
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; SunWorkstation sun;
+
+&nbsp;&nbsp; sun.upVolume(1);&nbsp;&nbsp;&nbsp; // DO
+&nbsp;&nbsp; sun.sound.Up(1);&nbsp;&nbsp;  // DON'T !!!
+
+By making SoundCard private, the "DON'T" will not be possible and will satisfy the Law of Demeter.
+</PRE>
+
+<HR><A NAME="Section5.15"></A>
+<H2>
+5.15&nbsp;&nbsp;&nbsp; Liskov's Substitution Principle (LSP)</H2>
+
+<UL>
+<LI>
+Liskov's Substitution Principle (LSP) states that derived types <B>should</B> be 
+completely substitutable for their base types.
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Users of a class should be able to count on similar behavior from all classes
+that derive from a base class.&nbsp; No special code should be necessary
+to qualify an object before using it.&nbsp; If you think about it, violating
+LSP is also violating the <A HREF="#Section5.17">Open/Closed</A> principle
+because the code would have to be modified every time a derived class was
+added.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp;We define a rectangle class:
+
+&nbsp;&nbsp; class Rectangle
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void setWidth(double w) {itsWidth=w;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void setHeight(double h) {itsHeight=w;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double getHeight() const {return itsHeight;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double getWidth() const {return itsWidth;}
+
+&nbsp;&nbsp;&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;double itsWidth;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;double itsHeight;
+
+&nbsp;&nbsp;};
+
+&nbsp;&nbsp; Later, we find that we need a square. A square is a special kind of rectangle where 
+&nbsp;&nbsp; the height and width are equal. We can inherit from the class Rectangle, but override the height 
+&nbsp;&nbsp; and width method so that when we change one, we change the other. Because we inherit from rectangle, 
+&nbsp;&nbsp; we get the other methods from class Square: 
+
+&nbsp;&nbsp; class Square : public Rectangle
+
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void setWidth(double w);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void setHeight(double h);
+
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; void Square::setWidth(double w)
+&nbsp;&nbsp;{
+
+&nbsp;&nbsp;&nbsp;&nbsp; Rectangle::setWidth(w);
+&nbsp;&nbsp;&nbsp;&nbsp; Rectangle::setHeight(w);
+
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; void Square::setHeight(double h)
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; Rectangle::setHeight(h);
+&nbsp;&nbsp;&nbsp;&nbsp; Rectangle::setWidth(h);
+
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; Now, when someone sets the width of a Square object, its height will 
+&nbsp;&nbsp; change correspondingly. And when someone sets its height, the width will change 
+&nbsp;&nbsp; with it. Thus, the invariants of the Square remain intact. The Square object will 
+&nbsp;&nbsp; remain a mathematically proper square.
+
+&nbsp;&nbsp; Square s;
+
+&nbsp;&nbsp; s.setWidth(1); // Fortunately sets the height to 1 too.
+&nbsp;&nbsp; s.setHeight(2); // sets width and heigth to 2, good thing.
+
+&nbsp;&nbsp;But consider the following function:
+
+&nbsp;&nbsp; void f(Rectangle& r)
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; r.setWidth(32); // calls Rectangle::setWidth
+
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; If we pass a reference to a Square object into this function, the Square object
+&nbsp;&nbsp; will be corrupted because the height won't be changed. This is a violation of LSP
+&nbsp;&nbsp; because we have changed the behavior of the base class in the derived class.
+
+
+</pre>
+
+<HR><A NAME="Section5.16"></A>
+<H2>
+5.16&nbsp;&nbsp;&nbsp; Open/Closed Principle</H2>
+
+<UL>
+<LI>
+The Open/Closed principle states a class <B>should</B> be both open and
+closed, where:</LI>
+
+<UL>
+<LI>
+open means a class has the ability to be extended.</LI>
+
+<LI>
+closed means a class is closed for modifications other than extension.</LI>
+</UL>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Once a class has been approved for use, having gone through code reviews,
+unit tests, and other qualifying procedures, you don't want to change the
+class very much, just extend it.</LI>
+
+<LI>
+The Open/Closed principle is a pitch for stability.&nbsp; A system is extended
+by adding new code not by changing already working code.&nbsp; Programmers
+often don't feel comfortable changing old code because it works!</LI>
+
+<LI>
+In practice the Open/Closed principle simply means making good use of abstraction
+and polymorphism.&nbsp; Abstraction is used to factor out common processes
+and ideas.&nbsp;&nbsp; Inheritance is used to create an interface that
+must be adhered to by derived classes.</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp;An example of Open/Closed violation:
+
+&nbsp;&nbsp; // Open-Close Principle - Bad example
+
+&nbsp;&nbsp; class GraphicEditor
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void drawShape(Shape s) {...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void drawCircle(Circle r) {...}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void drawRectangle(Rectangle r) {...}
+
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; class Shape
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; protected:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mType;
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int getMType();
+
+&nbsp;&nbsp; }; 
+
+&nbsp;&nbsp; class Rectangle : Shape
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rectangle() { Shape::mType = 1; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void drawRectangle();
+
+&nbsp;&nbsp; }; 
+
+&nbsp;&nbsp; class Circle : Shape
+&nbsp;&nbsp;{
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Circle() { Shape::mType = 2; }
+
+&nbsp;&nbsp; };
+</pre>
+
+&nbsp;&nbsp; The GraphicEditor class has to be modified for every new shape class that has to be added. There are several disadvantages:
+<ul>
+ <li>for each new shape added the unit testing of the GraphicEditor should be redone.</li>
+ <li>when a new type of shape is added the time for adding it will be high since the developer who add it should understand the logic of the GraphicEditor.</li>
+ <li>adding a new shape might affect the existing functionality in an undesired way, even if the new shape works perfectly.</li>
+</ul>
+<p>
+&nbsp;&nbsp; An example that doesn't violate Open/Close principle:
+
+<PRE class="example">
+&nbsp;&nbsp; // Open-Close Principle - Good example
+&nbsp;&nbsp; class GraphicEditor
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; virtual ~GraphicEditor();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void drawShape(Shape* s) { s->draw(); }
+
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; class Shape
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; protected:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int mType;
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int getMType();
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; virtual void draw();
+
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; class Rectangle : Shape
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rectangle() { Shape::mType = 1; }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void draw() { ; /*draw the rectangle*/ 
+
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; Rectangle* myRectangle;
+&nbsp;&nbsp; GraphicEditor ge;
+
+&nbsp;&nbsp; ge.drawShape(myRectangle);
+</pre>
+<pre class="example">
+&nbsp;&nbsp; In the new design draw() is an abstract method used by GraphicEditor for drawing objects, 
+&nbsp;&nbsp; while moving the implementation in the concrete shape objects. Using the Open/Close Principle 
+&nbsp;&nbsp; the problems from the previous design are avoided, because GraphicEditor is not changed when 
+&nbsp;&nbsp; a new shape class is added:
+</pre> 
+<ul>
+<li>no unit testing required.</li>
+<li>no need to understand the source code from GraphicEditor.</li>
+<li>since the drawing code is moved to the concrete shape classes, it's a 
+reduced risk to affect old functionality when new functionality is added.</li>
+</ul>
+
+
+<HR><A NAME="Section5.17"></A>
+<H2>
+5.17&nbsp;&nbsp;&nbsp; Operator Overloading Policy</H2>
+
+<UL>
+<LI>
+C++ allows the overloading of all kinds of weird operators.&nbsp; Unless
+you are building a class directly related to math there are very few operators
+you should override.&nbsp; You <B>shall</B><sup id="note90">[90]</sup> only override an operator
+when the semantics will be clear to users.&nbsp; For instance, overriding
+the addition and multiplication operators for a Matrix class makes sense.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Very few people will have the same intuition as you about what a particular
+operator will do.</LI>
+</UL>
+
+<HR><A NAME="Section5.18"></A>
+<H2>
+5.18&nbsp;&nbsp;&nbsp; Class Implementation Policy</H2>
+
+<UL>
+<LI>
+Each class definition <B>shall</B><sup id="note91">[91]</sup> be in its own file where each file
+is named directly after the class's name:</LI>
+</UL>
+
+<pre class="example">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ClassName.hh</PRE>
+
+<UL>
+<LI>
+In general, each class <B>shall</B><sup id="note92">[92]</sup> be implemented in one source file:</LI>
+</UL>
+
+<pre class="example">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ClassName.cpp&nbsp;&nbsp; // or whatever the extension is: cpp, c++</PRE>
+
+<UL>
+<LI>
+If the source file gets too large or you want to avoid compiling templates
+all the time then add additional files named according to the following
+rule:</LI>
+</UL>
+
+<pre class="example">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ClassName_section.cpp</PRE>
+
+<UL>where <B>section</B> is some name that identifies why the code is chunked
+together. The class name and section name are separated by '_'.</UL>
+
+<HR><A NAME="Section5.19"></A>
+<H2>
+5.19&nbsp;&nbsp;&nbsp; Const Policy</H2>
+
+<UL>
+<LI>
+C++ provides the <I>const</I> key word to allow passing as parameters objects
+that cannot change to indicate when a method doesn't modify its object.&nbsp;
+Using const in all the right places is called "const correctness."&nbsp;
+</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<PRE class="example">
+&nbsp;&nbsp; void foo(std::string& s);
+ 
+&nbsp;&nbsp; void bar(std::string const& s)
+&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; foo(s);                      // Compile-time Error since s is const
+ 
+&nbsp;&nbsp;&nbsp;&nbsp; std::string localCopy = s;
+&nbsp;&nbsp;&nbsp;&nbsp; foo(localCopy);              // OK since localCopy is not const
+&nbsp;&nbsp; } 
+
+&nbsp;&nbsp; Changes that foo() makes are made to the localCopy object that is local to bar(). 
+&nbsp;&nbsp; In particular, no changes will be made to the const parameter that was passed by reference to bar(). 
+</pre>
+ 
+
+<HR><A NAME="Section5.20"></A>
+<H2>
+5.20&nbsp;&nbsp;&nbsp; Streams Policy</H2>
+
+<UL>
+<LI>
+You <B>should</B> use streams to perform input/output rather than the familiar
+printf and related 'C' functions.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Stdio is not type safe, whereas stream IO is type safe.</LI>
+
+<LI>
+When you want to dump an object to a stream there is a standard way of
+doing it: with the <I>&lt;&lt;</I> operator.&nbsp; This is not true of
+objects and stdio.</LI>
+
+<LI>
+One of the more advanced reasons for using streams is that once an object
+can dump itself to a stream it can dump itself to any stream.&nbsp; One
+stream may go to the screen, but another stream may be a serial port or
+network connection.</LI>
+</UL>
+
+<HR>
+<H2>
+<A NAME="Section5.21"></A></H2>
+
+<H2>
+5.21&nbsp;&nbsp;&nbsp; Function/Method Argument Policy</H2>
+
+<UL>
+<LI>
+Functions and methods, excluding constructors and initialize methods, <B>shall</B><sup id="note93">[93]</sup> use no more than six (6).</LI>
+
+<LI>
+Functions and methods <B>shall</B><sup id="note94">[94]</sup> follow the order specified in <a href="#Section3.7">section 3.7</a>.</LI>
+
+<LI>
+Any error or status value returned as a function argument <B>shall</B><sup id="note95">[95]</sup>
+always be the first argument.</LI>
+
+<LI>
+Functions and methods that use similar arguments <B>should</B> list them
+in consistent order.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<li>If you wish to make a method with some default inputs, these must be at the end of the list. 
+</li>
+<LI>
+A function's/method's argument list is its interface to other routines
+and should be kept as simple as possible.&nbsp; Six arguments is about
+the maximum for reasonable reading comprehension.&nbsp; If you use more
+than six argument you should consider creating a structure or class to
+encapsulate the related information, and just pass the class/structure
+instance as an argument.</LI>
+
+</UL>
+
+<HR WIDTH="100%">
+
+<P><A NAME="Section5.22"></A>
+<H2>
+5.22&nbsp;&nbsp;&nbsp; Accessor Style Policy</H2>
+Access methods provide access to the physical or logical attributes of
+an object.&nbsp; Accessing an object's attributes directly as we do for
+C structures is greatly discouraged in C++.&nbsp; We disallow direct access
+to attributes to break dependencies, the reason we do most things.&nbsp;
+Directly accessing an attribute exposes implementation details about the
+object.
+
+<P>To see why, ask yourself the following questions:
+<OL>
+<LI>
+What if the object decided to provide the attribute in a way other than
+physical containment?</LI>
+
+<LI>
+What if it had to do a database lookup for the attribute?</LI>
+
+<LI>
+What if a different object now contained the attribute?</LI>
+</OL>
+An object makes a contract with the user to provide access to a particular attribute; it should not
+promise those attributes get their values.&nbsp; Accessing a physical attribute makes such a promise. By allowing
+the value of an attribute to be changed in an unexpected way, code may break.
+<UL>
+<LI>
+The approved idiom for accessors is the Get/Set method.&nbsp; They should be used sparingly. Attributes
+should be changed naturally as a function of the "update" method of the class. Also, constructors should
+be used to change any independent variables used in your class. When accessors are used, they 
+<B>should</B> use this method:</LI>
+</UL>
+
+<pre class="example">&nbsp;&nbsp; class X {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Get the age
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int getAge( void )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return age;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Set the age
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void setAge( int age )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this->age = age;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; private:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int age;
+&nbsp;&nbsp; }</PRE>
+
+<ul>
+<li> When accessors (gets) are returning boolean values, they <b>should</b> begin with "is".
+</li>
+</ul>
+<pre class="example">&nbsp;&nbsp; class Y {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Get the age
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int getAge( void )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return age;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Set the age
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void setAge( int age )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this->age = age;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bool isAMinor( )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bool result = false;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (this->age < 18)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      result = true;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return result;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int age;
+&nbsp;&nbsp; }</PRE>
+
+<HR><A NAME="Section5.23"></A>
+<H2>
+5.23&nbsp;&nbsp;&nbsp; Magic Numbers Policy</H2>
+
+<UL>
+<LI>
+You <B>should</B> always use constants, enumerators, or #defines rather
+than "magic numbers".</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+A magic number is a bare naked number used in source code.&nbsp; It's "magic"
+because nobody has a clue what it means, including the author after 3 months.&nbsp;
+If there was a number change you might have to change that number multiple
+places within the code rather than just change the constant declaration.</LI>
+</UL>
+
+<H3>
+Example</H3>
+Using magic numbers:
+<PRE class="example">&nbsp;&nbsp; for (i=0; i&lt;16; i++) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Color[i] = allocateColor( i );
+&nbsp;&nbsp; }&nbsp;
+&nbsp;&nbsp; ...&nbsp;
+&nbsp;&nbsp; setLineColor( 3 );
+&nbsp;&nbsp; drawLine( x1, y1, x2, y2 );</PRE>
+Replacing magic numbers with constants and enumerations:
+<pre class="example">&nbsp;&nbsp; const int MAX_COLORS = 16;
+
+&nbsp;&nbsp; enum ColorType {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COLOR_BLACK = 0,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COLOR_BLUE = 1,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COLOR_GREEN = 2,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COLOR_RED = 3,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; COLOR_WHITE = 10
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; for (i=0; i&lt;MAX_COLORS; i++) {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Color[i] = allocateColor( i );
+&nbsp;&nbsp; }
+&nbsp;&nbsp; ...
+&nbsp;&nbsp; setLineColor( COLOR_RED );
+&nbsp;&nbsp; drawLine( x1, y1, x2, y2 );
+</PRE>
+
+<HR WIDTH="100%"><A NAME="Section5.24"></A>
+
+<H2>
+5.24&nbsp;&nbsp;&nbsp; Required Class Elements</H2>
+
+<UL>
+<LI>
+Every class <B>should</B> have the following four methods:</LI>
+
+<UL>
+<LI>
+constructor(s)</LI>
+
+<LI>
+copy constructor(s)</LI>
+<ul><li>Copy constructors <B>shall</B><sup id="note95">[95]</sup> use call-by-reference, and not call-by-value.</li>
+</ul>
+
+<LI>
+virtual destructor</LI>
+
+<LI>
+operator =</LI>
+</UL>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<li>C++ will provide a default Copy constructor and "operator =" operator if the developer does not explicitly provide one.
+Care needs to be taken when using the default Copy constructors and "operator =" as the default Copy constructor and 
+"operator =" will create a "shallow" copy of any contained pointers. These pointers will point to the original 
+object's data. If the copy is destroyed, the data of the original object will be destroyed too. If the developer does 
+not provide his/her own Copy constructor and "operator =" methods, then these methods should be explicitly defined 
+(blank) and made private - to prevent the (mis)use of the defaults provided by the language.</li>
+
+<LI>
+Not providing an overloaded assignment operator and a
+copy constructor for a class that contains pointer members is a logic error.
+A copy constructor and overloaded assignment operator are required to
+avoid surprises when an object is initialized or copied using an object of
+the same type. Otherwise, during copy or assignment operations, only the
+address of the pointer member will be copied. This can result in a serious
+RT error when the original object used for initialization is deleted.</li>
+<LI>
+Copy constructors and operator = are necessary in order to avoid the memory
+corruption that can occur when temporary copies are made of objects of
+a class containing pointers.&nbsp; This occurs, for instance, when a function
+returns a reference to an object.
+</LI>
+<li>Copy constructor must use call-by-reference not call-by value;
+otherwise, the copy constructor call results in infinite recursion (a
+fatal logic error) because, for call-by-value, a copy of the object passed to
+the copy constructor must be made, which results in the copy constructor
+being called recursively. Alternately, if the copy constructor simply copied
+the pointer in the source object to the target objects pointer, then both
+objects would point to the same dynamically allocated storage. </li>
+
+<li>Classes derived from this class may contain destructors
+that must be called properly. Once a function is declared virtual, it remains
+virtual all the way down the inheritance hierarchy from that point even if
+it is not declared virtual when a class overrides it. When a derived class
+chooses not to define a virtual function, the derived class simply inherits
+its immediate base-class virtual function definition. Base classes must use 
+a virtual destructor in order for objects to be deleted without knowledge of 
+the derived class type.</li>
+</UL> 
+
+<HR><A NAME="Section5.25"></A>
+<H2>
+5.25&nbsp;&nbsp;&nbsp; Virtual Methods</H2>
+
+<UL>
+<LI>
+Visibility of virtual methods:
+<ul>
+<li>If intent is to provide generic interface, visibility <B>shall</B><sup id="note95">[96]</sup> be made public/protected. </li>
+<li>If intent is to limit use to non-virtual methods defined by base class, visibility <B>shall</B><sup id="note97">[97]</sup> be made private.</li>
+</ul>
+</li>
+<li>Virtual method <B>shall</B><sup id="note98">[98]</sup> not be overloaded.</li> 
+<li>If a class has virtual functions, a virtual destructor <B>shall</B><sup id="note99">[99]</sup> be provided. </li>
+<li>Even though certain functions are implicitly virtual because of a declaration made higher in the class hierarchy, 
+virtual functions <B>shall</B><sup id="note100">[100]</sup> be explicitly declared virtual every level of the hierarchy. </li>
+
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Classes derived from this class may contain destructors that must be called properly. Once a 
+function is declared virtual, it remains virtual all the way down the inheritance hierarchy 
+from that point even if it is not declared virtual when a class overrides it. When a derived 
+class chooses not to define a virtual function, the derived class simply inherits its immediate 
+base-class virtual function definition.
+</LI>
+</UL>
+
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; class Eps {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; virtual int getId( );
+&nbsp;&nbsp; };
+
+&nbsp;&nbsp; class Battery: public Eps {
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; virtual int getId( );
+&nbsp;&nbsp; };
+</PRE>
+
+<HR><A NAME="Section5.26"></A>
+<H2>
+5.26&nbsp;&nbsp;&nbsp; Data Files</H2>
+
+<UL>
+<LI>All default data files <B>shall</B><sup id="note101">[101]</sup> contain a header.</li>
+<li>Models <B>shall</B><sup id="note102">[102]</sup> be initialized via Trick default data file, not modified data file.</LI>
+</UL>
+
+<HR><A NAME="Section5.27"></A>
+<H2>
+5.27&nbsp;&nbsp;&nbsp; Interfaces</H2>
+
+<UL>
+<LI>
+When using services provided by Commercial off the Shelf (COTS), GOTS, or other modeling frameworks, software 
+<B>shall</B><sup id="note103">[103]</sup> use only documented, non-deprecated interfaces.</li>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+While undocumented services may appear to provide beneficial capability, they are typically not supported by the owner, 
+and may change behavior without notice.</li>
+<li>Trick reliance is not good for model reuse.</LI>
+</UL>
+
+<HR><A NAME="Section5.28"></A>
+<H2>
+5.28&nbsp;&nbsp;&nbsp; Templates</H2>
+
+<UL>
+<LI>
+If a template is invoked with a user-defined class type, and if that template uses operators (like =, +, <=, etc.) with 
+objects of that class type, then those operators <B>shall</B><sup id="note104">[104]</sup> be overloaded.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Forgetting to overload such operators causes errors because the compiler, of course, still generates calls to the appropriate overloaded operator functions despite the fact that these functions are not present.
+</li>
+</UL>
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; template &ltclass SomeType&gt
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ClassName<SomeType>& ClassName<SomeType>::operater=(const ClassName<SomeType>& objVar)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ( &objVar != this )
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+
+</PRE>
+
+<HR><A NAME="Section5.29"></A>
+<H2>
+5.29&nbsp;&nbsp;&nbsp; Null Pointer Checks</H2>
+
+<UL>
+<LI>
+If you receive an pointer argument in a public function call, you  <B>shall</B><sup id="note105">[105]</sup> 
+check it for null before using it.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Our code needs to be safety checked in order to prevent unexpected behaviour.
+</li>
+<li>For clarity of code and ease of maintainability, you can eliminate the need for null pointer checks by passing by reference instead
+(const and non-const). It leads to far clearer, more maintainable and more robust code. 
+</li>
+</UL>
+<H3>
+Example</H3>
+
+Null Pointer Check:
+
+<pre class="example"> 
+
+&nbsp;&nbsp; if ( !fan ) {
+&nbsp;&nbsp;&nbsp;&nbsp; CMN_hs_ptr_msg("ECLSS", "fan");
+&nbsp;&nbsp;&nbsp;&nbsp; // Do any necessary cleanup
+&nbsp;&nbsp;&nbsp;&nbsp; return;
+&nbsp;&nbsp; }
+</pre>
+
+Pass By Reference  Vs. Pass by Pointer:
+
+<pre class="example">
+&nbsp;&nbsp;void foo(SomeObject& obj)
+&nbsp;&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;obj.doSomething();
+&nbsp;&nbsp;}
+
+
+&nbsp;&nbsp; void foo(SomeObject* obj)
+&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; obj->doSomething();
+&nbsp;&nbsp; }
+</pre>
+
+<HR><A NAME="Section5.30"></A>
+<H2>
+5.30&nbsp;&nbsp;&nbsp; Division Safety</H2>
+
+<UL>
+<LI>
+All math functions where a division is performed, the denominator <B>shall</B><sup id="note106">[106]</sup> 
+be checked for 0 or some small tolerance. There will not be a common function for this, so each developer 
+should handle it for their own needs.</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Our code needs to be safety checked in order to prevent unexpected behaviour.
+</li>
+</UL>
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; if ( myStuff->voltage >= myStuff->minVoltage ) {
+&nbsp;&nbsp;&nbsp;&nbsp; myStuff ->current = myStuff ->power / myStuff ->voltage;
+&nbsp;&nbsp; }
+&nbsp;&nbsp; else {
+&nbsp;&nbsp; ...
+</pre>
+
+<HR><A NAME="Section5.31"></A>
+<H2>
+5.31&nbsp;&nbsp;&nbsp; Min/Max Value Checking</H2>
+
+<UL>
+<LI>
+Value checks <B>shall</B><sup id="note107">[107]</sup> be performed for values that should fall within a min/max boundary.
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Our code needs to be safety checked in order to prevent unexpected behaviour.
+</li>
+</UL>
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; To limit some variable (rh) in a range where MAX_RH & MIN_RH are constants: 
+
+&nbsp;&nbsp; // limit relative humidity to range between MIN & MAX
+&nbsp;&nbsp; rh = fmin( fmax(rh, MIN_RH), MAX_RH ); 
+
+&nbsp;&nbsp; To limit a variable (totalMoles) from going to 0: 
+&nbsp;&nbsp; // limit total moles to small number to prevent divide by zero
+&nbsp;&nbsp; totalMoles = fmax( totalMoles, ECLSS_MIN_GAS_PROPERTY ); 
++</pre>
+ 
++<pre class="example">
++&nbsp;&nbsp; if ( 1 > initData.numSegments || initData.numSegments > HxFlowPath::MaxSegments) 
++&nbsp;&nbsp; {
++&nbsp;&nbsp;&nbsp;&nbsp; ... 
++&nbsp;&nbsp; }
+
+</pre>
+
+<HR><A NAME="Section5.32"></A>
+<H2>
+5.32&nbsp;&nbsp;&nbsp; Private Data in Trick</H2>
+
+<UL>
+<LI>
+Each class <B>shall</B><sup id="note108">[108]</sup> use the TS_MAKE_SIM_COMPATIBLE macro. This will allow attributes (i.e.,
+data members) to be declared private/protected and still be visible to Trick.
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Without this macro, Trick will be unable to access the class 
+for memory management or data recording.
+</li>
+</UL>
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; #include "ts_models/plumbing/fluid/PolyFluid.hh"
+
+&nbsp;&nbsp; ClassName
+&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp; TS_MAKE_SIM_COMPATIBLE( ClassName );
+&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;  ...
+&nbsp;&nbsp; }
+
+</pre>
+
+<HR><A NAME="Section5.33"></A>
+<H2>
+5.33&nbsp;&nbsp;&nbsp; Relative Include Paths</H2>
+
+<UL>
+<LI>
+
+Each file that is #included or included in the TRICK library dependencies with an relative 
+path <B>shall</B><sup id="note109">[109]</sup> be specified according to the following rules:
+
+<UL>
+<LI>
+#includes to files in the same directory, including a test directory including files in the parent directory, can be specified without any path at all
+</Li>
+<LI>
+#includes in ts_models referring to other code in ts_models should be relative to the ts_models directory
+</Li>
+<LI>
+Any other #includes should be specified relative to the top level of the repository
+</Li>
+</UL>
+
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Keeping a few simple path rules with respect to referencing include files 
+helps make it more clear where a header actually comes from; a local model, 
+a model internal to our project, or a model from an external delivery.
+
+</li>
+</UL>
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; // In same directory
+&nbsp;&nbsp; #include "Foo.hh"
+
+&nbsp;&nbsp; // In other ts_models directory
+&nbsp;&nbsp; #include "sim_utilities/hs/TsHsMsg.hh"
+
+&nbsp;&nbsp; // Top level of repository
+&nbsp;&nbsp; #include "cxtf/models/cmn/misc/include/cxtf_class.hh"
+
+</pre>
+
+<HR><A NAME="Section5.34"></A>
+<H2>
+5.34&nbsp;&nbsp;&nbsp; Namespaces</H2>
+
+<UL>
+<LI>
+
+Using statements <B>shall</B><sup id="note110">[110]</sup> not be allowed.
+
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>
+Hiding the source of the subprogram obscures the design.
+For example, using namespaces allows the compiler see any library name,
+even if unqualified, which can create name conflicts. Instead use fully
+qualified names.
+
+</li>
+</UL>
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; class Noise
+&nbsp;&nbsp; {
+&nbsp;&nbsp; &nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Noise(std::map&ltstring, double&gt curveFitConstants);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   . . .
+
+&nbsp;&nbsp;&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double scaleFactor;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   . . .
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void init(std::map&lt string, double&gt curveFitConstants) throw ();
+
+&nbsp;&nbsp; };
+
+
+</pre>
+
+<HR><A NAME="Section5.35"></A>
+<H2>
+5.35&nbsp;&nbsp;&nbsp; Inline Functions</H2>
+
+<UL>
+<LI>
+
+Functions/methods <B>shall</B><sup id="note111">[111]</sup> only be used 
+when the functions being inlined are trivial. In this context a trivial function is one that 
+<ul>
+<li> contains at most 1 conditional (e.g. if, switch)</li>
+<li> takes only parameters which are of built-in or standard data types (e.g. int, double, std::string, ...)</li>
+<li> contain a maximum of 3 statements (i.e.  3 semicolons)</li>
+</ul>
+</LI>
+</UL>
+
+<H3>
+Justification</H3>
+
+<UL>
+<LI>Inline functions increase compile time and dependency.</li>
+<li>Modern compilers inline functions automatically, so there is no need to explicitly specify in most cases. Although placing inline keyword only gives compiler a hint that this function can be optimized by doing in-lining, 
+its ultimately compiler decision to make it inline. 
+<li>They often require a header file to include other header files where forward declarations would have sufficed 
+if the methods were non-inline. These additional header file dependencies increase the likelihood compile time errors.</li>
+<li>May improve speed, size, thrashing, cache misses, but may also hurt them. </li>
+</UL>
+<H3>
+Example</H3>
+
+<pre class="example">
+&nbsp;&nbsp; class Noise
+&nbsp;&nbsp; {
+&nbsp;&nbsp; &nbsp;&nbsp; public:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Noise(std::map&ltstring, double&gt curveFitConstants);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   . . .
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double getScaleFactor() const {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return this->scaleFactor;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp;&nbsp; private:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double scaleFactor;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   . . .
+
+&nbsp;&nbsp; };
+
+
+</pre>
+
+</BODY>
+
+<hr>
+<div id="footnote">
+	<li id="foot1"><a href="#note1">[1]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot2"><a href="#note2">[2]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot3"><a href="#note3">[3]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot4"><a href="#note4">[4]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot5"><a href="#note5">[5]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot6"><a href="#note6">[6]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot7"><a href="#note7">[7]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot8"><a href="#note8">[8]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot9"><a href="#note9">[9]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot10"><a href="#note10">[10]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot11"><a href="#note11">[11]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot12"><a href="#note12">[12]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot13"><a href="#note13">[13]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot14"><a href="#note14">[14]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot15"><a href="#note15">[15]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot16"><a href="#note16">[16]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot17"><a href="#note17">[17]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot18"><a href="#note18">[18]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot19"><a href="#note19">[19]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot20"><a href="#note20">[20]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot21"><a href="#note21">[21]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot22"><a href="#note22">[22]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot23"><a href="#note23">[23]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot24"><a href="#note24">[24]</a></li>
+</div>
+<!--div id="footnote"-->
+	<!--li id="foot25"--><!--a href="#note25">[25]<!--/a--><!--/li-->
+<!--/div-->
+<!--div id="footnote"-->
+	<!--li id="foot26"--><!--a href="#note26">[26]<!--/a--><!--/li-->
+<!--/div-->
+<div id="footnote">
+	<li id="foot27"><a href="#note27">[27]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot28"><a href="#note28">[28]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot29"><a href="#note29">[29]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot30"><a href="#note30">[30]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot31"><a href="#note31">[31]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot32"><a href="#note32">[32]</a></li>
+</div><div id="footnote">
+	<li id="foot33"><a href="#note33">[33]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot34"><a href="#note34">[34]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot35"><a href="#note35">[35]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot36"><a href="#note36">[36]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot37"><a href="#note37">[37]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot38"><a href="#note38">[38]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot39"><a href="#note39">[39]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot40"><a href="#note40">[40]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot41"><a href="#note41">[41]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot42"><a href="#note42">[42]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot43"><a href="#note43">[43]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot44"><a href="#note44">[44]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot45"><a href="#note45">[45]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot46"><a href="#note46">[46]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot47"><a href="#note47">[47]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot48"><a href="#note48">[48]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot49"><a href="#note49">[49]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot50"><a href="#note50">[50]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot51"><a href="#note51">[51]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot52"><a href="#note52">[52]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot53"><a href="#note53">[53]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot54"><a href="#note54">[54]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot55"><a href="#note55">[55]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot56"><a href="#note56">[56]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot57"><a href="#note57">[57]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot58"><a href="#note58">[58]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot59"><a href="#note59">[59]</a></li>
+</div>
+<div id="footnote">
+	<li id="foo60"><a href="#note60">[60]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot61"><a href="#note61">[61]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot62"><a href="#note62">[62]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot63"><a href="#note63">[63]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot64"><a href="#note64">[64]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot65"><a href="#note65">[65]</a></li>
+</div><div id="footnote">
+	<li id="foot66"><a href="#note66">[66]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot67"><a href="#note67">[67]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot68"><a href="#note68">[68]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot69"><a href="#note69">[69]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot70"><a href="#note70">[70]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot72"><a href="#note72">[71]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot74"><a href="#note74">[74]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot75"><a href="#note75">[75]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot76"><a href="#note76">[76]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot77"><a href="#note77">[77]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot78"><a href="#note78">[78]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot79"><a href="#note79">[79]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot80"><a href="#note80">[80]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot81"><a href="#note81">[81]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot82"><a href="#note82">[82]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot83"><a href="#note83">[83]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot84"><a href="#note84">[84]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot85"><a href="#note85">[85]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot86"><a href="#note86">[86]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot87"><a href="#note87">[87]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot88"><a href="#note88">[88]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot89"><a href="#note89">[89]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot90"><a href="#note90">[90]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot91"><a href="#note91">[91]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot92"><a href="#note92">[92]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot93"><a href="#note93">[93]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot94"><a href="#note94">[94]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot95"><a href="#note95">[95]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot96"><a href="#note96">[96]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot97"><a href="#note97">[97]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot98"><a href="#note98">[98]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot99"><a href="#note99">[99]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot100"><a href="#note100">[100]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot101"><a href="#note101">[101]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot102"><a href="#note102">[102]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot103"><a href="#note103">[103]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot104"><a href="#note104">[104]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot105"><a href="#note105">[105]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot106"><a href="#note106">[106]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot107"><a href="#note107">[107]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot108"><a href="#note108">[108]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot109"><a href="#note109">[109]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot110"><a href="#note110">[110]</a></li>
+</div>
+<div id="footnote">
+	<li id="foot111"><a href="#note111">[111]</a></li>
+</div>
+<br>
+<hr>
+
+<H3>Change Log</H3>
+<ul>
+<li>1/30 - corrected variable init in 4.3; replaced "primitive" with "native" in 5.1.4.</li>
+<li>1/30 - Added some clarifications on the examples:
+3.1.3 - fixed example array syntax
+3.1.4 - updated the example
+3.5 -	Added "m" to the member variables.
+3.7 - added "&" to the result argument.
+4.4.6 - fixed the doxygen link.
+4.11 - fixed typo in 3rd bullet.
+5.1.4 - fixed typo on "struct"
+5.3 - updated condition to eliminate " == 0.0" conditional.
+5.15 - fixed garbled text.
+5.16 - fixed typos.
+5.22 - updated isAMinor to return true is the age is < 18
+5.35 - updated to return attribute of "scaleFactor".
+</li>
+<li>12/15/2011 - Relaxed the line length to 180 characters from 100 characters; added the allowance of '/**' endline 
+comment style to the endline standard.</li>
+<li>6/20/2011 - updated 5.25 to clarify virtual destructor wording; removed all cxtf references; fixed grammer in 5.24.</li>
+<li>5/25/2011 - Updated inline justification to remove incorrect wording.</li>
+<li>5/24/2011 - Updated 5.21 to relax the requirement on the number of variables for constructors and initializers.</li>
+<li>5/4/2011 - Minor correction to example 5.22.</li>
+<li>3/30/2011 - Corrected the Trick friend macro reference; updated the filename reference in section 2.1.1; removed the
+bullet in 3.1.1 that prohibits identifiers using case to differentiate thus allowing the case "Valve valve" as a declaration;
+removed the reference to main functions in 3.12; clarified option 2 of 4.2.2; removed the exclusion of the function/method
+comments from the allowed total to align it with the RSM output;added a new requirement to cover inline functions.</li>
+<li>
+3/16/2011 - Updated requirement 5.31 to clarify that the requirement is to use limit checking without requiring a 
+specific implementation.
+</li>
+<li>3/3/2011 - do not use #pragma once</li>
+<li>2/17/2011 - added prefix "is" to reqt 12; removed reqt for local variable names; updated CXTF references to TS;
+removed doxygen examples and referenced wiki; removed section on init'ing objects to refer to wiki; removed Trick comment
+header examples and referred to Trick documentation;</li>
+<li>1/27/2011 - 5.3 deleted inaccurate rationale bullet; 5.1.4 added back the keywords that mysteriously disappeared;
+ updated 5.3.2 to include protected; 5.30 now titled division safety;</li>
+<li>1/26/2011 - Added the missing "keywords to avoid"; updated 4.11 to allow "pragma once".</li>
+<li>1/18/2011 - Updated wording to read "==" comparison for reqt 64; fixed <> symbols in 4.11.</li>
+<li>10/25/2010 - Fixed wording of requirement 44 to be comprehensible. </li>
+<li>10/5/2010 - Updated to include the final comments in the code striker topic: Coding Standards Followup for Toby. </li>
+<li>10/4/2010 - Updated 3/12 to say "prefix" instead of "suffix"; updated 3.1.4 example to say vMult instead of vDot; 
+added the word "shall" back to standard "82"; added C standard namespace;added new null pointer check info. </li>
+<li>
+7/15/2010 - Removed redundant standard for ifndef by deleting section 5.7 and adding the text to section 4.11 and renumbered
+the sections appropriately. No "shalls" were modified.
+</li>
+
+</ul>
+
+</HTML>
