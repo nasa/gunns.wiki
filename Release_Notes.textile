@@ -1,6 +1,6 @@
 h2. v19.3
 
-This release is planned for November 2021.
+Released on December 6 2021.
 
 Here is a summary of the changes in this release:
 
@@ -13,6 +13,10 @@ Here is a summary of the changes in this release:
 * A duty cycle model is added to the [[electrical user loads|GunnsElectUserLoad]].
 * A new and improved [[fluid separator link|GunnsFluidMultiSeparator]] that can separate multiple compounds, trace compounds, and allows for perfect separation.
 * A new conductor link that can [[convert fluid types|GunnsFluidTypeChangeConductor]] across it, for using different equation of state fluid properties for a compound in the same network.
+
+Issues closed in this release:
+
+#11, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35
 
 h2. v19.2
 
