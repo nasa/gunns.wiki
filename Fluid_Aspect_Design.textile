@@ -1,5 +1,7 @@
 h1. Fluid Aspect Design
 
+**NOTE:** To avoid errors in the GunnsDraw _netexport.py_ script, all fluid link class names should begin with 'GunnsFluid', 'GunnsGas', or 'GunnsLiquid'.
+
 [[Fluid_Capacitance]]
 [[Molar_Quantity_and_Flows]]
 [[State (Pressure/Mass) Error Explained|Fluid_State_Error]]
