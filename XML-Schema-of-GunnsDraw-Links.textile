@@ -14,6 +14,7 @@ Here is a description of all that stuff:
 * *object* - this is the outermost tag for a custom shape in draw.io, and for all GUNNS links.  All of the attributes of this element except for label and id are displayed in the pop-up tooltip box when you hover over the shape.
 ** *label* - this attribute holds the text that is displayed next to the shape, and we use that as the link's instance name in the exported code.
 ** *About* - this attribute indicates to the user what kind of link this is.
+** *Ports* - this provides hints to the user about the link's intended port connections.
 ** *c##* - these attributes hold the link configuration data values.  These correspond to the arguments in the link's ConfigData constructor, not including the _name_ and _nodes_ arguments.  When draw.io displays the pop-up tooltip box, it displays all these elements in alphabetical order.  We use these ## number fields to control the displayed order and to correctly the order the values are given to the link constructor in the exported code.
 ** *i##* - these attributes hold the link input data values.  These correspond to the arguments in the link's InputData constructor.
 ** *id* - this attribute is a drawing-unique identifier used by draw.io.  Every shape (object or mxCell) in a drawing must have a unique id, or draw.io won't render the drawing.  Whenever a new shape is placed on a drawing, draw.io gives it a unique value.  Shapes use these id fields to know which other shapes they have relationships with, like child/parent or connector lines, etc.
