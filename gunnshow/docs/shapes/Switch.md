@@ -69,10 +69,12 @@ input data, which are discussed below.</p>
         state to closed.  When false, the switch is initially open.</li>
         <li><b>posTripLimit</b> (default = 3.5 (amp), must be >= 0): This defines the positive
         current limit.  When actual current through the switch is greater than this limit, the over-current
-        logic will attempt to trip the switch open.</li>
+        logic will attempt to trip the switch open.  To prevent trips in this direction from occurring,
+        set this limit to a larger positive value than would ever occur, such as 1.0E15.</li>
         <li><b>negTripLimit</b> (default = -0.1 (amp), must be <= 0): This defines the negative
         current limit.  When actual current through the switch is less than this limit, the over-current
-        logic will attempt to trip the switch open.</li>
+        logic will attempt to trip the switch open.  To prevent trips in this direction from occurring,
+        set this limit to a larger negative value than would ever occur, such as -1.0E15.</li>
         </ul>
 
 
