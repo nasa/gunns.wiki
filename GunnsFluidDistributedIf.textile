@@ -36,6 +36,9 @@ h3. Configuration Data Parameters:
 * *useEnthalpy* (default = false):  This determines whether the pair transfers fluid energy as temperature or specific enthalpy.  Both links in the pair should use the same value here.  When these are false, the _mEnergy_ term in their interfacing data represents fluid temperature (in degrees Kelvin).  When these are true, the _mEnergy_ term is specific enthalpy, in (J/kg).  A mismatch in this value between the links is very bad -- make sure they are the same in both links!  When both sides of the interface are using this GunnsFluidDistributedIf link, using either True or False in this field has identical performance and there is no advantage to either (but both links in the pair must use the same value!)  However when interfacing to a non-GUNNS model, using Enthalpy (true) will be better for conserving energy, but using Temperature (false) will be better for matching temperature, if the other model doesn't have identical fluid properties as GUNNS.  Usually, Enthalpy will be the better choice.
 * *demandOption* (default = false):  This is an optional setting to trade stability for increased flow in the interface.  By default (false), the link favors stability, and may restrict flow across the interface more than you want.  If you need more flow, and can handle more risk of instability in the interface, set this flag true in both links of the pair.
 * *capacitorLink* (default = 0, must not equal 0):  This is the address of the [[GunnsFluidCapacitor]] or derived link connected to the same node as this link.  For example in the picture above, this value for _link_a_ would be: _&network- >vol0_.
+* *mFluidSizesOverride* (Input File only) (default = false):  By default (false), this link will size the fluid mixture arrays in its _mInData_ and _mOutData_ interface data objects to match the number of fluids in its network.  However, some external sim interfaces may require larger arrays.  For example, you might have 1 bulk fluid type and zero trace compounds in your network, but the HLA FOM might require 6 bulk fluids and 4 trace compounds.  In such a case, set this flag to true, and specify the sizes of the bulk and trace compound mixture arrays with the *mNumFluidOverride* and *mNumTcOverride* values, below.  You can set these individually in the input file, or you can set them by calling the _overrideInterfaceMixtureSizes_ function, described below.  When this override is active, the link will fill any extra slots in the interface arrays with zeros, for both incoming and outgoing data.
+* *mNumFluidOverride* (Input File only) (default = 0): Use this in conjunction with *mFluidSizesOverride* above to specify the size of the bulk fluid mixture array to be sent across the interface.
+* *mNumTcOverride* (Input File only) (default = 0): Use this in conjunction with *mFluidSizesOverride* above to specify the size of the trace compounds mixture array to be sent across the interface.
 
 h3. Input Data Parameters:
 
@@ -46,11 +49,29 @@ h3. Input Data Parameters:
 
 h3. Input File Setup:
 
+h4. Multiple Links Coordination:
+
 Whenever there are multiple of these links in the same network with a conductive path between them, they will interfere with each other unless you tell them about each other.  This interference can lead to instability and 'blow ups' in the interface.  To tell the link about other such links, call each link's addOtherIf function in the input file with the names of the other links.   For example, here we have a network with 2 of these links, A and B:
 
 ```# Input file: tell GunnsFluidDistributedIf links about each other:
 network.A.addOtherIf(network.B)
 network.B.addOtherIf(network.A)
+```
+
+h4. Override Interface Mixture Array Sizes:
+
+See *mFluidSizesOverride* above.  You can set those terms directly in the link's configuration data, or by calling the configuration data object's _overrideInterfaceMixtureSizes_ function.  As an example, we will show both ways to override a link named _A_ in a network named _network_ to use 6 bulk fluids and 4 trace compounds, in the Trick input file:
+
+Setting directly:
+```# Override GunnsFluidDistributedIf link's interface fluid mixture array sizes:
+network.netConfig.A.mFluidSizesOverride = True
+network.netConfig.A.mNumFluidOverride   = 6
+network.netConfig.A.mNumTcOverride      = 4
+```
+
+Calling the function:
+```# Override GunnsFluidDistributedIf link's interface fluid mixture array sizes:
+network.netConfig.A.overrideInterfaceMixtureSizes(6, 4)
 ```
 
 h2. Common Problems
