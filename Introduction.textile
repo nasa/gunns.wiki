@@ -162,7 +162,7 @@ GUNNS is only partially documented.  All of our documentation is here on this Wi
 
 The fluid aspect in particular has many simplifying assumptions and limitations, described [[here|Fluid_Aspect]].
 
-GUNNS is optimized for the "NASA Trick":https://github.com/nasa/trick simulation framework, and really benefits from also using the thread-safe sim bus and the Health & Status reporting system.  More on those dependencies [[here|dependencies#internal-dependencies]].
+GUNNS is optimized for the "NASA Trick":https://github.com/nasa/trick simulation framework, and really benefits from also using the thread-safe sim bus and the Health & Status reporting system.  Note that the thread-safe sim bus software is not included in GUNNS and isn't released.  This is a major limitations for external users that don't have an equivalent replacement for it.  More on those dependencies [[here|dependencies#internal-dependencies]].
 
 More on GUNNS Core dependencies [[here|Dependencies]].
 
