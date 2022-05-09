@@ -71,7 +71,9 @@ can. Port 0 is the negative terminal and Port 1 is the positive terminal.  This 
         <li><b>maxCapacity</b> (default = 0 (amp*hr), must be > 0): The total capacity of the
         battery when all cells are at 1.0 SOC.  The SOC will decrease as current is drawn through
         the battery, and when this value of (amp*hr) total charge has been drawn, the SOC will reach
-        0.</li>
+        0.  Often you will have the capacity for your battery given in W*hr or kW*hr. A good way to
+        convert this to amp*hr is to (first convert your kW*hr value to W*hr if needed) divide
+        the W*hr value by the product of <b>numCells</b> and the integral of the <b>mSocVocTable</b> curve.</li>
         <li><b>mSocVocTable</b> (default = 0 must not be 0): This is the address of an Data Table
         object in the drawing, described above.  The proper syntax for this is:
         <i>&network->(Data Table name)</i>.  For example, using the table illustrated above wouyd be:
