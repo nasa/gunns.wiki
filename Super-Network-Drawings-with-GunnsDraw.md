@@ -15,7 +15,7 @@ The general process is listed here, and each step is detailed below:
 There are two ways to make connections between the sub-networks in a super-network drawing.  Both methods follow the same general steps listed above, but the details are different:
 
 1. The **Super-Ports Method** (the old, original method), whereby you override individual link ports to connect to nodes in another sub-network.  The remainder of this wiki pages describes this method.
-2. The **Interfaces Method** (the new method), whereby you set up interface groups in each sub-network and then connect those together.  This method is described in another wiki page linked here.
+2. The **Interfaces Method** (the new method), whereby you set up interface groups in each sub-network and then connect those together.  [This method is described in another wiki page linked here.](Interfaces-Method-for-Super-Network-Drawings)
 
 Both of these methods have pros and cons.  The Super-Ports method creates super-drawings that are very large and complicated, and Draw.io begins to bog down and get sluggish as these drawings become too big.  The Interfaces method was developed to avoid that problem - it creates simpler, cleaner & faster drawings, at the cost of less visibility into the complete model.
 
