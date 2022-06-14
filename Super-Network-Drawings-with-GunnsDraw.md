@@ -12,6 +12,17 @@ The general process is listed here, and each step is detailed below:
 * Use _supexport.py_ to export the Trick input file.
 * Later, use _supexport.py_ and editing in Draw.io to modify and maintain the drawing.
 
+There are two ways to make connections between the sub-networks in a super-network drawing.  Both methods follow the same general steps listed above, but the details are different:
+
+1. The **Super-Ports Method** (the old, original method), whereby you override individual link ports to connect to nodes in another sub-network.  The remainder of this wiki pages describes this method.
+2. The **Interfaces Method** (the new method), whereby you set up interface groups in each sub-network and then connect those together.  This method is described in another wiki page linked here.
+
+Both of these methods have pros and cons.  The Super-Ports method creates super-drawings that are very large and complicated, and Draw.io begins to bog down and get sluggish as these drawings become too big.  The Interfaces method was developed to avoid that problem - it creates simpler, cleaner & faster drawings, at the cost of less visibility into the complete model.
+
+# Super-Ports Method
+
+Here follows a description of how to create and update super-drawings using the original Super-Ports method:
+
 ## Create a new Super-Network: supcreate.py
 
 The Python script _gunns/gunnsdraw/supcreate.py_ can be used to create a new super-network drawing.  **NOTE** that it requires the Python _Tkinter_ package -- [see here for more information](GunnsDraw-Dependencies).
