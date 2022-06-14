@@ -6,6 +6,6 @@ Whereas the [Super-Ports Method](Super-Network-Drawings-with-GunnsDraw#super-por
 
 A **Sub-Network Interface** is just a container of node shapes in your sub-network.  It defines a set of nodes that are paired with their counterparts in a Sub-Network Interface in another sub-network.  The nodes are paired by defining a **'Key'** attribute that matches between each set of nodes.
 
-To illustrate, the connections made between these two sub-networks, using the Interfaces Method and Super-Port Method are equivalent:
+To illustrate, the connections made between these two sub-networks, using the Interfaces Method and Super-Port Method, are equivalent.  In both methods, Port 1 of link_2 in SubNetwork_B is overridden to connect to Node 1 in SubNetwork_A:
 
 ![default](images/GunnsDraw_Wiki_Super_Methods.png)
