@@ -37,7 +37,24 @@ Some details about setting up these Sub-Network Interfaces:
     * It will give the Key a default value.
     * You will need to reopen the drawing and change the default Key values assigned by _netexport.py_ so that they will match the Keys in the connected Sub-Network Interfaces in other networks. 
     * Because this is more effort, it's better to add the Keys manually when you first create the Sub-Network Interfaces.
+  * The Key data should look something like below in the data edit window:
+
+![default](images/GunnsDraw_Wiki_Interfaces_Edit_Data.png)
 
 ## Sub-Network Interface Connections and Compatibility
 
-In the super-network drawing, 
+In the super-network drawing, you connect Sub-Network Interfaces together with the Sub-Network Interface Connection lines.  However, if the connected interfaces are not compatible, the _supexport.py_ script will abort with an error.  For interfaces to be compatible:
+
+* Each interface must have the same number of node shapes.
+* All nodes must have Key attributes.
+* The set of Key attributes must match, i.e. the set of Keys in one interface must match the set of Keys in the other interface.
+* For each Key value in the connected interfaces, there should be exactly 1 numbered node, and the rest must be Ground nodes.
+* You can connect more than 2 interfaces together, provided the above rules are met.
+
+This illustrates an example of 3 interfaces connected together.  We show the example Key values, but they would actually be attributes of the node shapes, as described above:
+
+![default](images/GunnsDraw_Wiki_Interfaces_Connection.png)
+
+## How connections work
+
+Every link port that connects to a Ground node in a Sub-Network Interface is overridden, in the super-network configuration Python file exported by _supexport.py_, to connect to the numbered node with the same Key value in the connected interface.  Refer to the first drawing above.  Since port 1 of link_2 in SubNetwork_B connects to an interface Ground node, it ends up connected to the numbered node (1) in the connected interface in SubNetwork_A.  The shared Key value of the interface nodes determines which interfaces nodes, and therefore the link ports connected to them, become connected.  A link port that connects to a numbered node in an interface is not actually moved - instead, the links that connect to the Ground interface nodes with the same key are moved to its numbered node.
