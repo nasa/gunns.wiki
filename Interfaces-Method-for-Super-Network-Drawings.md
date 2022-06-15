@@ -50,6 +50,7 @@ In the super-network drawing, you connect Sub-Network Interfaces together with t
 * The set of Key attributes must match, i.e. the set of Keys in one interface must match the set of Keys in the other interface.
 * For each Key value in the connected interfaces, there should be exactly 1 numbered node, and the rest must be Ground nodes.
 * You can connect more than 2 interfaces together, provided the above rules are met.
+* Whereas the node Keys must match between all connected interfaces, the interface container names do not have to match.
 
 This illustrates an example of 3 interfaces connected together.  We show the example Key values, but they would actually be attributes of the node shapes, as described above:
 
