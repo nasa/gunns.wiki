@@ -4,7 +4,7 @@
 
 ## Background
 
-This models an Internal Power Supply (IPS) for a device such as a controller or computer.  TODO more...
+This models an Internal Power Supply (IPS) for a device such as a controller or computer.  It chooses from a set of available power input feeds, determines whether there is sufficient voltage to power the device, outputs the powered-on state to an external model of the device, and puts the device's constant power load on the chosen input feed.  It has two different sets of logic to choose the input feed, and malfunction models to fail any or all of the power inputs.
 
 ## How To Use in GunnsDraw
 
@@ -16,7 +16,7 @@ These are limitations on the port connection to nodes that the link enforces in 
 
 * All ports must connect to different nodes, unless it is the network Ground node.
 
-The picture below illustrates an example setup and connections in the network.
+The picture below illustrates an example setup and connections in the network.  This is an example of a 2-port IPS.
 
 ![default_img](gunnshow/docs/shapes/GunnsElectIpsConnections.png)
 
@@ -45,7 +45,20 @@ The picture below illustrates an example setup and connections in the network.
 
 ## Common Problems:
 
-* Chattering between input ports: TODO
+**Chattering between input ports:** see the description of this problem in **numberOfVoltageSwitchesInASolution** above.  This can appear as some combination of the following signatures:
+
+* Excessive flipping of the chosen input port shown in the link's **mActivePowerSource** term
+* Voltages fluctuating across 2 or more of the link's power feed inputs
+* Excessive minor steps to converge the network, visible in the network solver's **mLastMinorStep** term
+* The network failing to converge due to the minor step limit being exceeded.  This will output repeated error messages to the Health & Status log, the network solvers **mConvergenceFailCount** term will be incrementing, and the electrical state of the network will appear to freeze in place and become unresponsive to changing inputs.
+
+There are several ways to avoid or alleviate this problem:
+
+* Set the **numberOfVoltageSwitchesInASolution** to a lower value (but no lower than 1), as described above.  This doesn't prevent the oscillation, but it can limit how many minor steps the oscillation spans over, and keep the network converging.
+* Reduce the power load applied to the selected input.  This is the sum of **powerConsumedOn**, **auxillaryOnePowerOn** and **auxillaryTwoPowerOn**.
+* Reduce the voltage sag on the selected input in response to the load.  The voltage sag is typically proportional to the resistance of the upstream circuit and voltage supply.
+* Use the backup power switching method (**backupPowerImplemented** = True).
+* While using the back power switching method, increase the voltage band between the setpoint below which the IPS will start looking for another input (**backUpVoltageThreshold**) and the minimum voltage in the other input to receive the selection (**backupVoltageMin**).
 
 ## References:
 
