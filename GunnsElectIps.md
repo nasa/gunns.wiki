@@ -1,5 +1,3 @@
-**NOTE THIS PAGE IS IN WORK**
-
 ![default_img](gunnshow/docs/shapes/GunnsElectIps.png)
 
 ## Background
