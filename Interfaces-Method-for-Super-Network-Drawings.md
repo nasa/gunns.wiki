@@ -4,12 +4,12 @@ This page describes the **Interfaces Method** for creating and maintaining super
 
 This is the process for using the Interfaces Method.  We'll detail these more below:
 
-* Add Sub-Network Interface objects to your sub-network drawings and configure them.
-* Define the Key attribute for every node shape in the Sub-Network Interfaces.
-* Save and _netexport.py_ the sub-network drawings.  This is a crucial step because the netexport.py script stores information about the interfaces in the drawing, for use by the _supcreate.py_ and _supexport.py_ scripts.
-* Create the super-network drawing using the _supcreate.py_ script, like normal.
-* In the super-network drawing, connect compatible Sub-Network Interfaces between sub-networks with the Sub-Network Interface Connection lines (from the GUNNS_Super.xml shape library).
-* Run the supexport.py script, like normal.
+1. Add Sub-Network Interface objects (from the GUNNS_Super.xml shape library) to your sub-network drawings and configure them.
+2. Define the Key attribute for every node shape in the Sub-Network Interfaces.
+3. Save and _netexport.py_ the sub-network drawings.  This is a crucial step because the netexport.py script generates and stores information about the interfaces in the drawing, for use by the _supcreate.py_ and _supexport.py_ scripts.
+4. Create the super-network drawing using the _supcreate.py_ script, like normal.
+5. In the super-network drawing, connect compatible Sub-Network Interfaces between sub-networks with the Sub-Network Interface Connection lines (from the GUNNS_Super.xml shape library).
+6. Run the supexport.py script, like normal.
 
 ## Configure interfaces in your sub-networks
 
@@ -43,7 +43,7 @@ Some details about setting up these Sub-Network Interfaces:
 
 ## Sub-Network Interface Connections and Compatibility
 
-In the super-network drawing, you connect Sub-Network Interfaces together with the Sub-Network Interface Connection lines.  However, if the connected interfaces are not compatible, the _supexport.py_ script will abort with an error.  For interfaces to be compatible:
+In the super-network drawing, you connect Sub-Network Interfaces together with the Sub-Network Interface Connection lines.  However, if the connected interfaces are not compatible, the _supexport.py_ script will abort with an error.  For connected interfaces to be compatible:
 
 * Each interface must have the same number of node shapes.
 * All nodes must have Key attributes.
@@ -51,6 +51,7 @@ In the super-network drawing, you connect Sub-Network Interfaces together with t
 * For each Key value in the connected interfaces, there should be exactly 1 numbered node, and the rest must be Ground nodes.
 * You can connect more than 2 interfaces together, provided the above rules are met.
 * Whereas the node Keys must match between all connected interfaces, the interface container names do not have to match.
+* Note that you cannot use both Super-Port connections and Sub-Network Interface connections in the same super-network drawing.  This would be  trying to use both the Super-Ports Method and Interface Method, which would defeat the purpose of using the Interface Method.  The _supexport.py_ script will error out if you try to use both in the same super-network drawing.
 
 This illustrates an example of 3 interfaces connected together.  We show the example Key values, but they would actually be attributes of the node shapes, as described above:
 
@@ -59,3 +60,9 @@ This illustrates an example of 3 interfaces connected together.  We show the exa
 ## How connections work
 
 Every link port that connects to a Ground node in a Sub-Network Interface is overridden, in the super-network configuration Python file exported by _supexport.py_, to connect to the numbered node with the same Key value in the connected interface.  Refer to the first drawing above.  Since port 1 of link_2 in SubNetwork_B connects to an interface Ground node, it ends up connected to the numbered node (1) in the connected interface in SubNetwork_A.  The shared Key value of the interface nodes determines which interfaces nodes, and therefore the link ports connected to them, become connected.  A link port that connects to a numbered node in an interface is not actually moved - instead, the links that connect to the Ground interface nodes with the same key are moved to its numbered node.
+
+## Modify & Export a Super-Network: supexport.py
+
+You run _supexport.py_ just the same way as you do with the [Super-Ports Method (see here for a review).](Super-Network-Drawings-with-GunnsDraw#modify--export-a-super-network-supexportpy)
+
+The -u PROJECT_PATH option works with the Interfaces Method, however you must remember to always _netexport.py_ your sub-network drawing changes before you run supexport.py to update the super-network drawing.
