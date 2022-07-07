@@ -3,14 +3,16 @@ This describes how we make GUNNS compatible with Trick's checkpoint/restart capa
 * The checkpointed-ness of a variable is controlled with the _trick_chkpnt_io()_ field in the Trick comment in the variable declaration.  For example:
 
 ```
-double mVelocity; /**< (m/s) trick_chpnt_io(**) This is not checkpointed, by overriding the I/O setting.  This is how we usually NOT checkpoint. */
+double mVelocity; /**< (m/s) trick_chpnt_io(**) This is not checkpointed, by overriding the I/O setting.
+                                                This is how we usually NOT checkpoint. */
 ```
 
 * The _trick_chkpnt_io()_ field is optional, and should be put after the units field and before the comment field, when used.
 * If the _trick_chkpnt_io()_ field is not specified, then the checkpointed-ness of a variable matches the Trick I/O field.  For example:
 
 ```
-double mPosition; /**<      (m)   This is checkpointed, because of the I/O setting.  This is how we usually checkpoint. */
+double mPosition; /**<      (m)   This is checkpointed, because of the I/O setting.
+                                  This is how we usually checkpoint. */
 double mVelocity; /**< (**) (m/s) This is not checkpointed, because of the I/O setting. */
 ```
 
