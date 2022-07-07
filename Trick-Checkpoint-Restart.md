@@ -38,6 +38,9 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed by overr
     * This generally includes any output of a numerical integration, when the output is an input to next pass integral
     * Counters: (elapsedTime += dt; FrameCounter++) are also numerical integrations
 
+* Sim Bus is NOT checkpointed
+  * Therefore you should checkpoint your inputs intended from Sim Bus
+
 * Goal of checkpoint/restart is _**repeatability**_:
   * TBD show the A-C-B-C trajectory chart
 
