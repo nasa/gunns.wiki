@@ -58,3 +58,10 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
 
 ![Checkpoint_Repeatability](https://user-images.githubusercontent.com/47796628/177811668-1fd35af4-dea9-49f6-a8b8-6010cace7eb3.png)
 
+* More reading about the TMM and checkpointing from Trick:
+  * Ignore the stuff about the DMTCP checkpointing, as that stuff is obsolete and we don't use it.  We only use the ASCII checkpointing.
+  * trick/share/doc/trick/advanced/Trick_Memory_Manager_Overview.ppt
+  * trick/share/doc/trick/advanced/Trick_Checkpointing.pptx
+
+* TBD go into more detail about the checkpoint file itself, give examples of what stuff looks like in the file, etc.
+
