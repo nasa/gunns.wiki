@@ -48,6 +48,7 @@ _This is for 'GunnSmiths' or those who need to develop or extend GUNNS code.  Mo
 * [[File structure of the GUNNS repositories|File_Structure]]
 * [[Coding & Design Standards|Coding-and-Design-Standards]]
 * [[Run-Time Architecture & Class Diagrams|Run-Time_Architecture]]
+* [[Coding for Trick Checkpoint/Restart|Trick Checkpoint/Restart]]
 * Run-Time Sequence & Sequence Diagrams (TBD)
 * Using Links vs. Spotters (TBD)
 * The Link Interface (TBD)
