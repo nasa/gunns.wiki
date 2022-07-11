@@ -47,6 +47,14 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
 * Sim Bus is **NOT** checkpointed
   * Therefore you should checkpoint your intended inputs from Sim Bus
 
+* **Restart Jobs**: All GUNNS networks have a restart function that should be called from a Trick restart job, if restart is needed.
+  * The restart function clears model variables that are not checkpointed but have values left over from the prior run, and some re-initialization of internal terms from the checkpointed values.
+  * The restart job looks like this in the Trick Sim Object:
+
+```
+    ("restart") network.restart(); 
+```
+
 * Goal of checkpoint/restart is _**repeatability**_.  I call this the _A-B-C-B-C_ test:
   * Run from time A to time B, cut a checkpoint at B, then continue on, recording the trajectory to time C
   * Restart back to the checkpoint at B, and run to C again.
