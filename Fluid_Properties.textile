@@ -16,6 +16,7 @@ This table shows the fluid types that are modeled in GUNNS, and their pressure &
 |GUNNS_HCL         |Hydrogen Chloride    |Gas     |100         |2000        |1e-64         |1e6           |1       |
 |GUNNS_HCN         |Hydrogen Cyanide     |Gas     |100         |2000        |1e-64         |1e6           |1       |
 |GUNNS_HE          |Monatomic Helium     |Gas     |2.1768      |1500        |1e-64         |1e6           |1       |
+|GUNNS_HE_REAL_GAS |Monatomic Helium     |Gas     |2.1768      |1000        |0             |60000         |2       |
 |GUNNS_XE_REAL_GAS |Monatomic Xenon      |Gas     |170         |750         |0             |34473         |2       |
 |GUNNS_N2_REAL_GAS |Diatomic Nitrogen    |Gas     |160         |750         |0             |59090.9       |2, 5    |
 |GUNNS_O2_REAL_GAS |Diatomic Oxygen      |Gas     |160         |750         |0             |59090.9       |2, 5    |
