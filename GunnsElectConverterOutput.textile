@@ -55,7 +55,7 @@ h3. Input Data Parameters:
 h2. Common Problems
 
 *No output current*.  There are many ways this link pairing can shut off and fail to transfer power.  Check all of these if you get no flow:
-* Check all trips (2 per side).  Both links have a _mResetTrips_ flag you can set to manually reset them.
+* Check all trips.  Both links have a _mResetTrips_ flag you can set to manually reset them.
 * Check the _mEnabled_ flag (1 per side).  Both sides must be enabled.
 * Check that the input side is not overloaded.  If the input side network can't supply the power demanded by the output side, it will output zero volts to the output side, which shuts the output side down.  This is shown by the _mOverloadedState_ flag in the input side link.
 * Check that the output side isn't reverse biased in voltage source modes.  In VOLTAGE and TRANSFORMER modes, if the output voltage is higher than the link is trying to control, it shuts off because this would result in backwards current, which isn't allowed.  This state can be seen by the output link's _mReverseBiasState_ flag.
