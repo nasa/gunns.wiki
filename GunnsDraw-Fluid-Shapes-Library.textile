@@ -4,8 +4,8 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Fl
 |[[Fluid Node Frame|GunnsDraw-Fluid-Node-Frame]] |=. *TBD* |
 |[[Fluid Config|Fluid_Aspect_Course_4_2_1]] |=. *TBD* |
 |[[Fluid State|Fluid_Aspect_Course_4_2_2]] |=. *TBD* |
-|Trace Compounds Config |=. *TBD* |
-|Trace Compounds State |=. *TBD* |
+|[[Trace Compounds Config|Trace_Compounds#the-trace-compounds-config]] |=. *TBD* |
+|[[Trace Compounds State|Trace_Compounds#trace-compounds-states]] |=. *TBD* |
 |Reactor Reactions |=. *TBD* |
 |Reactor Compounds |=. *TBD* |
 |[[GunnsFluidConductor]] |=. !gunnshow/docs/shapes/GunnsFluidConductor.png! |
