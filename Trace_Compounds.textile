@@ -63,7 +63,7 @@ TC's aren't a fluid themselves and have no fluid properties other than described
 
 h3. Custom Types
 
-You can also add custom Trace Compounds to your network, described in detail below.  This is handy when a compound you need isn't in the above list.
+You can also add custom Trace Compounds to your network, [[described in detail below|Trace_Compounds#add-compounds-to-a-trace-compounds-config]].  This is handy when a compound you need isn't in the above list.
 
 h2. Present & Future Capabilities
 
