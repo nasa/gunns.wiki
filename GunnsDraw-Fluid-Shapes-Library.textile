@@ -1,7 +1,7 @@
 These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Fluid.xml** shape library.  These are listed by the order they appear in the shape library in Draw.io:
 
-|Fluid Node |=. *TBD* |
-|Fluid Node Frame |=. *TBD* |
+|[[Fluid Node|GunnsDraw-Fluid-Node]] |=. *TBD* |
+|[[Fluid Node Frame|GunnsDraw-Fluid-Node-Frame]] |=. *TBD* |
 |Fluid Config |=. *TBD* |
 |Fluid State |=. *TBD* |
 |Trace Compounds Config |=. *TBD* |
