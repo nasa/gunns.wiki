@@ -1,10 +1,8 @@
-{{>toc}}
-
 h1. Trace Compounds
 
 h2. Overview
 
-Trace Compounds (TC) is a major new capability added in v14.4.  It provides an efficient way to model the concentration & transport of trace amounts of many different chemical compounds in and around a fluid network, without having to model all of their fluid properties like we do with the bulk fluids.  This saves a lot of computer memory and processing time.  Reasons to model TC's are:
+Trace Compounds (TC) provides an efficient way to model the concentration & transport of trace amounts of many different chemical compounds in and around a fluid network, without having to model all of their fluid properties like we do with the bulk fluids.  This saves a lot of computer memory and processing time.  Reasons to model TC's are:
 
 * Many TC's in a spacecraft environment are toxic to crew members, so their concentrations must be actively controlled by scrubbing equipment.  They are introduced by off-gassing from equipment and human metabolics, or various equipment failures.
 * TC's represent impurities in a bulk fluid that can adversely affect various spacecraft systems.  For instance, too much water present in an ammonia coolant loop can freeze and build up a line blockage.  Too much helium in a fuel cell's oxygen supply can degrade its performance, and so on.
@@ -17,7 +15,7 @@ The detrimental effects of TC's usually occur before they reach high enough conc
 
 h2. TC Types
 
-Any of the chemical compounds in the ChemicalCompound class can be used as a TC in a fluid network.  The list can be seen in the GUNNS repo at: _ms-utils/properties/ChemicalCompound.hh_.  The present list as of v17.0 is shown below, and we'll probably be adding more to it in the future:
+Any of the chemical compounds in the ChemicalCompound class can be used as a TC in a fluid network.  The list can be seen in the GUNNS repo at: _ms-utils/properties/ChemicalCompound.hh_.  The present list as of v19.3 is shown below, and we may add more in the future:
 
 <pre><code class="cpp">
         ////////////////////////////////////////////////////////////////////////////////////////////
@@ -65,11 +63,11 @@ TC's aren't a fluid themselves and have no fluid properties other than described
 
 h3. Custom Types
 
-Beginning with v17.0, you can also add custom Trace Compounds to your network.  This is handy when a compound you need isn't in the above list.
+You can also add custom Trace Compounds to your network, described in detail below.  This is handy when a compound you need isn't in the above list.
 
 h2. Present & Future Capabilities
 
-The Trace Compounds capability in v19.0 includes:
+The Trace Compounds capability in v19.3 includes:
 
 * Specify which TC's are in a network and their initial concentrations in nodes via GunnsDraw (same as fluid constituents)
 * Initial conditions override via input file (same as initial fluid states)
@@ -101,10 +99,9 @@ Just like the normal fluid constituents, the set of TC types in the network is d
 
 <div align=center>!images/Gunns_Wiki_Trace_Compounds_Config.PNG!</div>
 
-Setting this up is very similar to adding the Fluid Config object.  In the Trace Compounds Config Wizard, which will pop up when you drop the Trace Config shape onto the drawing:
+Setting this up is very similar to adding the Fluid Config object.  After you place the Trace Compounds Config object into the network:
 
-* You can set the object name, but we recommend leaving it as the default "netTcConfig".
-* Leave the *isExternal* shape data field as 0 (presently External is not supported yet).
+* You can change the object name, but we recommend leaving it as the default "netTcConfig".
 * Edit the data rows to list the compounds types you want to be in this network.
 ** The available compounds you can use are defined in _gunns/ms-utils/properties/ChemicalCompound.hh_, in the _Type_ enumeration of the _ChemicalCompound_ class.  See [[Trace_Compounds#tc-types]] above.
 ** The picture above shows an example of adding 3 trace compounds to the configuration.
@@ -118,10 +115,11 @@ Once you've specified the network's internal Trace Compounds Config, you'll need
 
 <div align=center>!images/Gunns_Wiki_Trace_Compounds_State.PNG!</div>
 
-In the Trace Compounds State Wizard pop-up that appears when you drop a new Trace State shape on the drawing:
+After you place a Trace Compounds State into the network:
 
 * Name this state object.  Each state object must have a unique name among all the objects in the network.
-* Edit the COMPOUND_# data rows to match the same list of compounds from the Trace Compounds Config object, and in the same order.
+* The left-most column are labels, and the right column is values.
+* Edit the COMPOUND_# labels to match the same list of compounds from the Trace Compounds Config object, and in the same order.
 
 Now once the Trace Compounds State object has been created, you need to set its Shape Data:
 
