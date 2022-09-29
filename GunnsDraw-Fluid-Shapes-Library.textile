@@ -2,8 +2,8 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Fl
 
 |[[Fluid Node|GunnsDraw-Fluid-Node]] |=. *TBD* |
 |[[Fluid Node Frame|GunnsDraw-Fluid-Node-Frame]] |=. *TBD* |
-|Fluid Config |=. *TBD* |
-|Fluid State |=. *TBD* |
+|[[Fluid Config|Fluid_Aspect_Course_4_2_1]] |=. *TBD* |
+|[[Fluid State|Fluid_Aspect_Course_4_2_2]] |=. *TBD* |
 |Trace Compounds Config |=. *TBD* |
 |Trace Compounds State |=. *TBD* |
 |Reactor Reactions |=. *TBD* |
