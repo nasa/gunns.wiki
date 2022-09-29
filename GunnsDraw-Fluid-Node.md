@@ -16,7 +16,7 @@ None.
 
 ### Input Data Parameters:
 
-* **initialFluidState** (default = 0, must not be 0): This is the name of the [[Fluid State|GunnsDraw-Fluid-State]] object that defines the initial fluid state in the node.  This initial value can be overridden by capacitive links attached to the node.  This initial value is still required to be entered (not 0), even if it will be overridden by an attached capacitive link.
+* **initialFluidState** (default = 0, must not be 0): This is the name of the [[Fluid State|Fluid_Aspect_Course_4_2_2]] object that defines the initial fluid state in the node.  This initial value can be overridden by capacitive links attached to the node.  This initial value is still required to be entered (not 0), even if it will be overridden by an attached capacitive link.
 
 ## Common Problems
 
