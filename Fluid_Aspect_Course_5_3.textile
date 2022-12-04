@@ -64,6 +64,22 @@ During run-time, we can use the node mapping controls in the spare potential lin
 
 We give the potential links a large conductance so that they act like ideal pressure sources, and we set the _mSourcePressure_ terms to the total pressures we want.  Then we adjust G1's conductance until it flows the desired rate.
 
+h2. Auto-tune feature
+
+GunnsFluidConductor links and derived types (GunnsFluidValve, GunnsFluidHeatExchanger, etc.) contain an 'auto-tune' feature that makes it easy to tune the conductance of an individual link when its bounding pressures are constrained.
+
+# First, constrain the link's port node pressures, as described above.
+# For valves, constrain the valve position to the desired value (full open, etc.) for which you wish to tune.  For externally-actuated valves (GunnsFluidValve), constrain its _mPosition_ term to the desired value.  For self-actuating valves (GunnsFluidCheckValve, etc.) use the valve's 'fail-to' malfunction to freeze its position to the desired value.
+# Set one of these desired flow rate terms in the link to the rate value you want to tune to:
+## _mTuneMassFlow_ (The desired fluid mass flow rate in kg/s - use _mTuneMode_ = MASS in Step 4 below)
+## _mTuneVolFlow_ (The desired fluid volumetric flow rate in m3/s - use _mTuneMode_ = TRUE_VOL or STD_VOL in Step 4 below)
+# Set the link's _mTuneMode_ value to one of these enumeration values:
+## GunnsFluidUtils::MASS (mass flow rate)
+## GunnsFluidUtils::TRUE_VOL (true volumetric flow rate)
+## GunnsFluidUtils::STD_VOL (standard volumetric flow rate)
+# The link's _mMaxConductivity_ value is automatically updated and you should see the desired mass flow rate in _mFlowRate_ or volumetric flow rate in _mVolFlowRate_.
+# Update the link's max conductivity configuration data in your source drawing or input file with the new conductance value.
+
 h2. Expand branches back out
 
 We've tuned G1's conductance in the system to get the equivalent conductance _Geq_.  Once G1 is behaving correctly in the system, we can move it back to Node 1, and change all 3 link's conductances to _G1 = G2 = G3 = Geq * sqrt(3)_, since we're going from 1 to 3 series links.
