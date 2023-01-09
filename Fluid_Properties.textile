@@ -36,6 +36,7 @@ This table shows the fluid types that are modeled in GUNNS, and their pressure &
 |GUNNS_WATER_PVT   |Water                |Liquid  |273.16      |373.5065    |1e-10         |1075.427      |9       |
 |GUNNS_NTO         |Nitrogen Tetroxide   |Liquid  |261.95      |431.35      |1e-64         |1e6           |10      |
 |GUNNS_MMH         |Monomethyl Hydrazine |Liquid  |220.0       |585.0       |1e-64         |1e6           |11      |
+|GUNNS_HYDRAZINE   |Hydrazine            |Liquid  |274.68      |387.4       |1e-64         |1e6           |11      |
 
 Notes:
 
