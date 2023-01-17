@@ -54,6 +54,7 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Fl
 |[[GunnsFluidAdsorber]] |=. !gunnshow/docs/shapes/GunnsFluidAdsorber.png! |
 |[[GunnsFluidHotAdsorber]] |=. !gunnshow/docs/shapes/GunnsFluidHotAdsorber.png! |
 |[[GunnsFluidMultiAdsorber]] |=. !gunnshow/docs/shapes/GunnsFluidMultiAdsorber.png! |
+|[[GunnsFluidSorptionBed]] |=. !gunnshow/docs/shapes/GunnsFluidSorptionBed.png! |
 |[[GunnsFluidMetabolic]] |=. !gunnshow/docs/shapes/GunnsFluidMetabolic.png! |
 |[[GunnsFluidMetabolic2]] |=. !gunnshow/docs/shapes/GunnsFluidMetabolic2.png! |
 |[[GunnsFluidEqConductor]] |=. !gunnshow/docs/shapes/GunnsFluidEqConductor.png! |
