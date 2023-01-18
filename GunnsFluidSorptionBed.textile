@@ -6,13 +6,17 @@ This models the adsorption and desorption of fluids in a multiple-segmented sorp
 
 Each bed contains a sorbant, which is a material that can adsorb/desorb chemical compounds (sorbates) from/to the fluid flowing through it.  Typical uses are adsorbing H2O out of air (like a silica gel desiccant pack) and adsorbing CO2 out of the air (air purification).  We model the amount of each sorbate that a sorbant can adsorb as an isotherm equation of the equlibrium loading of sorbate in the sorbant as a function temperature.  In general, sorbants are able to adsorb more sorbate when they are colder, and less sorbate when they are warmer.  We also model the heat created or absorbed by the sorption, allowing for integration with a thermal aspect for more realism.  Typically, adsorption from the fluid is exothermic and tends to heat the sorbant up, making it less effective at adsorbing, so the bed has to be actively kept cool by refrigeration.  The opposite happens for desorption - to reset the sorbant beds by removing the adsorbed gasses, they have to be heated up and kept at a high temperature until all the adsorbed gas can desorb back into the fluid.  
 
-This link also models some interaction effects between the different sorbates in a sorbant:
+The sorbates can be either bulk fluid constituents (as defined by the network's Fluid Config object), or Trace Compounds, or both.  Sorbates used by the sorbants are also optional.  For example, a sorbant that interacts with H2O and CO2 sorbates will interact with whichever of those are present in the network.
+
+Besides basic sorption, this link also models some interaction effects between the different sorbates in a sorbant:
 
 * Blocking compounds: whereby the adsorption of one sorbate causes the sorbant to be less effective at adsorbing another sorbate.  For example, sorbants that are typically used to remove CO2 from air, like zeolites, also adsorb H2O and lose their ability to adsorb CO2 the more H2O they have adsorbed, requiring the use of an H2O desiccant further upstream, or in an upstream segment.
 * The opposite of blocking compounds, which is co-adsorption, whereby the adsorption of one sorbate is enhanced by the adsorption of another sorbate.
 * Offgassing compounds, whereby the adsorption of a sorbate causes the sorbant to slowly break down, releasing other compounds back into the fluid.  Some CO2 adsorbing sorbants, for instance, slowly break down and release NH3 into the air.
 
 h2. How To Use In GunnsDraw
+
+TBD: show an aspect drawing of an example swing-bed configuration, with thermal aspects
 
 This link is connected to nodes similar to [[GunnsFluidConductor]].  This link actually inherits [[GunnsFluidConductor]], and adds the bed segments and sorption interactions with the fluid passing through the conductor.
 
@@ -98,4 +102,28 @@ HTC    = 200.0
 mySimObject.myNetwork.netConfig.sorptionBed.addSegment(CustomSilicaGel40, volume, HTC)
 ```
 
-**THIS PAGE IS SITLL IN WORK**
+h2. Common Problems
+
+* TBD.
+
+h2. References
+
+This link implements a simplified version of the model presented in these documents:
+
+* "Full System Modeling and Validation of the Carbon Dioxide Removal Assembly", Robert Coker, et. al., 44th ICES, July 2014.
+* "A 1-D Model of the 4 Bed Molecular Sieve of the Carbon Dioxide Removal Assembly", Robert Coker, et. al.
+
+h2. Limitations
+
+Limitations & simplifications of this link relative to the reference model:
+
+* We don't model the axial dispersion of sorbed sorbate along a bed segment.  However, downstream segments can re-adsorb the desorbed sorbate from upstream segments. 
+* Many other higher-order terms in the reference model PDE's are omitted.
+* We simplify the pressure drop between segments as a linear interpolation of the port pressures, weighted by segment volume.
+* Wall heat transfer via convection is modeled with a constant heat transfer coefficient.
+
+h4. Trace Compounds Mass Conservation:
+
+The sorbates that the link sorbants interact with, and the offgassing compounds that it releases into the fluid stream, can be Trace Compounds.  However, the release of Trace Compounds by themselves cannot create flow downstream.  Unless there is already a bulk fluid flow present (either as flow through the link from upstream, or as bulk fluid sorbates desorbed by the bed), then the Trace Compounds that are removed from the bed segments don't flow to a downstream node, and that mass is lost, and un-conserved.
+
+We may be able to upgrade the link to handle these cases properly and conserve the TC mass, using a similar fake flow trick as in the [[GunnsFluidSourceBoundary]].  Until then, a workaround is to create a tiny bulk fluid leak flow through the link - large enough to add the desorbed TC's to, but small enough to not be missed by the larger network.  You can use a [[GunnsFluidSelectiveMembrane]] to leak a single fluid compound that is inert with respect to this sorption bed (in an air model, N2 would usually be best) into the upstream node.
