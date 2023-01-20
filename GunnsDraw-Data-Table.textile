@@ -2,7 +2,7 @@
 
 h2. Background
 
-This is a custom Draw.io table that sets up a general data table for use by other object in a GUNNS network.  A common use for this is for the SOC/Voc table needed by a [[GunnsElectBattery]].
+This is a custom Draw.io table that sets up a general data table for use by other object in a GUNNS network.  Common uses for this are for the SOC/Voc table needed by a [[GunnsElectBattery]] and the efficiency table option for a [[GunnsElectConverterInput]].
 
 You can give each table a unique name, column titles and set of data values.
 
