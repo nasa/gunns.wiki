@@ -78,6 +78,26 @@ Consider the following very simple case of a capacitance = 1 discharging to grou
 
 p=. !images/Capacitor_Discretization_Case.PNG!
 
+This equation for this system is derived as follows.  Combine the equations for a [[conductor|Conductance]] and capacitor above on the node, and by KCL the sum of the currents on the node is zero.  The sign on the conductance term is because current is leaving the node through the conductor:
+
+I = -V &middot; G = C &middot; dV/dt = 0
+dV/dt = ( V ~t~ - V ~t-1~ )/dt
+-V ~t~ &middot; G = C &middot; (V ~t~ - V ~t-1~ )/dt
+-V ~t~ &middot; G = C &middot; V ~t~ /dt - C &middot; V ~t-1~ /dt
+C &middot; V ~t~ /dt + G &middot; V ~t~ = C &middot; V ~t-1~ /dt
+(C/dt + G) &middot; V ~t~ = V ~t-1~ &middot; C/dt
+
+This fits the form of our system of equations:
+A &middot; x = b, where A = C/dt + G, x = V ~t~, b = V ~t-1~ &middot; C/dt
+
+We can also write this as a differential equation:
+
+V' = (-G/C) &middot; V,
+
+which has the exact solution:
+
+V(t) = V(t=0) &middot; e ^-t &middot; G/C^
+
 We can run the same network at differing time steps, and compare the resulting node 0 potentials over time:
 
 p=. !images/Capacitor_Discretization_Error.PNG!
