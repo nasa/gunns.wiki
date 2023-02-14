@@ -7,6 +7,7 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_El
 |[[GunnsElectRealDiode]] |=. !gunnshow/docs/shapes/GunnsElectRealDiode.png! |
 |[[SwitchElect]] |=. !gunnshow/docs/shapes/SwitchElect.png! |
 |[[GunnsElectUserLoadSwitch]] |=. !gunnshow/docs/shapes/GunnsElectUserLoadSwitch.png! |
+|[[GunnsElectUserLoadSwitch2]] |=. !gunnshow/docs/shapes/GunnsElectUserLoadSwitch2.png! |
 |[[GunnsElectSelector]] |=. !gunnshow/docs/shapes/GunnsElectSelector.png! |
 |[[ConverterElect]] |=. !gunnshow/docs/shapes/ConverterElect.png! |
 |[[GunnsElectricalResistor]] |=. !gunnshow/docs/shapes/GunnsElectricalResistor.png! |
