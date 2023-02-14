@@ -33,7 +33,7 @@ Note that this contains the most commonly used, but not all, of the sensor's con
 * *mInputVoltageSensorMinRange* (default = 0 (V)): This is the low end of the internal input voltage sensor's range.
 * *mInputVoltageSensorMaxRange* (default = 0 (amp), must > *mInputVoltageSensorMinRange*): This is the high end of the internal input voltage sensor's range.
 * *mOutputVoltageSensorMinRange* (default = 0 (V)): This is the low end of the internal output voltage sensor's range.
-* *mOutputVoltageSensorMaxRange* (default = 0 (amp), must > *mInputVoltageSensorMinRange*): This is the high end of the internal output voltage sensor's range.
+* *mOutputVoltageSensorMaxRange* (default = 0 (amp), must > *mOutputVoltageSensorMinRange*): This is the high end of the internal output voltage sensor's range.
 
 h3. Input Data Parameters:
 
