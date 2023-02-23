@@ -73,8 +73,6 @@ CustomSilicaGel40 = mySimObject.myNetwork.netConfig.sorptionBed.addCustomSorbant
 
 # Add the H2O sorbate to the new sorbant:
 compound          =  trick.ChemicalCompound.H2O
-blockingCompounds =  0        # ...not supported from input file yet
-offgasCompounds   =  0        # ...not supported from input file yet
 tothA0            =  1.767e+2 # Toth isotherm A0 term
 tothB0            =  2.787e-5 # Toth isotherm B0 term
 tothE             =  1.093e+3 # Toth isotherm E term
@@ -82,10 +80,9 @@ tothT0            = -1.190e-3 # Toth isotherm T0 term
 tothC0            =  2.213e+1 # Toth isotherm C0 term
 dH                = -50.2     # delta-enthalpy term (heat of sorption)
 Km                =  0.00125  # time constant term
-CustomSilicaGel40.addSorbate(compound, blockingCompounds, offgasCompounds, tothA0, tothB0, tothE, tothT0, tothC0, dH, Km);
+CustomSilicaGel40.addSorbate(compound, 0, 0, tothA0, tothB0, tothE, tothT0, tothC0, dH, Km);
 
-# Add the CO2 sorbate to the new sorbant.  Note the SorbantProperties class still needs to be
-# modified to allow us to add blocking and offgassing compounds from the input file:
+# Add the CO2 sorbate to the new sorbant, including H2O as a blocking compound:
 compound          =  trick.ChemicalCompound.CO2
 blockingCompounds =  0        # ...not supported from input file yet
 offgasCompounds   =  0        # ...not supported from input file yet
@@ -96,13 +93,40 @@ tothT0            = -3.053e-1 # Toth isotherm T0 term
 tothC0            =  2.386e+2 # Toth isotherm C0 term
 dH                = -40.0     # delta-enthalpy term (heat of sorption)
 Km                =  0.011375 # time constant term
-CustomSilicaGel40.addSorbate(compound, blockingCompounds, offgasCompounds, tothA0, tothB0, tothE, tothT0, tothC0, dH, Km);
+sorbateCo2        = CustomSilicaGel40.addSorbate(compound, 0, 0, tothA0, tothB0, tothE, tothT0, tothC0, dH, Km);
+sorbateCo2.addBlockingCompound(trick.ChemicalCompound.H2O, 1.0) // positive values block
 
 # Now add a segment with the custom sorbant to the link:
 volume = 0.001
 HTC    = 200.0
 mySimObject.myNetwork.netConfig.sorptionBed.addSegment(CustomSilicaGel40, volume, HTC)
 ```
+
+h4. Adding Interaction Compounds:
+
+h5. Blocking Compounds:
+
+In the example above, we added H2O as a blocking compound to the CO2 sorbate in the custom sorbant.  This causes the adsorption of CO2 to be blocked in proportion to how much H2O the sorbant has adsorbed.  The amount of blocking is set by the interaction value (1.0 in the example above).  For an interaction value of 0, the blocking compound has no effect.  For an interaction value of 1, the blocking compound completely blocks all adsorption of the sorbate when the loading of the blocking compound is at or above 100% of its equilibrium loading in the sorbant.  Values between 0-1, and also > 1 scale this affect proportionately.  A value of 0.5 causes the CO2 adsorption to be blocked by 50% when the H2O loading is 100% of its equilibrium.  A value of 2.0 causes CO2 adsorption to be completely blocked when the H2O loading is at 50% of its equilibrium, and so on.
+
+h5. Co-adsorption Compounds:
+
+A co-adsorption compound has the opposite affect as a blocking compound.  Whereas adsorption of the sorbate is blocked in proportion to how much a _blocking_ compound is _present_, it is also blocked in proportion to how much a _co-adsorption_ compound is _not present_.  It is added to the sorbant in the same way as a blocking compound, by calling the sorbate's _addBlockingCompound_ method, except a _negative_ interaction value scales the amount of co-adsorption.  For this example:
+
+```
+sorbateCo2.addBlockingCompound(trick.ChemicalCompound.H2O, -1.0) // negative values co-adsorb
+```
+
+...since the interaction value is -1, the adsorption of CO2 will be completely blocked if _no_ H2O is adsorbed, and will be completely unblocked if the H2O loading is at or greater than its equilibrium loading.
+
+h5. Offgas Compounds:
+
+These are compounds that are created by degradation of the sorbant when it adsorbs the sorbate.  For example, some thermal amine-type sorbants degrade and offgas a small amount of ammonia when they adsorb CO2.  We can model this affect by adding an _offgas compound_ to the sorbate properties.  We do this by calling the sorbate properties _addOffgasCompound_ function, as in the example below:
+
+```
+sorbateCo2.addOffgasCompound(trick.ChemicalCompound.NH3, 1.0e-6)
+```
+
+In this example, the interaction value (1.0e-6) is the ratio of moles of offgassed NH3 produced for every mole of CO2 adsorbed.  Only positive values >= should be used; do not try to use negative values to adsorb the offgas compound.
 
 h2. Common Problems
 
@@ -123,9 +147,4 @@ Limitations & simplifications of this link relative to the reference model:
 * Many other higher-order terms in the reference model PDE's are omitted.
 * We simplify the pressure drop between segments as a linear interpolation of the port pressures, weighted by segment volume.
 * Wall heat transfer via convection is modeled with a constant heat transfer coefficient.
-
-h4. Trace Compounds Mass Conservation:
-
-The sorbates that the link sorbants interact with, and the offgassing compounds that it releases into the fluid stream, can be Trace Compounds.  However, the release of Trace Compounds by themselves cannot create flow downstream.  Unless there is already a bulk fluid flow present (either as flow through the link from upstream, or as bulk fluid sorbates desorbed by the bed), then the Trace Compounds that are removed from the bed segments don't flow to a downstream node, and that mass is lost, and un-conserved.
-
-We may be able to upgrade the link to handle these cases properly and conserve the TC mass, using a similar fake flow trick as in the [[GunnsFluidSourceBoundary]].  Until then, a workaround is to create a tiny bulk fluid leak flow through the link - large enough to add the desorbed TC's to, but small enough to not be missed by the larger network.  You can use a [[GunnsFluidSelectiveMembrane]] to leak a single fluid compound that is inert with respect to this sorption bed (in an air model, N2 would usually be best) into the upstream node.
+* Although offgassing compounds are associated with degradation of the sorbant, we don't actually degrade the sorbant or lower the effective sorbant mass in response to the offgassing.  This is because although the offgassing of a toxic compound like ammonia is significant enough to be detected a vehicle life support system, the degradation of the sorbant itself is slow enough to not have a measurable effect on sorption performance over the time scale of typical simulations.
