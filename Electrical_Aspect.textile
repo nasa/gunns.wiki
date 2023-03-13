@@ -1,5 +1,7 @@
 h1. GUNNS Wiki Elect Aspect
 
+[[Distributed Bi-Directional Flow Electrical Interface]]
+
 This wiki page will walk new users through the process of creating GUNNS electrical networks. It is actively in progress, so stay tuned. 
 
 Note we've done a more recent validation of GUNNS electrical networks against NI Multisim and hardware builds, detailed here:
