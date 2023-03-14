@@ -6,4 +6,6 @@ The code for this interface is in _gunns/aspects/electrical/PowerBus/GunnsElectD
 
 For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElectDistributedIf]].
 
+![Distributed_Vehicle_Power_Example](https://user-images.githubusercontent.com/47796628/225097354-7bac9c1d-154c-4c09-bc26-2b5a07fa4cd2.png)
+
 **TBD**
