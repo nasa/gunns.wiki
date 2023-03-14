@@ -20,3 +20,4 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_El
 |[[GunnsElectShort]] |=. !gunnshow/docs/shapes/GunnsElectShort.png! |
 |[[GunnsElectConverterInput]] |=. !gunnshow/docs/shapes/GunnsElectConverterInput.png! |
 |[[GunnsElectConverterOutput]] |=. !gunnshow/docs/shapes/GunnsElectConverterOutput.png! |
+|[[GunnsElectDistributedIf]] |=. !gunnshow/docs/shapes/GunnsElectDistributedIf.png! |
