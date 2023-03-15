@@ -4,68 +4,50 @@ h2. Background
 
 This link implements a 2-way voltage supply and power demand interface between separate electrical networks.  The intended use is between models in separate simulations, using HLA to transfer the data between them, but they can also be used between networks in the same simulation, using sim bus, etc.
 
-This link embeds the generic non-GUNNS and non-Trick specific [[Distributed Bi-Directional Flow Electrical Interface]] within a GUNNS link, for use in GUNNS networks.  Because the interface is generic, a GUNNS network using this link could interface with an instance of the [[Distributed Bi-Directional Flow Electrical Interface]] in a non-GUNNS model.
+This embeds the generic non-GUNNS and non-Trick specific [[Distributed Bi-Directional Flow Electrical Interface]] within a GUNNS link, for use in GUNNS networks.  Because the interface is generic, a GUNNS network using this link could interface with an instance of the [[Distributed Bi-Directional Flow Electrical Interface]] in a non-GUNNS model.
 
-This allows the electrical current between separate networks to change direction, based on which side of the interface has the higher voltage supply.  This is similar in concept to 
+In addition to the generic interface logic, this link embeds [[GunnsElectConverterInput]] and [[GunnselectConverterOutput]] links to model the power demand from and voltage supply to this network, respectively.  This allows the electrical current between separate networks to change direction, based on which side of the interface has the higher voltage supply.  This link is equivalent to two sets of [[GunnsElectConverterInput]] and [[GunnsElectConverterOutput]], one in each flow direction, when only one direction's set is enabled at a time.  Enabling both directions at the same time is unstable.  The generic interface logic in this link automates the negotiation between the models as to which flow direction is enabled at any time.
 
-**TBD**
-
-* This adds built-in sensor models for the switch input & output voltages and through-current.  These sensors have their own malfunctions that can be used to force or block various trips in the switch model.
-* In addition to the positive- and negative-direction over-current trips in [[GunnsElectUserLoadSwitch]], this adds input under-voltage and over-voltage trips.  Unlike the over-current trips, which require a command to reset, these voltage trips automatically reset when the voltage recovers past a reset value.
-* The trip malfunctions and setpoint malfunctions are removed, since this control can be achieved through the sensors' malfunctions.
-* The resistance malfunction is removed, since the link's blockage malfunction achieves the same thing.
-* The power supply model is removed, relegating this to an external model (signal aspect, etc.)
+There are a few important limitations: see [[Distributed Bi-Directional Flow Electrical Interface]] for a description of them.
 
 h2. How To Use In GunnsDraw
 
-This link is connected and used the same way as [[GunnsElectUserLoadSwitch]].
+This is a 1-port link.  You can connect this link's Port 0 to any non-Ground node in an electrical network.
 
 h3. Port Connection Rules
 
-Same as [[GunnsElectUserLoadSwitch]].
+* Port 0 cannot connect to the network Ground node.
 
 h3. Other Rules
 
-Same as [[GunnsElectUserLoadSwitch]].
+* This link cannot be completely configured in the GunnsDraw drawing.  You must use the Trick Input File, or similar, to register the local network's voltage supplies with the interface logic.  This is described in *mSupplies* below.
 
 h3. Configuration Data Parameters:
 
-Note that this contains the most commonly used, but not all, of the sensor's configuration data.  The rest of the sensor's configuration data, if needed, can be set via the input file, described below.
+* *isPairPrimary* (default = 0 false): This denotes whether this instance is the primary or secondary side of the interface.  The primary side defaults to the Supply role at initialization, and the secondary side defaults to the Demand role.  The Supply role, and primary side, is normally going to be the side of the interface that supplies power to the other side.  After initialization, these roles will swap as needed, so you don't have to get this right.  This term is only important for minimizing the run start transient.
+* *conductance*: same as *outputConductance* in [[GunnsElectConverterOutput]].  This defines the internal conductance of the voltage source to the local network when receiving voltage supply from the other side (Demand mode).  *Note* that extremely high values (10 ^8^ or higher) can cause the interface to become unstable; we suggest using values on the order of 10 ^2^ through 10 ^4^. 
+* *mSupplies* (set from Input File): This is a vector of pointers to all of the GunnsElectConverterOutput links in the local network that can feed this interface.  You add GunnsElectConverterOutput links to this by calling this link's configuration data object's _addSupply(const GunnsElectConverterOutput*)_ method, from the input file.  You should add all GunnsElectConverterOutput links that could ever conceivably have a flow path to this interface location through the network, including between separate busses that can only connect through cross-ties or short-circuits.  This can also include the GunnsElectConverterOutput within any other instance of this GunnsElectDistributedIf link in the network, so that these interfaces can chain together.  There is no limit to how many ConverterOutputs you can register with this link. This link will also work if you register no ConverterOutputs, but in such cases it will never be able to enter Supply mode; this would be an example of the Demand side of a 1-way interface.
+As an example, say the name of this GunnsElectDistributedIf is _Interface_A_, and there are two GunnsElectConverterOutput in the network called _Reg_1_ and _Reg_2_, and two other GunnsElectDistributedIf called _Interface_B_ and _Interface_C_, all of which could have a conductive flow path to _Interface_A's_ node.  To add all four ConverterOutputs to _Interface_A_, the input file would contain (note that the name of the GunnsElectConverterOutput within a GunnsElectDistributedIf is always called _.mVoltageSource_):
 
-* *switchResistance* (default = 0 (ohm), must be >= FLT_EPSILON): This is the electrical resistance of the switch when it is closed.
-* *switchTripPriority*: same as [[GunnsElectUserLoadSwitch]].
-* *currentSensorMinRange* (default = 0 (amp)): This is the low end of the internal current sensor's range.
-* *currentSensorMaxRange* (default = 0 (amp), must > *currentSensorMinRange*): This is the high end of the internal current sensor's range.
-* *mInputVoltageSensorMinRange* (default = 0 (V)): This is the low end of the internal input voltage sensor's range.
-* *mInputVoltageSensorMaxRange* (default = 0 (amp), must > *mInputVoltageSensorMinRange*): This is the high end of the internal input voltage sensor's range.
-* *mOutputVoltageSensorMinRange* (default = 0 (V)): This is the low end of the internal output voltage sensor's range.
-* *mOutputVoltageSensorMaxRange* (default = 0 (amp), must > *mOutputVoltageSensorMinRange*): This is the high end of the internal output voltage sensor's range.
+```
+sim_object.network.netConfig.Interface_A.addSupply(sim_object.network.Reg_A)
+sim_object.network.netConfig.Interface_A.addSupply(sim_object.network.Reg_B)
+sim_object.network.netConfig.Interface_A.addSupply(sim_object.network.Interface_B.mVoltageSource)
+sim_object.network.netConfig.Interface_A.addSupply(sim_object.network.Interface_C.mVoltageSource)
+```
 
 h3. Input Data Parameters:
 
-* *malfBlockageFlag*: same as [[GunnsElectUserLoadSwitch]].
-* *malfBlockageValue*: same as [[GunnsElectUserLoadSwitch]].
-* *switchIsClosed*: same as [[GunnsElectUserLoadSwitch]].  This also initializes the position command to the same value.
-* *inputUnderVoltageTripLimit* (default = 0 (V)):  This is the initial setpoint of the input under-voltage trip limit.  The switch will trip open if the input voltage drops below this value.
-* *inputUnderVoltageTripReset* (default = 0 (V), must be >= *inputUnderVoltageTripLimit*):  This is the initial setpoint of the input under-voltage trip reset.  If the switch is tripped open due to input under-voltage, doesn't also have an over-current trip, and is still commanded closed, then it will automatically re-close when the input voltage rises above this value.
-* *inputOverVoltageTripLimit* (default = 0 (V)):  This is the initial setpoint of the input over-voltage trip limit.  The switch will trip open if the input voltage rises above this value.
-* *inputOverVoltageTripReset* (default = 0 (V), must be <= *inputOverVoltageTripLimit*):  This is the initial setpoint of the input over-voltage trip reset.  If the switch is tripped open due to input over-voltage, doesn't also have an over-current trip, and is still commanded closed, then it will automatically re-close when the input voltage drops below this value.
-* *switchPosTripLimit*: same as [[GunnsElectUserLoadSwitch]].
-* *switchNegTripLimit*: same as [[GunnsElectUserLoadSwitch]].
-* *loadsOverrideActive* (default = false): This is the initial state of the loads voltage override mode.  When active, it supplies the loads override voltage to the user loads, regardless of actual input voltage or switch position.
-* *loadsOverrideVoltage* (default = 0 (V)): This is the initial value of voltage supplied to the user loads when the loads voltage override is active.
+* *mForceDemandMode* (default = false): This forces this link to always be in Demand mode.  This would be useful when using these links to model a 1-way interface, where this side always demands power from the other side.
+* *mForceSupplyMode* (default = false): This forces this link to always be in Supply mode.  This would be useful when using these links to model a 1-way interface, where this side always supplies power to the other side.
 
 h3. Input File Setup:
 
-The remainder of the internal sensors' configuration and input data can be set from the input file.  The link's configuration and input data objects have these objects for fully defining the sensor:
-
-* *mCurrentSensor*: The config and input data objects for the switch through-current sensor.
-* *mInputVoltageSensor*: The config and input data objects for the switch input voltage sensor.
-* *mInputVoltageSensor*: The config and input data objects for the switch output voltage sensor.
+In order for this link to function in Supply mode, you must register other GunnsElectConverterOutput links in the network with this link -- see *mSupplies* above.
 
 h2. Common Problems
 
-* TBD.
+* N/A
 
 h2. References
 
@@ -73,4 +55,4 @@ h2. References
 
 h2. Limitations
 
-* N/A
+* Refer to the limitations of the generic interface in [[Distributed Bi-Directional Flow Electrical Interface]].
