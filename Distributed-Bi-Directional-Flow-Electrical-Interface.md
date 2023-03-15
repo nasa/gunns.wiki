@@ -8,4 +8,41 @@ For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElec
 
 ![Distributed_Vehicle_Power_Example](https://user-images.githubusercontent.com/47796628/225097354-7bac9c1d-154c-4c09-bc26-2b5a07fa4cd2.png)
 
+### Local Code Interfaces
+
+This describes the public attributes and methods in GunnsElectDistributed2WayBus that the local power model can use:
+
+* **GunnsElectDistributed2WayBusSupplyData\* createSupplyData()**: This creates an interface for a voltage supply in the local model to communicate when and how much voltage it can supply to the interface location.  The interface instance of GunnsElectDistributed2WayBusSupplyData is constructed, owned, and deleted by the GunnsElectDistributed2WayBus.  This method returns the address of the GunnsElectDistributed2WayBusSupplyData, whose attributes the local voltage supply model can set.  This should be called once for each voltage supply that could conceivably supply power to and regulate the bus voltage at the interface location.  Since this interface also acts as a bus voltage regulation (in Demand mode) this may include other instances of this interface, for chaining strings of these interfaces together (3 or more distributed models, etc.).  You may also register zero supplies with this interface - such an interface will never be able to enter Supply mode, and would represent a model that contains no voltage regulation and can only receive power from other models.  The members of GunnsElectDistributed2WayBusSupplyData are listed below.  Each voltage supply in the model should drive these terms based on its current state:
+  * **bool mAvailable**: The local model should set this true whenever the voltage supply is ready and will regulate the bus voltage at the interface location, should it be needed.  This should be false if for any reason the voltage supply cannot supply & regulate the bus voltage at the interface location, such as an open circuit in between, or the regulator is disabled, tripped off, reverse biased, current limiting, etc.
+  * **float mMaximumVoltage**: in units of volts, this is the maximum voltage that the voltage supply can output, i.e. the ideal regulated voltage under no load.  You may or may not choose to model the droop of the regulator's output voltage under load, and the voltage drop across the circuit to this interface location.  Regardless of whether those voltage losses are modeled, this value should be the ideal regulated voltage.
+* **void initialize(const std::string& name = "", const bool isPrimarySide = false, const float voltage = 0.0)**: This initializes the interface model.  This should be called exactly once during simulation startup, and before any calls to the various **update** functions.  The arguments to this function are described below:
+  * **isPrimarySide**: This determines the initial Supply or Demand role of this side of the interface.  The Primary side (true) starts in Supply role, and Secondary (false) starts in Demand role.  The roles will switch as needed during run, so this flag is only used to avoid a role switch and start transient on the initial transition to run, if needed.
+  * **voltage**: in units of Volts, this is the initial voltage at the interface location.  This helps the Supply side send a valid voltage value on its first data output to the other side, to reduce or avoid the initial run start transient.
+* **void updateFrameCounts()**: This should be called exactly once during each local power model step, and before any calls to **update()** during the local power model main step.  This function updates the frame counters in the interface data, and measures the amount of round-trip lag in the interface.  The round-trip lag measurement is used in **update()** to optimize the timing of role switches and avoid excess oscillation.
+* **void update(const float localVoltage, const float localPowerDemand)**: This is the main interface logic update function.  It should only be called after updateFrameCounts() during each local power model main step.  It can be called as many times as needed during the local power model main step to ensure that this is updated with the latest & most valid local voltage and power demand.  Some power models may run an internal loop to iterate on the circuit solution; this could be called with the results of each iteration, and so on.  The arguments to this function are detailed below:
+  * **localVoltage**: in units of Volts, this is the actual voltage at the interface location.  When the interface is in Supply role, this will be the local power model's solution of the voltage at the interface location, across the circuit from the voltage regulators, accounting for circuit losses, etc.  When in Demand role, this argument is ignored by the function. 
+  * **localPowerDemand**: in units of Watts, this is actual power demanded by the local power model from the remote model at the interface location when in the Demand role.  When in Supply role, this argument is ignored by the function.
+
+**TBD**
+
+        /// @brief  Forces this interface to remain in Demand role.
+        void forceDemandRole();
+        /// @brief  Forces this interface to remain in Supply role.
+        void forceSupplyRole();
+        /// @brief  Resets the forced role and lets the interface logic determine role normally.
+        void resetForceRole();
+        /// @brief  Returns whether this Distributed 2-Way Bus Interface is in the Demand role.
+        bool isInDemandRole() const;
+        /// @brief  Returns the power demand from the remote model to apply to the local model.
+        float getRemoteLoad() const;
+        /// @brief  Returns the voltage supply from the remote model to apply to the local model.
+        float getRemoteSupply() const;
+        /// @brief  Pops a notification message off of the queue and returns the remaining queue size.
+        unsigned int popNotification(GunnsElectDistributed2WayBusNotification& notification);
+
+* 
+
+### Distributed Simulation Interfaces
+
+
 **TBD**
