@@ -1,14 +1,29 @@
-**This page is in work**
+### Table of Contents
+
+* [Introduction](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Electrical-Interface/_edit#introduction)
+  * [Distributed Models Example](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Electrical-Interface/_edit#distributed-models-example)
+  * [Quick Summary of Use](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Electrical-Interface/_edit#quick-summary-of-use)
+* [Interfaces](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Electrical-Interface/_edit#interfaces)
+  * [Local Code Interfaces](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Electrical-Interface/_edit#local-code-interfaces)
+  * [Distributed Simulation Interfaces](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Electrical-Interface/_edit#distributed-simulation-interfaces)
+* [Assumptions & Limitations](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Electrical-Interface/_edit#assumptions-limitations)
+
+# Introduction
 
 This page describes the generic bi-directional flow electrical interface provided with the GUNNS repository.  This is a generic C++ model to determine the electrical current direction across a bus between two separate power models.  This code has no dependencies on GUNNS, Trick, or any other libraries besides ANSI-standard C++.  It is intended for use in both GUNNS/Trick and non-GUNNS/Trick simulations and power models.
 
-The code for this interface is in _gunns/aspects/electrical/PowerBus/GunnsElectDistributed2WayBus.hh_ and _.cpp_.
+The code for this interface is in _gunns/aspects/electrical/PowerBus/GunnsElectDistributed2WayBus.hh_ and _.cpp_.  For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElectDistributedIf]].  Non-GUNNS models should wrap this in a custom code layer that integrates this into their model and simulation environment.
 
-For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElectDistributedIf]].
+For each electrical connection between distributed models, a _GunnsElectDistributed2WayBus_ is instantiated in each model, on its side of the interface.  The _GunnsElectDistributed2WayBus_ is designed to integrate with another instance of itself, its counterpart in the other model.  They communicate with data object that are transported between them by the distributed simulation data network such as [High Level Architecture](https://en.wikipedia.org/wiki/High_Level_Architecture) or [Functional Mock-up Interface]
+(https://en.wikipedia.org/wiki/Functional_Mock-up_Interface).  The paired _GunnsElectDistributed2WayBus_ negotiate and handshake which side of the interface is supplying voltage and power flow to the other side, based on the available voltage supplies in each local power model.  This allows distributed modeling of a power bus that can the change direction of electrical current during runtime.  This can also be used to model fixed, single-direction interfaces.
+
+### Distributed Models Example
+
+Below we illustrate separate power models for Vehicles A and B in Simulations A and B.  The blue <-> symbol denotes the instances of _GunnsElectDistributed2WayBus_, and we show the flow of data across the distributed data exchange network (in this case, HLA).  The models can be chained; in this case there is a Simulation Z with a power model interface to the _interface AZ_ object in Simulation A, and likewise _interface BC_ in Simulation B is interfaced to a Simulation C.  Simulations C and Z could also interface, creating a loop.  In this example, each vehicle has an internal power supply (such as from batteries or solar arrays) that feed the main bus through its _regulator_.  These regulators can be in various states of readiness to supply power to each interface.
 
 ![Distributed_Vehicle_Power_Example](https://user-images.githubusercontent.com/47796628/225097354-7bac9c1d-154c-4c09-bc26-2b5a07fa4cd2.png)
 
-### Quick Summary ###
+### Quick Summary of Use
 
 * Instantiate one of these _GunnsElectDistributed2WayBus_ objects at each location in your power model that needs to supply power to or receive power from an external model.
 * During simulation initialization:
@@ -22,6 +37,8 @@ For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElec
   * call **getRemoteSupply()** to get the voltage supplied by the remote model to the local model, and apply that as a voltage source boundary condition in the local model at this interface location.
   * call **getRemoteLoad()** to get the constant-power load demanded by the remote model from the local model, and apply that as a power load boundary condition in the local model at this interface location.
 * After each power model main step, write this interface's _mOutData_ to the _mInData_ of the other side via the data transfer system (HLA, etc.).
+
+# Interfaces
 
 ### Local Code Interfaces
 
@@ -57,5 +74,11 @@ Each _GunnsElectDistributed2WayBus_ has 2 instances of the _GunnsElectDistribute
 * **float mDemandPower**:  This is the power load, in Watts, demanded by the Demand role from the Supply role.
 * **float mSupplyVoltage**:  This is the voltage supplied from each side to the other side.  The Supply role sends the actual model voltage at the interface location to the other side, while the Demand mode sends the highest available voltage supply in its local model.  These are used by the models to negotiate and handshake role switching, so that the Supply role is always on the side with the highest available voltage supply.
 
+# Assumptions & Limitations
 
-**TBD**
+* The distributed models do not have to update at the same rate.  However, conservation of energy is modeled more accurately if both models run at the same rate and use the same numerical integration of electrical current into charge.  As an example, GUNNS power models traditionally run at 10 Hz (although this varies by project) and always use backwards-Euler integration.
+* It is assumed that only one side of the distributed interface has an active voltage source at any given time.  In other words, the voltage of the distributed power bus is only regulated by one side of the interface at any given time.  Which side is regulating can change, and the direction of power flow across the interface along with it, as voltage sources drop in and out of availability on both sides.
+* The transferred voltage and power values are assumed steady-state, and constant over each model step.
+* Only direct current is modeled, and this does not support alternating current.
+* The interface ignores time- and frequency-dependent effects like capacitance, inductance and impedance.
+* TBD (as we learn more from practice)
