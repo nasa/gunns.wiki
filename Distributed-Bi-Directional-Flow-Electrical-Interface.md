@@ -10,9 +10,9 @@ For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElec
 
 ### Local Code Interfaces
 
-This describes the public attributes and methods in GunnsElectDistributed2WayBus that the local power model can use:
+This describes the public attributes and methods in _GunnsElectDistributed2WayBus_ that the local power model can use:
 
-* **GunnsElectDistributed2WayBusSupplyData\* createSupplyData()**: This creates an interface for a voltage supply in the local model to communicate when and how much voltage it can supply to the interface location.  The interface instance of GunnsElectDistributed2WayBusSupplyData is constructed, owned, and deleted by the GunnsElectDistributed2WayBus.  This method returns the address of the GunnsElectDistributed2WayBusSupplyData, whose attributes the local voltage supply model can set.  This should be called once for each voltage supply that could conceivably supply power to and regulate the bus voltage at the interface location.  Since this interface also acts as a bus voltage regulation (in Demand mode) this may include other instances of this interface, for chaining strings of these interfaces together (3 or more distributed models, etc.).  You may also register zero supplies with this interface - such an interface will never be able to enter Supply mode, and would represent a model that contains no voltage regulation and can only receive power from other models.  The members of GunnsElectDistributed2WayBusSupplyData are listed below.  Each voltage supply in the model should drive these terms based on its current state:
+* **GunnsElectDistributed2WayBusSupplyData\* createSupplyData()**: This creates an interface for a voltage supply in the local model to communicate when and how much voltage it can supply to the interface location.  The interface instance of _GunnsElectDistributed2WayBusSupplyData_ is constructed, owned, and deleted by the _GunnsElectDistributed2WayBus_.  This method returns the address of the _GunnsElectDistributed2WayBusSupplyData_, whose attributes the local voltage supply model can set.  This should be called once for each voltage supply that could conceivably supply power to and regulate the bus voltage at the interface location.  Since this interface also acts as a bus voltage regulation (in Demand mode) this may include other instances of this interface, for chaining strings of these interfaces together (3 or more distributed models, etc.).  You may also register zero supplies with this interface - such an interface will never be able to enter Supply mode, and would represent a model that contains no voltage regulation and can only receive power from other models.  The members of _GunnsElectDistributed2WayBusSupplyData_ are listed below.  Each voltage supply in the model should drive these terms based on its current state:
   * **bool mAvailable**: The local model should set this true whenever the voltage supply is ready and will regulate the bus voltage at the interface location, should it be needed.  This should be false if for any reason the voltage supply cannot supply & regulate the bus voltage at the interface location, such as an open circuit in between, or the regulator is disabled, tripped off, reverse biased, current limiting, etc.  Note that when a voltage regulator is current-limiting, this flag should be false.
   * **float mMaximumVoltage**: in units of volts, this is the maximum voltage that the voltage supply can output, i.e. the ideal regulated voltage under no load.  You may or may not choose to model the droop of the regulator's output voltage under load, and the voltage drop across the circuit to this interface location.  Regardless of whether those voltage losses are modeled, this value should be the ideal regulated voltage.
 * **void initialize(const std::string& name = "", const bool isPrimarySide = false, const float voltage = 0.0)**: This initializes the interface model.  This should be called exactly once during simulation startup, and before any calls to the various **update** functions.  The arguments to this function are described below:
@@ -25,27 +25,12 @@ This describes the public attributes and methods in GunnsElectDistributed2WayBus
 * **bool isInDemandRole()**: This returns true when the interface is currently in the Demand role, and false when it is in the Supply role.
 * **float getRemoteLoad()**: This returns the constant-power load, in Watts, that should be applied at this interface location in the local model.  When this interface is in the Supply role, this will be the demanded power value from the other side of the interface.  When this interface is in the Demand role, this will be zero.
 * **float getRemoteSupply()**: This returns the voltage that should be applied at this interface location in the local model.  This should always be modeled in the local model as a dioded voltage source, able to flow into the local model, but not out of it.  Normally when this interface is in the Demand role, this will be the highest voltage source available to the local model, and will control the local power bus to this voltage and flow current to it.  Normally when this interface is in the Supply role, the local model will have at least one higher voltage supply that is controlling the local power bus, and the current through this interface voltage source will be zero.  However, should the other local voltage supplies suddenly be disabled, this interface voltage source is available to immediately control the bus voltage, and this will be followed by the interface switching to the Demand role.
-* **unsigned int popNotification(GunnsElectDistributed2WayBusNotification& notification)**: This pops the latest notification off of the interface's internal notifications queue and sets the _notification_ argument equal to it.  This returns the number of notifications still in the queue, not including this returned message. The notification itself is an object with the following attributes:
-  * **TBD**
-
-**TBD**
-
-        /// @brief  Forces this interface to remain in Demand role.
-        void forceDemandRole();
-        /// @brief  Forces this interface to remain in Supply role.
-        void forceSupplyRole();
-        /// @brief  Resets the forced role and lets the interface logic determine role normally.
-        void resetForceRole();
-        /// @brief  Returns whether this Distributed 2-Way Bus Interface is in the Demand role.
-        bool isInDemandRole() const;
-        /// @brief  Returns the power demand from the remote model to apply to the local model.
-        float getRemoteLoad() const;
-        /// @brief  Returns the voltage supply from the remote model to apply to the local model.
-        float getRemoteSupply() const;
-        /// @brief  Pops a notification message off of the queue and returns the remaining queue size.
-        unsigned int popNotification(GunnsElectDistributed2WayBusNotification& notification);
-
-* 
+* **unsigned int popNotification(GunnsElectDistributed2WayBusNotification& notification)**: This pops the latest notification off of the interface's internal notifications queue and sets the _notification_ argument equal to it.  This returns the number of notifications remaining in the queue, not including the returned notification. The notification itself is an object with the following attributes:
+  * **NotificationLevel mLevel**: This is an enumeration of the severity of the notification: INFO, WARN, ERR, or NONE.  Currently the interface only ever outputs INFO notifications on role swaps, and no WARN or ERR notifications, but we have these levels in the code in case they're needed in the future.  If there are currently no notifications remaining in the queue, then the _notification_ argument has its _mLevel_ attribute set to NONE.
+  * **std::string mMessage**: This is a string containing the details of the notification.  If there are currently no notifications remaining in the queue, then this attribute is set to an empty string, "".
+* **void forceDemandRole()**: Calling this configures this interface to enter and remain in the Demand role, regardless of any other considerations.  This would be useful for a 1-directional power interface that can only flow into this side of the interface. 
+* **void forceSupplyRole()**: Calling this configures this interface to enter and remain in the Supply role, regardless of any other considerations.  This would be useful for a 1-directional power interface that can only flow out of this side of the interface. 
+* **void resetForcedRole()**: Calling this resets the forced Demand or Supply states above, and lets this interface follow its normal role decision logic.
 
 ### Distributed Simulation Interfaces
 
