@@ -8,6 +8,22 @@ For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElec
 
 ![Distributed_Vehicle_Power_Example](https://user-images.githubusercontent.com/47796628/225097354-7bac9c1d-154c-4c09-bc26-2b5a07fa4cd2.png)
 
+### Quick Summary ###
+
+* Instantiate one of these _GunnsElectDistributed2WayBus_ objects at each location in your power model that needs to supply power to or receive power from an external model.
+* During simulation initialization:
+  * call **createSupplyData()** for every voltage supply in your power model that can supply power to this interface location, including other instances of _GunnsElectDistributed2WayBus_.
+  * call **initialize()** once.
+* During each power model main step:
+  * call **updateFrameCounts** once,
+  * call **update** one or more times as needed to sync the interface with the local power model state.
+  * call **isInDemandRole()** as needed to get whether the interface is currently in the Supply or Demand role.
+  * call **getRemoteSupply()** to get the voltage supplied by the remote model to the local model, and apply that as a voltage source boundary condition in the local model at this interface location.
+  * call **getRemoteLoad()** to get the constant-power load demanded by the remote model from the local model, and apply that as a power load boundary condition in the local model at this interface location.
+* After each power model main step:
+  * Write this interface's _mOutData_ to the _mInData_ of the other side via the data transfer system (HLA, etc.).
+  * Read this interface's _mInData_ from the _mOutData_ of the other side via the data transfer system.
+
 ### Local Code Interfaces
 
 This describes the public attributes and methods in _GunnsElectDistributed2WayBus_ that the local power model can use:
