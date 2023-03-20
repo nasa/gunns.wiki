@@ -14,15 +14,14 @@ For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElec
 * During simulation initialization:
   * call **createSupplyData()** for every voltage supply in your power model that can supply power to this interface location, including other instances of _GunnsElectDistributed2WayBus_.
   * call **initialize()** once.
+* Prior to each power model main step, read this interface's _mInData_ from the _mOutData_ of the other side via the data transfer system.
 * During each power model main step:
   * call **updateFrameCounts** once,
   * call **update** one or more times as needed to sync the interface with the local power model state.
   * call **isInDemandRole()** as needed to get whether the interface is currently in the Supply or Demand role.
   * call **getRemoteSupply()** to get the voltage supplied by the remote model to the local model, and apply that as a voltage source boundary condition in the local model at this interface location.
   * call **getRemoteLoad()** to get the constant-power load demanded by the remote model from the local model, and apply that as a power load boundary condition in the local model at this interface location.
-* After each power model main step:
-  * Write this interface's _mOutData_ to the _mInData_ of the other side via the data transfer system (HLA, etc.).
-  * Read this interface's _mInData_ from the _mOutData_ of the other side via the data transfer system.
+* After each power model main step, write this interface's _mOutData_ to the _mInData_ of the other side via the data transfer system (HLA, etc.).
 
 ### Local Code Interfaces
 
@@ -49,6 +48,14 @@ This describes the public attributes and methods in _GunnsElectDistributed2WayBu
 * **void resetForcedRole()**: Calling this resets the forced Demand or Supply states above, and lets this interface follow its normal role decision logic.
 
 ### Distributed Simulation Interfaces
+
+Each _GunnsElectDistributed2WayBus_ has 2 instances of the _GunnsElectDistributed2WayBusInterfaceData_ class for communicating with its paired counterpart in the other simulation.  These are called _mOutData_, for sending data out to the other side, and _mInData_, for receiving data from the other side.  Each instance's _mOutData_ should be written to the other side's _mInData_ via the data exchange interface (HLA, etc.).  The data contents are driven by the _GunnsElectDistributed2WayBus_, so the user doesn't need to interact with them.  We detail the data attributes here for reference:
+
+* **unsigned int mFrameCount**:  This is an integer that is incremented once per call to **updateFrameCounts** and is used to measure the round-trip lag frames on the data exchange interface.
+* **unsigned int mFrameLoopback**: This is a reflection of the received **mFrameCount** back to the other side.  Each side measures teh round-trip interface lag by subtracting the received **mFrameLoopback** from the outgoing value of **mFrameCount**.  The measured lag is used as a lock-out period after role switching, to prevent excessive oscillation in the roles.
+* **bool mDemandMode**:  This is true when the sender is in the Demand role, and false when it is in the Supply role.
+* **float mDemandPower**:  This is the power load, in Watts, demanded by the Demand role from the Supply role.
+* **float mSupplyVoltage**:  This is the voltage supplied from each side to the other side.  The Supply role sends the actual model voltage at the interface location to the other side, while the Demand mode sends the highest available voltage supply in its local model.  These are used by the models to negotiate and handshake role switching, so that the Supply role is always on the side with the highest available voltage supply.
 
 
 **TBD**
