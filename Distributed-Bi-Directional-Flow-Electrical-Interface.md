@@ -14,8 +14,7 @@ This page describes the generic bi-directional flow electrical interface provide
 
 The code for this interface is in _gunns/aspects/electrical/PowerBus/GunnsElectDistributed2WayBus.hh_ and _.cpp_.  For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsElectDistributedIf]].  Non-GUNNS models should wrap this in a custom code layer that integrates this into their model and simulation environment.
 
-For each electrical connection between distributed models, a _GunnsElectDistributed2WayBus_ is instantiated in each model, on its side of the interface.  The _GunnsElectDistributed2WayBus_ is designed to integrate with another instance of itself, its counterpart in the other model.  They communicate with data object that are transported between them by the distributed simulation data network such as [High Level Architecture](https://en.wikipedia.org/wiki/High_Level_Architecture) or [Functional Mock-up Interface]
-(https://en.wikipedia.org/wiki/Functional_Mock-up_Interface).  The paired _GunnsElectDistributed2WayBus_ negotiate and handshake which side of the interface is supplying voltage and power flow to the other side, based on the available voltage supplies in each local power model.  This allows distributed modeling of a power bus that can the change direction of electrical current during runtime.  This can also be used to model fixed, single-direction interfaces.
+For each electrical connection between distributed models, a _GunnsElectDistributed2WayBus_ is instantiated in each model, on its side of the interface.  The _GunnsElectDistributed2WayBus_ is designed to integrate with another instance of itself, its counterpart in the other model.  They communicate with data objects that are transported between them by the distributed simulation data network such as [High Level Architecture](https://en.wikipedia.org/wiki/High_Level_Architecture) or [Functional Mock-up Interface](https://en.wikipedia.org/wiki/Functional_Mock-up_Interface).  The paired _GunnsElectDistributed2WayBus_ negotiate and handshake which side of the interface is supplying voltage and power flow to the other side, based on the available voltage supplies in each local power model.  This allows distributed modeling of a power bus that can the change direction of electrical current during runtime.  This can also be used to model fixed, single-direction interfaces.
 
 ### Distributed Models Example
 
@@ -31,6 +30,7 @@ Below we illustrate separate power models for Vehicles A and B in Simulations A 
   * call **initialize()** once.
 * Prior to each power model main step, read this interface's _mInData_ from the _mOutData_ of the other side via the data transfer system.
 * During each power model main step:
+  * Each voltage supply (such as the regulators in the above example) should update its _GunnsElectDistributed2WayBusSupplyData_ that describes its ability to supply power to the _GunnsElectDistributed2WayBus_, as often as is needed to keep them synchronized.  
   * call **updateFrameCounts** once,
   * call **update** one or more times as needed to sync the interface with the local power model state.
   * call **isInDemandRole()** as needed to get whether the interface is currently in the Supply or Demand role.
