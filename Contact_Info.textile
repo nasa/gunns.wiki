@@ -7,8 +7,8 @@ We develop & maintain GUNNS for NASA/ER7 and give some support to NASA contracts
 Jason Harvey _(Project Lead, Core, GunnsDraw)_
 jason.l.harvey@nasa.gov
 
-Alex Lin _(NASA Lead)_
-alexander.s.lin@nasa.gov
+Sean Harmeyer _(NASA Lead)_
+sean.g.harmeyer@nasa.gov
 
 Collin Blake _(Radiation aspect)_
 collin.w.blake@nasa.gov
@@ -31,7 +31,7 @@ philip.a.trottman@nasa.gov
 Dean Gillispie _(EVAS)_
 david.d.gillispie@nasa.gov
 
-h3. GUNNS in NASA/NExSyS Projects
+h3. GUNNS in NASA/ER Projects
 
 Jason Harvey
 jason.l.harvey@nasa.gov
@@ -39,20 +39,10 @@ jason.l.harvey@nasa.gov
 Collin Blake
 collin.w.blake@nasa.gov
 
-Zu Qun Li
-zuqun.li@nasa.gov
+Keaton Dodd
+keaton.c.dodd@nasa.gov
 
-h3. GUNNS in NASA/EG Projects
-
-Mike Moore
-michael.moore@nasa.gov
-
-h3. GUNNS w/ SysML
-
-Ken McMurtrie
-kenneth.mcmurtrie-1@nasa.gov
-
-h3. GUNNS in Boeing/CST-100
+h3. GUNNS in Boeing/Starliner
 
 William Wolfe
 william.b.wolfe2@boeing.com
@@ -77,6 +67,8 @@ Eric Ferguson _(GunnShow)_
 
 Nick Kaufmann _(GunnShow, GunnSite, electrical)_
 
+Shailaja Janapati _(Electrical)_
+
 Christopher Motl _(GunnShow, GunnSite)_
 
 Carlo Bocatto _(GunnShow, electrical)_
@@ -84,8 +76,6 @@ Carlo Bocatto _(GunnShow, electrical)_
 Chris Brownschidle _(Fluid)_
 
 Alex Lin _(ROSES)_
-
-Keaton Dodd _(Fluid)_
 
 Some of the team reunited to be presented the 2018 JSC Software of the Year Award by JSC Deputy Director Vanessa Wyche:
 !images/JSC_SOYA_2018_team.jpg!
