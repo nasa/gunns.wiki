@@ -36,7 +36,7 @@ _This is for the 'GunnSlingers' who just want to use the existing GUNNS tools to
 * [[Electrical Aspect|Electrical_Aspect]]
 * [[Thermal Aspect|Thermal_Aspect]]
 * [[Dynamics Aspect|Dynamics_Aspect]]
-* [[Runtime Performance]]
+* [[Runtime Performance]] - CPU performance benchmarks
 * GUNNS & [[ROSES]] - GPU-based solver options for speed
 * GitHub Workflow (TBD)
 * [[Links & References|User's_Guide_Links_References]]
