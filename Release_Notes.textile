@@ -11,11 +11,11 @@ Here is a summary of the planned changes in this release:
 * Various improvements to [[electrical converters|GunnsElectConverterOutput]], [[batteries|GunnsElectBattery]] and [[internal power supply|GunnsElectIps]] links.
 * An [[alternate method for defining interfaces between sub-networks|Interfaces-Method-for-Super-Network-Drawings]] and connecting them in super-network drawings.
 * Various improvements & bug fixes for the [[GunnsDraw|GunnsDraw_Wiki_Start]] network and super-network scripts.
-* A prototype implementation of "Particle Swarm Optimization":https://en.wikipedia.org/wiki/Particle_swarm_optimization, using "Trick's Monte Carlo":https://nasa.github.io/trick/documentation/simulation_capabilities/UserGuide-Monte-Carlo sim capability.
+* A [[prototype implementation|Optimization]] of "Particle Swarm Optimization":https://en.wikipedia.org/wiki/Particle_swarm_optimization, using "Trick's Monte Carlo":https://nasa.github.io/trick/documentation/simulation_capabilities/UserGuide-Monte-Carlo sim capability.
 
 Here are the issues planned for closure in this release:
 
-#37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50, #51, #52, #53, #56, #57, #58, #59, #60, #61, #62, #63, #64, #65, #68 
+#37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50, #51, #52, #53, #56, #57, #58, #59, #60, #61, #62, #63, #64, #65, #68, #69, #72, #73
 
 h2. v19.3
 
