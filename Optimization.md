@@ -19,7 +19,7 @@ The input file defines:
 
 Trajectory data for the input drivers and target output values are read from _input_driver_data.csv_ and _output_target_data.csv_, respectively.  The input file reads these files and loads their data into the MC manager during sim init.
  
-The MC manager (_GunnsMonteCarlo_ object) must be added to the sim, and it has functions that run both before and after the model as Trick scheduled job calls.  This is all set up in _SIM_mc/S_define.
+The MC manager (_GunnsMonteCarlo_ object) must be added to the sim, and it has functions that run both before and after the model as Trick scheduled job calls.  This is all set up in _SIM_mc/S_define_.
 
 The sim outputs the PSO swarm state and cost to the _pso_state.csv_ and _pso_cost_history.csv_ files - this is where you see the results.  The   optimized input variables are seen in the 'best_pos' columns in _pso_state.csv_, while the _pso_cost_history.csv_ shows the best cost function result from the swarm after each iteration.
 
