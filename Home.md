@@ -36,6 +36,7 @@ _This is for the 'GunnSlingers' who just want to use the existing GUNNS tools to
 * [[Electrical Aspect|Electrical_Aspect]]
 * [[Thermal Aspect|Thermal_Aspect]]
 * [[Dynamics Aspect|Dynamics_Aspect]]
+* [[Optimization]] - automatic network tuning with optimization schemes and Trick Monte Carlo
 * [[Runtime Performance]] - CPU performance benchmarks
 * GUNNS & [[ROSES]] - GPU-based solver options for speed
 * GitHub Workflow (TBD)
