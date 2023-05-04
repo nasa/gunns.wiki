@@ -1,8 +1,8 @@
-h2. v19.4 (Pending)
+h2. v19.4
 
-Release is TBD 2023.
+Released on May 4, 2023.
 
-Here is a summary of the planned changes in this release:
+Here is a summary of the changes in this release:
 
 * New [[Fluid properties types|Fluid_Properties]] for liquid hydrazine and real gas compressible helium. 
 * A new & improved gas [[sorption bed|GunnsFluidSorptionBed]] link for better modeling of gas adsorption & desorption with a through stream.
@@ -13,7 +13,7 @@ Here is a summary of the planned changes in this release:
 * Various improvements & bug fixes for the [[GunnsDraw|GunnsDraw_Wiki_Start]] network and super-network scripts.
 * A [[prototype implementation|Optimization]] of "Particle Swarm Optimization":https://en.wikipedia.org/wiki/Particle_swarm_optimization, using "Trick's Monte Carlo":https://nasa.github.io/trick/documentation/simulation_capabilities/UserGuide-Monte-Carlo sim capability.
 
-Here are the issues planned for closure in this release:
+Issues closed in this release:
 
 #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50, #51, #52, #53, #56, #57, #58, #59, #60, #61, #62, #63, #64, #65, #68, #69, #72, #73
 
