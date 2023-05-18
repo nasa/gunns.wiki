@@ -74,7 +74,9 @@ GUNNS is well-established as a training simulation tool in NASA's Flight Operati
 ** Boeing's Starliner vehicle trainer
 ** NASA/EG's validation sim for SpaceX Falcon 9/Crew Dragon GN&C
 * NASA Commercial Cargo Program:
-** Sierra Nevada's Dreamchaser vehicle traner
+** Sierra Nevada's Dreamchaser vehicle trainer
+* NASA Commercial Lunar Payload Services Program:
+** Intuitive Machines Nova-C lander sim
 
 h2. Basic Concepts
 
