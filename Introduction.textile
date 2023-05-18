@@ -67,7 +67,7 @@ GUNNS is well-established as a training simulation tool in NASA's Flight Operati
 ** TS-21 ISS full-task trainer (SSTF)
 ** TS-21 Generic Visiting Vehicle trainer (GVV)
 * NASA JSC Engineering Directorate:
-** Crewed vehicle sims (Orion, Deep Space Gateway, Artemis landers, lunar surface rovers)
+** Crewed vehicle sims (Orion, Lunar Gateway, Artemis landers, surface rovers & other systems)
 ** Next-generation space suit sims (xEMU)
 ** Moon/Mars habitat & ISRU design & tech demonstration studies
 * NASA Commercial Crew Program:
