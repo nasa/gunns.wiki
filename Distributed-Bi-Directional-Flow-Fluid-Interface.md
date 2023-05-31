@@ -22,7 +22,7 @@ Now we break these up into separate simulations and models for the respective ve
 
 ### Quick Summary of Use
 
-This illustrates the basic flow of data and operations for each step of the models:
+This illustrates the basic flow of data and operations for each step of the models.  Here we are just showing the vestibule interface, and omitting the IMV duct interface for clarity, but the concept is the same for each interfacing pair of _GunnsFluidDistributed2Waybus_:
 
 ![Distributed_Fluid_Data_Loop](https://github.com/nasa/gunns/assets/47796628/6ad23e3b-1d5d-4f43-8146-fdbfc9a050fd)
 
