@@ -10,3 +10,4 @@ h1. Fluid Aspect
 * Special "features" unique to [[Fluid_Checkpoint_Restart]].
 * [[Trace_Compounds]].
 * [[Modeling an Inflatable Habitat]]
+* [[Distributed Bi-Directional Flow Fluid Interface]]
