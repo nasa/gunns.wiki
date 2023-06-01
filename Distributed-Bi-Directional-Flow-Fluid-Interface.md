@@ -26,6 +26,25 @@ This illustrates the basic flow of data and operations for each step of the mode
 
 ![Distributed_Fluid_Data_Loop](https://github.com/nasa/gunns/assets/47796628/6ad23e3b-1d5d-4f43-8146-fdbfc9a050fd)
 
+### Supply and Demand Roles
+
+Each side of the _GunnsFluidDistributed2Waybus_ pair takes one of two roles: Supply or Demand:
+* The roles can swap during runtime, to keep the Supply role on the model side that has the larger fluid capacitance.  This helps ensure stability between the models in the presence of transport lag around the data exchange network.
+* The pair of _GunnsFluidDistributed2Waybus_ negotiate these role swaps between themselves, requiring no action from the user other than supplying the local model's capacitance to its _GunnsFluidDistributed2Waybus_.
+  * The roles swap when the Supply side finds itself to have less than 80% of the Demand side's capacitance.  This 80% threshold provides a buffer to avoid excess role swapping when the two sides have similar capacitance and the capacitances are noisy, while still providing enough stability.  The worst-case stability scenario is when the Supply side has a steady capacitance right above the 80% threshold, with large data transport lag around the data exchange network.  In such a case, the Demand side's flow rate limit (described below) is at its smallest value, producing the highest restriction on the flow rate, which ensures stability.
+* The Supply and Demand roles do not imply flow direction.  Fluid always flows across the interface from the higher pressure to the lower pressure side, regardless of these roles.
+* The fluid flow rate value that is sent from the Demand role to the Supply role has a sign convention that indicates the flow direction: positive values are flow from the Supply side to the Demand side.  In the example picture above, where the air is flowing through the vestibule volume interface from the Demand to the Supply side, this value would be negative.
+* The Supply role owns the state of the fluid in the interface volume, while the Demand role owns the fluid flow rate across the interface.
+* The Supply role sends the state of the fluid in the interface volume to the Demand role, which applies it as a boundary condition to its local model.
+* The Demand role sends the rate of fluid flow across the interface to the Supply role, which applies it as a boundary condition to its local model.
+* The Demand role calculates a limit on the maximum absolute value of the interface flow rate to ensure stability between the models.
+  * This limit is a function of the relative capacitances of both sides, and the measured transport lag around the data exchange network.
+  * The limit reduces as the Supply-side capacitance shrinks relative to the Demand-side capacitance, and it reduces as the transport lag increases.
+
+# Interfaces
+
+### Local Code Interfaces
+
 This summarizes the operations in the interface between the local model and the _GunnsFluidDistributed2Waybus_.  Taken from the _GunnsFluidDistributed2Waybus.hh_ comments: The order of operations between the local model and this object during each model step should be:
 1.  this->mInData updated with incoming data from the interface data network.
 2.  Model calls this->processInputs()
@@ -41,8 +60,32 @@ This summarizes the operations in the interface between the local model and the 
 12. Model calls this->popNotification() recursively until no notifications left, transfers notification to the sim's messaging system as desired.
 13. this->mOutData transmitted across the interface data network to the other side.
 
-TODO: 
-* notes on Supply & Demand roles
+This list details the public attributes and methods in _GunnsFluidDistributed2Waybus_ that the local model can use:
+
+**TODO**
+
+### Distributed Data Interfaces
+
+Each _GunnsFluidDistributed2Waybus_ has 2 instances of the _GunnsFluidDistributed2WayBusInterfaceData_ class for communicating with its paired counterpart in the other simulation. These instances are called _mOutData_, for sending data out to the other side, and _mInData_, for receiving data from the other side. Each instance's _mOutData_ should be written to the other side's _mInData_ via the data exchange interface (HLA, etc.) When using HLA, these terms map directly to the HLA Federate Object Model (FOM). The data contents are driven by the _GunnsFluidDistributed2Waybus_, so the user doesn't need to interact with these. We detail the data attributes here for reference:
+
+* **mDemandMode** (bool) This side indicates whether the sender is in the Demand role (true) or Supply (false).
+* **mFrameCount** (uint32) The sender increments this integer by one each time it is updated.  This is used in the data transport lag measurement.
+* **mFrameLoopback** (uint32) This is a reflection of the received mFrameCount back to the other side.  This is used in the data transport lag measurement.
+* **mCapacitance** (double) This is the fluid capacitance (mol/Pa) of the local side model to flow.  This is how many moles of fluid would be added to raise the local model pressure by one Pascal.  More on capacitance below.
+* **mSource** (double) This represents the Supply pressure (Pa) or Demand flow rate (mol/s), depending on the Supply/Demand role of the sender.
+* **mEnergy** (double) This represents either fluid temperature (K) or specific enthalpy (J/kg) -- both sides should agree on which parameter to use, and use the same parameter on both sides.
+* **mMoleFractions** (double*) Array of mole fractions of the bulk constituents in the fluid mixture.  Bulk constituents are those that contribute significantly to the mixed fluid properties, such as specific heat, specific enthalpy, etc.  Both sides must agree on how many bulk compounds there are and in which order they are represented in this array.  The sum of all *mMoleFractions* and *mTcMoleFractions* must always be exactly 1.  All individual components in this array must always be >= 0.  
+* **mTcMoleFractions** (double*) Array of mole fractions of the trace compounds in the fluid mixture.  Trace compounds are those that are in low enough concentrations that their contribution to the mixed fluid properties can be ignored.  Both sides must agree on how many bulk compounds there are and in which order they are represented in this array.  We usually consider any compound that will never have a concentration of more than 1 part per thousand to be a trace compound.  So in a normal 'air' mixture, CO2 and H2O are bulk compounds, but NH3 and CHN are usually trace compounds.  The sum of all *mMoleFractions* and *mTcMoleFractions* must always be exactly 1.  All individual components in this array must always be >= 0.  
+
+**TODO**: 
 * notes on stability and why we do it this way
 * link to detailed how to compute Capacitance page
 
+# Assumptions & Limitations
+
+* The distributed models do not have to update at the same rate. However, conservation of mass & energy is modeled more accurately if both models run at the same rate and use the same numerical integration of fluid flow. As an example, GUNNS fluid models traditionally run at 10 Hz (although this varies by project) and always use backwards-Euler integration.
+* Energy is not conserved if the _Energy_ data exchange parameter represents temperature, instead of enthalpy, and the fluid properties models on both sides of the interface do not have the same temperature-enthalpy relationship.  Therefore, to better conserve energy, it's recommended to transfer the _Energy_ term as specific enthalpy.  However, temperature can be directly sensed by real-world sensors, whereas enthalpy cannot.  If you transfer enthalpy instead of temperature, and the fluid properties models are not the same, then a temperature sent by one side does not show up with the same temperature at the other side, and this can appear to your users as a standing temperature difference across the interface.  So you must choose to either have a discrepancy in sensed temperatures or conservation of energy, unless both models have identical fluid properties.  This is really a limitation of the fluid properties models and not this interface.
+* Mass and energy are briefly not conserved when the Supply & Demand roles swap while there is a flow rate.  This is because the side initiating the role swap from Supply to Demand drops the subsequent demanded flow rates received from the other side, until the other side gets around to switching from Demand to Supply.  The amount of mass & energy loss/gain is proportional to the flow rate and the transport lag around the data exchange loop.  However, this is not a serious problem, because the role swaps should only occur rarely, when the models are undergoing large configuration changes.
+* Mass and energy are not conserved when the data exchange network (HLA, etc.) drops or doubles data frames.
+* In bad stability configurations, such as when C<sub>s</sub> / C<sub>d</sub> = 0.8 and large data transport lag, the demand flow rate limit applied by the Demand side can damp the flow to unrealistically low values.
+* This interface only supports bulk fluid flow across the interface, and doesn't support free molecular diffusion where different species diffuse in opposite directions based on their partial pressures.
