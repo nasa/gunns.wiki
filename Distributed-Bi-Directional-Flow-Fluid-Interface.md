@@ -4,7 +4,7 @@
 
 # Introduction
 
-This page describes the generic bi-directional flow fluid interface provided with the GUNNS repository.  This is a generic C++ model to integrate two separate fluid models at an interfacing volume.  This code has no dependencies on GUNNS, Trick, or any other libraries besides ANSI-standard C++.  It is intended for use in both GUNNS/Trick and non-GUNNS/Trick simulations and power models.
+This page describes the generic bi-directional flow fluid interface provided with the GUNNS repository.  This is a generic C++ model to integrate two separate fluid models at an interfacing volume.  This code has no dependencies on GUNNS, Trick, or any other libraries besides ANSI-standard C++.  It is intended for use in both GUNNS/Trick and non-GUNNS/Trick simulations and fluid models.
 
 The code for this interface is in _gunns/core/GunnsFluidDistributed2WayBus.hh_, _.cpp_, and its base class is in _gunns/core/GunnsDistributed2WayBusBase.hh, .cpp_. For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsFluidDistributedIf]], which takes care of most of the additional considerations, such as Capacitance and applying the boundary conditions, automatically.  Refer to its link help page: [[GunnsFluidDistributedIf]] for use in GUNNS models.  But this Wiki article is mainly intended for the non-GUNNS users.  Non-GUNNS models should wrap the _GunnsFluidDistributed2WayBus_ code in a custom code layer that integrates it into their model and simulation environment.  Then there are additional considerations for operating it, detailed in this article.
 
