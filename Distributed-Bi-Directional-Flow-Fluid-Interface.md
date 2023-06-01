@@ -60,9 +60,26 @@ This summarizes the operations in the interface between the local model and the 
 12. Model calls this->popNotification() recursively until no notifications left, transfers notification to the sim's messaging system as desired.
 13. this->mOutData transmitted across the interface data network to the other side.
 
-This list details the public attributes and methods in _GunnsFluidDistributed2Waybus_ that the local model can use:
+This list details the public attributes and methods in _GunnsFluidDistributed2Waybus_ that the local model should access:
+
+* _void **initialize**(const bool isPairMaster, const unsigned int nIfBulk, const unsigned int nIfTc)_: This initializes the interface and should be called exactly one during sim startup.  The _isPairMaster_ tells this side of the interface whether it is the 'master' side of the pair - both sides should negotiate in advance who is the master and who is not.  This is only used for a tiebreaker in negotiations of the initial Supply/Demand roles between the sides.  The _nIfBulk_ and _nIfTc_ arguments specify how big the bulk fluid and trace compound mixture arrays are in the data exchange network (HLA FOM, etc.)
+* void **processInputs()**
 
 **TODO**
+        /// @brief Returns the limit on max flow between the Demand-side model and the interface volume.
+        double computeDemandLimit(const double timestep, const double demandSidePressure);
+        /// @brief Returns the stability filter gain used in the Demand-side flow rate limit.
+        double getDemandLimitGain() const;
+        /// @brief Special processing of data outputs from the model after the network update.
+        void processOutputs(const double capacitance);
+        /// @brief Sets the outgoing fluid state of the interface volume when in the Supply role.
+        void setFluidState(const GunnsFluidDistributed2WayBusFluidState& fluid);
+        /// @brief Gets the incoming fluid state of the interface volume when in the Demand role.
+        bool getFluidState(GunnsFluidDistributed2WayBusFluidState& fluid) const;
+        /// @brief Sets the outgoing state of flows to/from the interface volume when in the Demand role.
+        void setFlowState(const GunnsFluidDistributed2WayBusFlowState& flow);
+        /// @brief Gets the incoming state of flows to/from the interface volume when in the Supply role.
+        bool getFlowState(GunnsFluidDistributed2WayBusFlowState& flow) const;
 
 ### Distributed Data Interfaces
 
