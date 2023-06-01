@@ -1,12 +1,20 @@
-**NOTE this page is in work**
-
 ### Table of Contents
+
+* [Introduction](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#introduction)
+  * [Distributed Models Example](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#distributed-models-example)
+  * [Quick Summary of Use](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#quick-summary-of-use)
+  * [Supply and Demand Roles](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#supply-and-demand-roles)
+* [Interfaces](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#interfaces)
+  * [Local Code Interfaces](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#local-code-interfaces)
+  * [Distributed Simulation Interfaces](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#distributed-simulation-interfaces)
+* [See Also](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#see-also)
+* [Assumptions & Limitations](https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface/_edit#assumptions-limitations)
 
 # Introduction
 
 This page describes the generic bi-directional flow fluid interface provided with the GUNNS repository.  This is a generic C++ model to integrate two separate fluid models at an interfacing volume.  This code has no dependencies on GUNNS, Trick, or any other libraries besides ANSI-standard C++.  It is intended for use in both GUNNS/Trick and non-GUNNS/Trick simulations and fluid models.
 
-The code for this interface is in _gunns/core/GunnsFluidDistributed2WayBus.hh_, _.cpp_, and its base class is in _gunns/core/GunnsDistributed2WayBusBase.hh, .cpp_. For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsFluidDistributedIf]], which takes care of most of the additional considerations, such as Capacitance and applying the boundary conditions, automatically.  Refer to its link help page: [[GunnsFluidDistributedIf]] for use in GUNNS models.  But this Wiki article is mainly intended for the non-GUNNS users.  Non-GUNNS models should wrap the _GunnsFluidDistributed2WayBus_ code in a custom code layer that integrates it into their model and simulation environment.  Then there are additional considerations for operating it, detailed in this article.
+The code for this interface is in _gunns/core/GunnsFluidDistributed2WayBus.hh_, _.cpp_, and its base class is in _gunns/core/GunnsDistributed2WayBusBase.hh, .cpp_. For use in GUNNS models, this interface is wrapped by the GUNNS link [[GunnsFluidDistributedIf]], which takes care of most of the additional considerations, such as [[capacitance|Distributed Bi Directional Flow Fluid Interface Capacitance]] and applying the boundary conditions, automatically.  Refer to its link help page: [[GunnsFluidDistributedIf]] for use in GUNNS models.  But this Wiki article is mainly intended for the non-GUNNS users.  Non-GUNNS models should wrap the _GunnsFluidDistributed2WayBus_ code in a custom code layer that integrates it into their model and simulation environment.  Then there are additional considerations for operating it, detailed in this article.
 
 For each fluid connection between distributed models, a _GunnsFluidDistributed2WayBus_ is instantiated in each model, on its side of the interface.  The _GunnsFluidDistributed2WayBus_ is designed to integrate with another instance of itself, its counterpart in the other model.  They communicate with data objects that are transported between them by the distributed simulation data network such as [High Level Architecture](https://en.wikipedia.org/wiki/High_Level_Architecture) or [Functional Mock-up Interface](https://en.wikipedia.org/wiki/Functional_Mock-up_Interface).  The paired _GunnsFluidDistributed2WayBus_ negotiate and handshake which side owns the state of the interface volume (the _Supply_ role), while the other side (the _Demand_ role) computes flow between its model and the interface volume.  This allows fluid to flow between the models through the interface in either direction, from the high-pressure side to the low-pressure side.  More on the Supply & Demand roles below.
 
@@ -65,28 +73,13 @@ This list details the public attributes and methods in _GunnsFluidDistributed2Wa
 * _void **initialize**(const bool isPairMaster, const unsigned int nIfBulk, const unsigned int nIfTc)_: This initializes the interface and should be called exactly once during sim startup.  The _isPairMaster_ tells this side of the interface whether it is the 'master' side of the pair - both sides should negotiate in advance who is the master and who is not.  This is only used for a tiebreaker in negotiations of the initial Supply/Demand roles between the sides.  The _nIfBulk_ and _nIfTc_ arguments specify how big the bulk fluid and trace compound mixture arrays are in the data exchange network (HLA FOM, etc.)
 * _void **processInputs()**_: This should be called once each local model step, to process the input data received in _mInData_ from the data exchange network.  This updates the frame counters in _mOutData_, computes the measured data transport lag, and does some of the role swap logic.  This is where we'll switch from Demand to Supply if the other side has initiated its swap from Supply to Demand.  The result of this call is that the interface can be in a different role, so this call should be followed by calling isInDemandRole() to confirm which role we're now in.
 * _bool **isInDemandRole()**_: Returns true if this interface is currently in the Demand role, and false if it is in the Supply role.
-* _bool **getFluidState**(GunnsFluidDistributed2WayBusFluidState& fluid)_: Sets the supplied FluidState object to the received Supply state from the other side, when we are in the Demand role.  This returns true if the supplied FluidState object was updated, otherwise returns false.  If you call this function when in the Supply role, this will not update the supplied FluidState, and will return false.  Other reasons why this would return false is if the incoming data is not valid, or does not represent Supply mode data from the other side.  If we return true, the local model should apply the resulting FluidState object's values to the pressure/energy/mixture boundary condition on the interface volume, in the Demand mode.
-* _bool **getFlowState**(GunnsFluidDistributed2WayBusFlowState& flow)_: Sets the supplied FlowState object to the received Demand state from the other side, when we are in the Supply role.  This returns true if the supplied FlowState object was updated, otherwise returns false.  If you call this function when in the Demand role, this will not update the supplied FlowState, and will return false.  Other reasons why this would return false is if the incoming data is not valid, or does not represent Demand mode data from the other side.  If we return true, the local model should apply the resulting FlowState object's values to the flow boundary condition on the interface volume, in the Supply role.
-* _double **computeDemandLimit**(const double timestep, const double demandSidePressure)_: This should be called by the model when in the Demand role, to return the maximum flow rate that the model should calculate between the local model and the interface location.  **TODO** args...
-
-**TODO**
-
-        /// @brief Sets the outgoing state of flows to/from the interface volume when in the Demand role.
-        void setFlowState(const GunnsFluidDistributed2WayBusFlowState& flow);
-
-
-        /// @brief Pops a notification message off of the queue and returns the remaining queue size.
-        unsigned int popNotification(GunnsDistributed2WayBusNotification& notification);
-
-
-        /// @brief Returns the stability filter gain used in the Demand-side flow rate limit.
-        double getDemandLimitGain() const;
-        /// @brief Special processing of data outputs from the model after the network update.
-        void processOutputs(const double capacitance);
-        /// @brief Sets the outgoing fluid state of the interface volume when in the Supply role.
-        void setFluidState(const GunnsFluidDistributed2WayBusFluidState& fluid);
-        /// @brief Sets the outgoing state of flows to/from the interface volume when in the Demand role.
-        void setFlowState(const GunnsFluidDistributed2WayBusFlowState& flow);
+* _bool **getFluidState**(GunnsFluidDistributed2WayBusFluidState& fluid)_: Sets the supplied FluidState object reference equal to the received Supply state from the other side, when we are in the Demand role.  This returns true if the supplied FluidState object was updated, otherwise returns false.  If you call this function when in the Supply role, this will not update the supplied FluidState, and will return false.  Other reasons why this would return false is if the incoming data is not valid, or does not represent Supply mode data from the other side.  If we return true, the local model should apply the resulting FluidState object's values to the pressure/energy/mixture boundary condition on the interface volume, in the Demand mode.
+* _bool **getFlowState**(GunnsFluidDistributed2WayBusFlowState& flow)_: Sets the supplied FlowState object reference equal to the received Demand state from the other side, when we are in the Supply role.  This returns true if the supplied FlowState object was updated, otherwise returns false.  If you call this function when in the Demand role, this will not update the supplied FlowState, and will return false.  Other reasons why this would return false is if the incoming data is not valid, or does not represent Demand mode data from the other side.  If we return true, the local model should apply the resulting FlowState object's values to the flow boundary condition on the interface volume, in the Supply role.
+* _double **computeDemandLimit**(const double timestep, const double demandSidePressure)_: This should be called by the model when in the Demand role, to return the limit that the model should apply to its calculation of flow rate between the local model and the interface location.  The _timestep_ argument is the timestep of the local model udpate.  The _demandSidePressure_ argument is the pressure on the Demand side of the interface location.  In the picture above, this would be the 'VV' volume across the hatch from the VV vestibule volume.
+* _void **setFluidState**(const GunnsFluidDistributed2WayBusFluidState& fluid)_: Copies the given FluidState of the Supply side volume to the _mOutData_ object for output to the data exchange network.  This should only be called in the Supply role.  If called when in the Demand role, this interface will add a warning message to its notification queue, and will not update its _mOutData_.
+* _void **setFlowState**(const GunnsFluidDistributed2WayBusFlowState& flow)_: Copies the given FlowState between the Demand side model and the interface volume to the _mOutData_ object for output to the data exchange network.  This should only be called in the Demand role.  If called when in the Supply role, this interface will add a warning message to its notification queue, and will not update its _mOutData_.
+*_void **processOutputs**(const double capacitance)_: Loads the given capacitance value into _mOutData_, and swap roles from Supply to Demand role if the new capacitance value is <80% of the other side's capacitance.  Because this call can result in the role changing, this should be followed by another call to _isInDemandRole()_ to confirm the new role and adjust the local model if needed.
+* _unsigned int **popNotification**(GunnsDistributed2WayBusNotification& notification)_: This sets the given Notification object reference equal to the notification data at the top of the notifications queue, and deletes the top notification from the queue.  Finally, it returns the number of notifications left in the queue.  Each pass of your local model, you can call this function recursively until it returns a queue size of zero, forwarding each notification to your simulation message system as desired.
 
 ### Distributed Data Interfaces
 
@@ -95,15 +88,16 @@ Each _GunnsFluidDistributed2Waybus_ has 2 instances of the _GunnsFluidDistribute
 * **mDemandMode** (bool) This side indicates whether the sender is in the Demand role (true) or Supply (false).
 * **mFrameCount** (uint32) The sender increments this integer by one each time it is updated.  This is used in the data transport lag measurement.
 * **mFrameLoopback** (uint32) This is a reflection of the received mFrameCount back to the other side.  This is used in the data transport lag measurement.
-* **mCapacitance** (double) This is the fluid capacitance (mol/Pa) of the local side model to flow.  This is how many moles of fluid would be added to raise the local model pressure by one Pascal.  More on capacitance below.
+* **mCapacitance** (double) This is the fluid capacitance (mol/Pa) of the local side model to flow.  This is how many moles of fluid would be added to raise the local model pressure by one Pascal.  [[More on capacitance here||Distributed Bi Directional Flow Fluid Interface Capacitance]].
 * **mSource** (double) This represents the Supply pressure (Pa) or Demand flow rate (mol/s), depending on the Supply/Demand role of the sender.
 * **mEnergy** (double) This represents either fluid temperature (K) or specific enthalpy (J/kg) -- both sides should agree on which parameter to use, and use the same parameter on both sides.
 * **mMoleFractions** (double*) Array of mole fractions of the bulk constituents in the fluid mixture.  Bulk constituents are those that contribute significantly to the mixed fluid properties, such as specific heat, specific enthalpy, etc.  Both sides must agree on how many bulk compounds there are and in which order they are represented in this array.  The sum of all *mMoleFractions* and *mTcMoleFractions* must always be exactly 1.  All individual components in this array must always be >= 0.  
 * **mTcMoleFractions** (double*) Array of mole fractions of the trace compounds in the fluid mixture.  Trace compounds are those that are in low enough concentrations that their contribution to the mixed fluid properties can be ignored.  Both sides must agree on how many bulk compounds there are and in which order they are represented in this array.  We usually consider any compound that will never have a concentration of more than 1 part per thousand to be a trace compound.  So in a normal 'air' mixture, CO2 and H2O are bulk compounds, but NH3 and CHN are usually trace compounds.  The sum of all *mMoleFractions* and *mTcMoleFractions* must always be exactly 1.  All individual components in this array must always be >= 0.  
 
-**TODO**: 
-* notes on stability and why we do it this way
-* link to detailed how to compute Capacitance page
+# See Also
+
+* [[Interface Capacitance|Distributed Bi Directional Flow Fluid Interface Capacitance]] - more details on capacitance and how to calculate it here.
+* [[Interface Design|Distributed Bi Directional Flow Fluid Interface Design]] - more background about this interface design here.
 
 # Assumptions & Limitations
 
