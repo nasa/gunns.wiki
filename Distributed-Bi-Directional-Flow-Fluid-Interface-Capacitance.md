@@ -1,4 +1,12 @@
-**TODO this page is in work**
+### Table of Contents
+
+* [[What is Capacitance|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#what-is-capacitance]]
+* [[Calculating Capacitance for the Interface|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#calculating-capacitance-for-the-interface]]
+  * [[Multi-Volume Systems|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#multi-volume-systems]]
+  * [[Interactions with other Interfaces|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#interactions-with-other-interfaces]]
+* [[Examples|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#examples]]
+* [[Equations for Capacitance in a Volume|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#equations-for-capacitance-in-a-volume]]
+* [[See Also|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#see-also]]
 
 # What is Capacitance
 
@@ -36,7 +44,9 @@ Here is the ISS+VV example from the [[GunnsFluidDistributed2WayBus interface|Dis
 
 ![Distributed_Fluid_Capacitance_Examples](https://github.com/nasa/gunns/assets/47796628/20ea4ab6-c322-451b-87b6-d7cc57ade567)
 
-**TODO** illustrate a liquid coolant loop HX exmaple...
+Below we show an example liquid coolant loop, where the heat exchanger is in another model, across the HLA interface, from the pump/accumulator package.  In this case, since liquid has very little capacitance, most of the capacitance in this system comes from the flexible volume within the accumulator, and the lines themselves have almost zero capacitance.  Also, the heat exchanger side, having only fixed lines, would have almost zero capacitance, and therefore would always be in the Demand role.
+
+![Distributed_Fluid_Capacitance_Examples_2](https://github.com/nasa/gunns/assets/47796628/ebd891d0-6193-4861-adbc-d3f106121930)
 
 # Equations for Capacitance in a Volume
 
