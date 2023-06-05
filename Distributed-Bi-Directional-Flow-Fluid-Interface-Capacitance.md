@@ -2,52 +2,72 @@
 
 # What is Capacitance
 
-This article describes the fluid capacitance used by the _GunnsFluidDistributed2WayBus_ and how to calculate it for your local model.
+This article describes the fluid capacitance used by the [[GunnsFluidDistributed2WayBus interface|Distributed Bi Directional Flow Fluid Interface]] and how to calculate it for your local model.
 
-In general, the fluid capacitance, _C_, at a location is the amount of fluid moles, _n_, added to the location to raise its pressure, _p_,  by unit.  We can write this as _C = dn/dp_, and we use the base SI units of (mol/Pa).
+In general, the fluid capacitance, _C_, at a location is the amount of fluid moles, _n_, added to the location to raise its pressure, _p_,  by unit.  We can write this as _C = dn/dp_, and we use the base SI units of (mol/Pa).  See the equations for calculating capacitance of a single volume in the section below, but realize that the capacitance we're after is more complicated than that of a single volume.
 
-What we're after for this interface is more akin to what GUNNS calls 'network capacitance'.  This considers that the model likely has more than one location (more than one volume), and when you add that mole of fluid to one location, some of that fluid spreads out to the rest of the model, thus affecting your _C_.
+Both sides need to know how much each side's pressure will change in response to a given amount of flow across the interface.  This helps maintain stability, by a) limiting the Demand-side's calculated flow rate to avoid overshooting the equilibrium pressure too much, and b) both sides knowing each other's capacitance allows them to negotiate swapping Supply & Demand roles to keep the Supply role on the side with the larger capacitance.
 
-The interface needs to know specifically what the _dn/dp_ is _**over one timestep**_.  In other words, if you add a mole of fluid to your model, and allow it to spread throughout the rest of your model over one timestep, what is the resulting change in pressure over that timestep?  This depends on how fast the fluid spreads throughout your model.  If you model the various valves, hatches & pipes in your systems as perfect conductors that don't restrict flow through them at all, then the fluid spreads out instantly and you don't have to consider the timestep.  However if you model those components realistically such that they flow a finite amount of fluid as some function of the delta-pressure across them, then it takes time for your model to return to steady-state after adding that one mole of fluid, likely more time than a single timestep.
+There are a few important features we need in the capacitance for this interface, which we'll detail further below:
 
-So, the best way to calculate your capacitance is to perform a mock solution of your model - do a 'what-if' update of your model on the side.  Take your initial model pressure, _p<sub>0</sub>_.  Add a mole of fluid to your model, and solve the model for a new mock pressure _p<sub>mock</sub>_ after one time step.  Then compute the capacitance as:
+* The interface needs to know the capacitance of the entire local model, at the interface location.  Therefore this must consider that some of the added mole spreads out throughout the other connected volumes in the local model.  
+* It must reflect the _dn/dp_ over exactly one timestep,
+* It must not include the effective capacitance added to the local model by this interface when it is in Demand mode, or any other interfaces in Demand mode.
 
-C = dn/dp = 1/(p<sub>mock</sub> - p<sub>0</sub>)
+# Calculating Capacitance for the Interface
 
-Then throw away that mock solution and return your model to its real _p<sub>0</sub>_ state.
+### Multi-Volume Systems
 
-[[More about GUNNS network capacitance here|Network_Capacitance]].  This is GUNNS-specific and doesn't apply exactly to a non-GUNNS model, but helps explain the concept.
+Your model likely has more than one volume, connected to the interface location by flow restrictions such as pipes, valves, hatches, etc. that can open and close during runtime.  For this reason, the capacitance at the interface changes when any of those flow restrictions change, such as valves & hatches opening or closing, pipes & filters getting clogged, etc.  The capacitance of fluid in any volume also changes with the fluid temperature and flexible volume, and for non-ideal fluids, its mixture and density.  Depending on how many of these effects are in your model, the capacitance of the entire model as seen by the interface might be impossible to calculate by hand.  So, we recommend this method as a general solution of the interface capacitance:
 
-[[More about fluid capacitance and how it relates to volume and compressibility here.|Fluid_Capacitance]]
+The best way to calculate your capacitance is to perform a mock solution of your model - do a 'what-if' update of your model on the side.  Take your initial model pressure, _p<sub>0</sub>_.  Add a mole of fluid to your model, and solve the model for a new mock pressure _p<sub>mock</sub>_ _after one time step_, considering all the flows throughout the model, fluid mixing and updated fluid mixture properties.  Then compute the capacitance as:
 
-[[More about the electrical-fluid-thermal analog for capacitance, and how it is implemented in GUNNS here.|Capacitance]]
+**<p align=center>C = 1/(p<sub>mock</sub> - p<sub>0</sub>)</p>**
+
+Then throw away that mock solution and return your model to its normal modeled state.  Pass the new value of _C_ to the interface's _processOutputs_ function.
 
 ### Interactions with other Interfaces
 
 **TODO** also don't apply capacitance from Supplies...
 
-### Equations for capacitance in a volume
+# Equations for Capacitance in a Volume
 
-If your model only has one homogenous volume in it, then you can calculate the capacitance directly.
+You can directly calculate the capacitance of a single volume, shown below.  However, if your model has multiple volumes connected by flow restrictions, then the capacitance value needed by the interface is much more complicated than this.
 
 For ideal gasses at constant volume _V_ and temperature _T_, the capacitance derives straight from the ideal gas law:
 
-pV = nRT
+<p align=center>pV = nRT</p>
 
-n = pV/RT
+<p align=center>n = pV/RT</p>
 
-C = dn/dp = d(pV/RT)/dp
+<p align=center>C = dn/dp = d(pV/RT)/dp </p>
 
-**C = V/RT,** with _R_ being the universal gas constant.
+**<p align=center>C = V/RT,</p>**
+
+with _R_ being the universal gas constant.
 
 For ideal gas in a non-constant volume as a function of pressure _V = f(p)_, such as an inflatable:
 
-**C = (f + f'p) / RT**
+**<p align=center>C = (f + f'p) / RT</p>**,
+
+with _f'_ being the derivative of _f(p)_ with respect to pressure.
 
 For non-ideal fluids in a constant volume, where you can describe the compressibility as change in density, _&rho;_, over change in pressure: _d&rho;/dp_, capacitance is:
 
-**C = (V/MW) * d&rho;/dp**, with _MW_ being the fluid molecular weight to convert from mass density &rho; to moles.
+**<p align=center>C = (V/MW) * d&rho;/dp</p>**,
+
+with _MW_ being the fluid molecular weight to convert from mass density &rho; to moles.
 
 For non-ideal fluids in the above inflatable volume:
 
-**C = (f * d&rho;/dp + &rho;f') / MW**
+**<p align=center>C = (f * d&rho;/dp + &rho;f') / MW</p>**
+
+This is especially important for liquid systems: since liquids have very low compressibility, most of the capacitance in the system comes from the flexible liquid volume in accumulator bottles, stretchy lines/balloons, or open containers.
+
+# See Also
+
+[[More about fluid capacitance and how it relates to volume and compressibility here.|Fluid_Capacitance]]
+
+[[More about the electrical-fluid-thermal analog for capacitance, and how it is implemented in GUNNS here.|Capacitance]]
+
+What we're after for this interface is more akin to what GUNNS calls 'network capacitance'.  [[More about GUNNS network capacitance here|Network_Capacitance]].  This is GUNNS-specific and doesn't apply exactly to a non-GUNNS model, but helps explain the concept.
