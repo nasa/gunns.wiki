@@ -28,7 +28,15 @@ Then throw away that mock solution and return your model to its normal modeled s
 
 ### Interactions with other Interfaces
 
-**TODO** also don't apply capacitance from Supplies...
+An interface in Demand mode adds real capacitance to the local model, because it constrains the model pressure at its location.  However, it is important that this effect **not** be included in its own capacitance calculation, or the capacitance calculation for any other interfaces exposed to it through flow pathways.  If the capacitance included the Demand role interfaces, then it could create a feedback loop in the capacitances between the models that artificially amplifies their capacitance values to be much larger than their real capacitance, defeating the interface's stability.
+
+# Examples
+
+Here is the ISS+VV example from the [[GunnsFluidDistributed2WayBus interface|Distributed Bi Directional Flow Fluid Interface]] article, showing what is included in each of the 4 _GunnsFluidDistributed2WayBus_:
+
+![Distributed_Fluid_Capacitance_Examples](https://github.com/nasa/gunns/assets/47796628/20ea4ab6-c322-451b-87b6-d7cc57ade567)
+
+**TODO** illustrate a liquid coolant loop HX exmaple...
 
 # Equations for Capacitance in a Volume
 
