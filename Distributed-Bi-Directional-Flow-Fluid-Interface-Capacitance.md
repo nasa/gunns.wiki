@@ -1,12 +1,12 @@
 ### Table of Contents
 
-* [[What is Capacitance|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#what-is-capacitance]]
-* [[Calculating Capacitance for the Interface|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#calculating-capacitance-for-the-interface]]
-  * [[Multi-Volume Systems|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#multi-volume-systems]]
-  * [[Interactions with other Interfaces|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#interactions-with-other-interfaces]]
-* [[Examples|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#examples]]
-* [[Equations for Capacitance in a Volume|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#equations-for-capacitance-in-a-volume]]
-* [[See Also|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/_edit#see-also]]
+* [[What is Capacitance|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/#what-is-capacitance]]
+* [[Calculating Capacitance for the Interface|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/#calculating-capacitance-for-the-interface]]
+  * [[Multi-Volume Systems|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/#multi-volume-systems]]
+  * [[Interactions with other Interfaces|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/#interactions-with-other-interfaces]]
+* [[Examples|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/#examples]]
+* [[Equations for Capacitance in a Volume|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/#equations-for-capacitance-in-a-volume]]
+* [[See Also|https://github.com/nasa/gunns/wiki/Distributed-Bi-Directional-Flow-Fluid-Interface-Capacitance/#see-also]]
 
 # What is Capacitance
 
