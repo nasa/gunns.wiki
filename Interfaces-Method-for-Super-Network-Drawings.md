@@ -24,7 +24,8 @@ To illustrate, the connections made between these two sub-networks, using the In
 Some details about setting up these Sub-Network Interfaces:
 
 * You can have any number of Sub-Network Interfaces in a sub-network.
-* Each Sub-Network Interface must have a unique name in its sub-network.  These names are what you see in the super-network drawing, so we recommend using descriptive names for the things they interface.  These names are not C/C++ variables, so they can have spaces in them, etc.
+* Each Sub-Network Interface must have a unique name in its sub-network, unless they are duplicated Interfaces (below).  These names are what you see in the super-network drawing, so we recommend using descriptive names for the things they interface.  These names are not C/C++ variables, so they can have spaces in them, etc.
+* Duplicated Sub-Network Interfaces are allowed.  A duplicate Interface is when two or more Interfaces have the exact same name, nodes and node keys.  This might be useful in a large, complicated sub-network drawing that has links on opposite sides of the drawing that need to connect to the same Interface, and it is clearer or more convenient to have copies of the same Interface near each side for them to connect to.
 * A Sub-Network Interface can contain normal numbered nodes, reference nodes, or ground nodes.
 * A Sub-Network Interface can contain 1 or more nodes.
 * The Sub-Network Interface shape is found in the gunns/draw/libraries/GUNNS_Super.xml shape library.  Drag it into your network, change its name, and move nodes into it.
@@ -52,6 +53,7 @@ In the super-network drawing, you connect Sub-Network Interfaces together with t
 * You can connect more than 2 interfaces together, provided the above rules are met.
 * Whereas the node Keys must match between all connected interfaces, the interface container names do not have to match.
 * Note that you cannot use both Super-Port connections and Sub-Network Interface connections in the same super-network drawing.  This would be  trying to use both the Super-Ports Method and Interface Method, which would defeat the purpose of using the Interface Method.  The _supexport.py_ script will error out if you try to use both in the same super-network drawing.
+* Duplicate Sub-Network Interfaces in a sub-network drawing (above) are not copied into the super-network drawing -- only the original, or first of them is.  The link connections to the duplicate Interfaces are stored in the original instance, so no information is lost.  This simplifies the super-network drawing by eliminating duplicate copies of the same interface.
 
 This illustrates an example of 3 interfaces connected together.  We show the example Key values, but they would actually be attributes of the node shapes, as described above:
 
