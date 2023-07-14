@@ -5,7 +5,10 @@
 # Final update to compile libs:
 ## make sure all new source folders are in the lib makefiles
 ## check linux (gcc) and OSX (clang) compilations, clean up all compile warnings
+# Check all code Trick library dependencies:
+## Run the sims/SIM_class_test_compile/test_all.py script
 # Final check all UT's and test sims
+## Run the test/make_all_ut.sh script
 # Update wiki:
 ## Document new features
 ## Add new GunnsDraw shape help pages
