@@ -71,10 +71,10 @@ GUNNS is well-established as a training simulation tool in NASA's Flight Operati
 ** Next-generation space suit sims (xEMU)
 ** Moon/Mars habitat & ISRU design & tech demonstration studies
 * NASA Commercial Crew Program:
-** Boeing's Starliner vehicle trainer
+** Boeing Starliner vehicle trainer
 ** NASA/EG's validation sim for SpaceX Falcon 9/Crew Dragon GN&C
 * NASA Commercial Cargo Program:
-** Sierra Nevada's Dreamchaser vehicle trainer
+** Sierra Space Dreamchaser vehicle trainer
 * NASA Commercial Lunar Payload Services Program:
 ** Intuitive Machines Nova-C lander sim
 
