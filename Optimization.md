@@ -2,6 +2,16 @@
 
 GUNNS includes code to help you automatically optimize, or tune, your models.  This code resides in the _gunns/core/optimization/_ folder.  An optimization scheme is selected from the set of schemes we have implemented.  So far we have implemented two schemes, described below, but we may implement more in the future.  The optimization uses [Trick Monte Carlo](https://nasa.github.io/trick/tutorial/ATutMonteCarlo) to run your model in batch runs, allowing the optimization scheme to improve the model tuning towards achieving a desired set of model outputs.
 
+# Features
+
+* Serial or parallel processing
+* Static or dynamic input driver and output target data
+* Monte carlo manager can be adapted to non-Trick environments
+* Modular, plug-and-play optimizers 
+* Optional constraints between input variables
+* Adjustable verbosity level for more or less verbose output to the console (for debugging)
+* 
+
 # Optimizers
 
 [[Particle Swarm Optimization]]
@@ -10,7 +20,54 @@ GUNNS includes code to help you automatically optimize, or tune, your models.  T
 
 # How to Use
 
-TBD in work...
+These instructions are for the Trick environment.
+
+* Add the optimization capability to your sim:
+  * Add a GunnsOptimMonteCarlo object to the sim.  See _gunns/sims/SIM_mc/S_define_ for an example.
+  * Add a scheduled job running before the set of models to be optimized, calling the GunnsOptimMonteCarlo object's updateSlaveInputs() 
+function.  This should be in the same thread and called with the same scheduled job rate as the optimized models.
+  * Add a similar scheduled job running after the models, calling the updateSlaveOutputs() function.
+  * Build the Trick sim.
+* Prepare your model inputs:
+  * Model inputs can either static, or dynamic (varying over time).
+  * For static inputs, simply configure them as initial conditions like you normally would, by input file or default data, etc.
+  * For dynamic inputs, create a data file in your sim folder called _input_driver_data.csv_ that describes their trajectories over time:
+    * See _gunns/sims/SIM_mc/input_driver_data.csv_ for an example.
+    * The data should be comma-delimited.
+    * The first column should be the time tag.  The GUNNS optimization doesn't actually use this column or sync the inputs to the given time - rather the inputs are read from the file sequentially starting at the beginning of each run.  However, the GUNNS optimization expects this column to be in the file.
+    * The subsequent columns should have the data for the input driver variables.
+    * You can create this file by taking an ascii-formatted Trick data log, and deleting the columns you don't need.
+* Prepare your target model outputs:
+  * This is the desired output of the model that you are trying to optimize the model to create, from the given inputs.
+  * These can either be static values, or dynamic (varying over time).
+  * For static outputs, these target values will be given in the input file when we define the Trick monte carlo variables (below).
+  * For dynamic outputs, create a data file in your sim folder called _output_target_data.csv_ that describes their trajectories over time:
+    * See _gunns/sims/SIM_mc/output_target_data.csv_ for an example.
+    * This has the same format as _output_target_data.csv_, described above.  Each row in this output file lists the desired values that the model should produce from the corresponding row in the input driver data.
+* Configure the optimizer in the input file:
+  * See _gunns/sims/SIM_mc/input.py_ for an example.
+  * Define the set of variables to be optimized.  Trick calls these the 'monte carlo variables'.  In our example we call this list _input_vars_.  It is a list of tuples, one tuple describing each variable.  The tuple has these members:
+    * Variable name, a string.  This is the actual Trick variable name as it would appear on Trick View, etc.
+    * Trick units, e.g. 1, m2, ft/s, etc.
+    * Min range.  This is the minimum range of the state space for this variable - the lowest value that the optimizer can consider.
+    * Max range.  This is the maximum range of the state space for this variable - the highest value that the optimizer can consider.  This must be greater than the min range.
+    * Optional constraint object, described below.  If no constraints are desired, then use a value of 0 here.
+  * Defined the set of output variables.  In our example we call this list 'output_vars'.   It is a list of tuples, one tuple describing each variable.  Any number of output variables can be used (1 or more), and this doesn't have to match the number of input variables or input driver variables.  The tuple has these members:
+    * Variable name, a string.  Same as the input variables above.
+    * Static target value.  These are the target model output values for the static output case, described above.  You must include a value here, even if you are using dynamic output values defined by the _output_target_data.csv_ file.
+    * Cost weight.  This controls how much weight is given to this model output in the cost function.  A zero causes this output to be ignored.  Higher values weight this output more importantly than others.
+  * Decide which optimizer to use, and call the GunnsOptimMonteCarlo object's addOptimizer() function with the type of optimizer to use.  The available types are defined in _gunns/core/optimization/GunnsOptimFactory.hh, the _OptimizerType_ enumeration in the _GunnsOptimFactory_ class.
+  * Create a configuration data object for the chosen optimizer type and load its configuration values.
+  * Give this configuration data to the optimizer by calling the GunnsOptimMonteCarlo object's setConfigData function.
+  * Add the slave input variables and run ID term - we recommend just copying this section from our _input.py_ example.
+  * Add the input driver data and output target data to the optimizer.
+  * Enable monte carlo in Trick.
+  * Tell Trick monte carlo how many individual runs there will be, which is read from the optimizer's getNumRuns() function.
+  * Enable parallel processing, if desired.
+  * Tell Trick the simulation stop time of each run.
+* Run the sim with your input file.
+
+Depending on the type of optimizer you choose, it will output its results to various files to the sim folder.
 
 # Examples
 
