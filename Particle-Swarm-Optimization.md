@@ -19,3 +19,32 @@ The cost function improves towards zero over the 100 iterations.  We show the be
 This shows the tuning improving towards the 'truth' values.  We plot the state as the sum of the 2 valve conductances for the X axis and the sum of the 2 conductors as the Y axis:
 
 ![swarm_state_history](https://github.com/nasa/gunns/assets/47796628/b18c8ea9-5013-4fbf-81c4-072eab5a9767)
+
+# Configuration Data
+
+This is the configuration data for the PSO, defined in the GunnsOptimParticleSwarmConfigData class in _gunns/core/optimization/GunnsOptimParticleSwarm.hh_.
+
+* **mNumParticles**: (must be > 0) this is the size of the swarm, the number of particles in the swarm.  We recommend a size of 30 particles for general uses.
+* **mMaxEpoch**: (must be > 0) this is the number of epochs, or iterations of the swarm, that will be run.  We recommend an initial value of 100 epochs.  The total number of monte carlo runs is mNumParticles * mMaxEpoch, i.e. 30 particles by 100 epochs = 3000 total monte carlo runs.  
+* **mInertiaWeight**: (must be > 0) this is the inertia weight of the particles on the first epoch.  We recommend a value of 0.5. 
+* **mInertiaWeightEnd**: (must be > 0) this is the inertia weight of the particles on the final epoch.  We recommend a value of 0.5.  The inertia weight ramps linearly from the initial value to this ending value over the epochs.  This can be used to create an optional 'annealing' effect similar to annealing optimizers, whereby the particles lose energy in later epochs and tend to settle towards their personal best results.
+* **mCognitiveCoeff**: (must be > 0) this weights the particles towards their personal best state instead of the global best.  We recommend a value of 2.0.
+* **mSocialCoeff**: (must be > 0) this weights the particles towards the global best state instead of their personal best.  We recommend a value of 2.0.
+* **mMaxVelocity**: (must be between (0-1)) this limits how fast the particles can traverse the state space, per epoch.  This is the fraction of the state space that can be traversed per epoch, so a value of 0.5 here limits the particles to travel no more than 50% across the state space in any dimension per epoch.  We recommend starting with a value of 0.5, and lowering this in subsequent runs as you fine-tune the optimization.
+* **mRandomSeed**: this is the seed number for the random number generator.  Any value will do, but trying runs with different seeds can sometimes improve your results.
+* **mInitDistribution**: this controls how we initialize the particle positions in the state space.  The options are:
+  * RANDOM: particle positions are given a uniform random distribution.
+  * MIN_MAX_CORNERS: this initializes half the particles at the corner of minimum values for all the state space dimensions, and the other half at the maximum values corner.  This can be a good method to use if the optimized target is likely to be near the minimum or maximum range of the state space.  We recommend using this option for tuning GUNNS fluid conductors.
+  * FILE: this initializes the particle states by reading them from the _pso_state.csv_ file.  This file is output by the PSO, but can also be created by hand to use your own custom initial state here.
+  * FILE_CONTINUOUS: this causes each epoch to initialize its swarm state to the output of the previous epoch state, via the _pso_state.csv_ file.  This is used in our current implementation of the parallel processing mode.
+
+# Outputs
+
+The PSO outputs 4 files to the sim folder:
+
+
+
+# Recommendations
+
+* For general use, we recommend using a swarm size of 30 particles, an initial run of 100 epochs, a max velocity limit of 0.5, and the MIN_MAX_CORNERS initial swarm state option.
+* For further optimization after the initial 100 epochs, lower the velocity limit, and configure the next batch of 100 runs to start with the output from the previous set, by using the FILE_CONTINUOUS initial condition option.
