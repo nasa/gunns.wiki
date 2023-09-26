@@ -1,8 +1,16 @@
 **NOTE -- this page is in work**
 
-GUNNS includes code to help you automatically optimize, or tune, your models.  This code resides in the _gunns/core/optimization/_ folder.  An optimization scheme is selected from the set of schemes we have implemented.  So far we have implemented two schemes, described below, but we may implement more in the future.  The optimization uses [Trick Monte Carlo](https://nasa.github.io/trick/tutorial/ATutMonteCarlo) to run your model in batch runs, allowing the optimization scheme to improve the model tuning towards achieving a desired set of model outputs.
+### Quick Links
+
+* [Features](https://github.com/nasa/gunns/wiki/Optimization/#features)
+* [Optimizers](https://github.com/nasa/gunns/wiki/Optimization/#optimizers)
+* [How to Use](https://github.com/nasa/gunns/wiki/Optimization/#how-to-use)
+* [Examples](https://github.com/nasa/gunns/wiki/Optimization/#examples)
+* [Notes and Limitations](https://github.com/nasa/gunns/wiki/Optimization/#notes-and-limitations)
 
 # Features
+
+GUNNS includes code to help you automatically optimize, or tune, your models.  This code resides in the _gunns/core/optimization/_ folder.  An optimization scheme is selected from the set of schemes we have implemented.  So far we have implemented two schemes, described below, but we may implement more in the future.  The optimization uses [Trick Monte Carlo](https://nasa.github.io/trick/tutorial/ATutMonteCarlo) to run your model in batch runs, allowing the optimization scheme to improve the model tuning towards achieving a desired set of model outputs.
 
 * Serial or parallel processing
 * Static or dynamic input driver and output target data
@@ -10,7 +18,6 @@ GUNNS includes code to help you automatically optimize, or tune, your models.  T
 * Modular, plug-and-play optimizers 
 * Optional constraints between input variables
 * Adjustable verbosity level for more or less verbose output to the console (for debugging)
-* 
 
 # Optimizers
 
@@ -71,7 +78,15 @@ Depending on the type of optimizer you choose, it will output its results to var
 
 # Examples
 
-TBD in work...
+We have a simulation that demonstrates optimization in _gunns/sims/SIM_mc_.  It uses a simple fluid network defined in _gunns/sims/SIM_mc/model/GunnsMcModelFluid.xml_.
+
+* The example PSO, in serial operation, is run by starting the sim with _RUN_mc/input.py_.  Follow the link to PSO above for more detail.
+* The example PSO, with parallel processing, is run by starting the _pso.py_ Python 3 file.
+* The example GDO, in serial operation, is run by starting the sim with _RUN_mc/input_grad.py_.  Follow the link to GDO above for more detail.  We don't have an example with parallel processing for this.
+
+# Notes and Limitations
+
+
 
 # MC/PSO Prototype
 
