@@ -1,5 +1,3 @@
-**NOTE this page is in work...**
-
 [PSO](https://en.wikipedia.org/wiki/Particle_swarm_optimization) is a good method for multi-variate optimization, meaning it's good for tuning multiple parameters of your model simultanously.  This is implemented with _gunns/core/optimization/GunnsOptimParticleSwarm_.
 
 Our PSO is demonstrated in the _gunns/sims/SIM_mc_ sim with the _RUN_mc/input.py_ input file.  We have a simple fluid network defined in the _gunns/sims/SIM_mc/model/GunnsMcModelFluid.xml_ drawing, shown below for reference.  We annotated the 4 'truth' tuning targets (in red) we are optimizing, and the 4 model parameters (in blue) for which we have a trend of data that we are trying to achieve.
@@ -40,9 +38,12 @@ This is the configuration data for the PSO, defined in the GunnsOptimParticleSwa
 
 # Outputs
 
-The PSO outputs 4 files to the sim folder:
+The PSO outputs 3 files to the sim folder:
 
-
+* _pso_state.csv_: this is the swarm state from the most recent epoch, including position, velocity, acceleration and cost for all of the particles, as well as the global best state.  The global best state position is the optimized result for your model.  This file is space-delimited.
+* _pso_swarm_history.csv_: this lists the position state and cost of all the particles, plus the global best, for all epochs.  This can be used to see trajectories of the particles and how they trend over the epochs.  This file is comma-delimited.
+* _pso_cost_history.csv_: this lists the global best cost for each epoch.  This can be used to quickly verify how well the swarm is converging towards zero cost.
+* _pso_cost_history.csv_: this lists the global best cost for each epoch.  This can be used to quickly verify how well the swarm is converging towards zero cost.
 
 # Recommendations
 
