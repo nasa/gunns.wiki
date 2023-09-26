@@ -12,7 +12,8 @@
 
 GUNNS includes code to help you automatically optimize, or tune, your models.  This code resides in the _gunns/core/optimization/_ folder.  An optimization scheme is selected from the set of schemes we have implemented.  So far we have implemented two schemes, described below, but we may implement more in the future.  The optimization uses [Trick Monte Carlo](https://nasa.github.io/trick/tutorial/ATutMonteCarlo) to run your model in batch runs, allowing the optimization scheme to improve the model tuning towards achieving a desired set of model outputs.
 
-* Serial or parallel processing
+* General model optimization, not GUNNS-specific
+* Serial or parallel processing (parallel only partially implemented as of now)
 * Static or dynamic input driver and output target data
 * Monte carlo manager can be adapted to non-Trick environments
 * Modular, plug-and-play optimizers 
@@ -21,9 +22,10 @@ GUNNS includes code to help you automatically optimize, or tune, your models.  T
 
 # Optimizers
 
-[[Particle Swarm Optimization]]
+These are the optimizers that we have implemented so far.  We may implement more in the future.
 
-[[Gradient Descent Optimization]]
+* [[Particle Swarm Optimization]] - good for all-around, multi-variate optimization.
+* [[Gradient Descent Optimization]] - good for single variable optimization to the local minimum.
 
 # How to Use
 
@@ -78,7 +80,7 @@ Depending on the type of optimizer you choose, it will output its results to var
 
 # Examples
 
-We have a simulation that demonstrates optimization in _gunns/sims/SIM_mc_.  It uses a simple fluid network defined in _gunns/sims/SIM_mc/model/GunnsMcModelFluid.xml_.
+We have a simulation that demonstrates optimization in _gunns/sims/SIM_mc_.  It uses a simple fluid network defined in _gunns/sims/SIM_mc/model/GunnsMcModelFluid.xml_.  Before building the sim, you will need to use the _gunns/draw/netexport.py_ script to export the _GunnsMcModelFluid_ drawing to source code.  Then build the sim with trick-CP as usual.
 
 * The example PSO, in serial operation, is run by starting the sim with _RUN_mc/input.py_.  Follow the link to PSO above for more detail.
 * The example PSO, with parallel processing, is run by starting the _pso.py_ Python 3 file.
@@ -86,7 +88,13 @@ We have a simulation that demonstrates optimization in _gunns/sims/SIM_mc_.  It 
 
 # Notes and Limitations
 
+### Serial vs. Parallel limitation from Trick:
 
+Most optimizer schemes, including the optimizers we've implemented, require runs in batches, with an optimization step in between each batch.  For example, each particle in the PSO needs to run once, and once all particles have run, the optimizer does its thing and propagates the swarm to its next state.  Then the next optimization epoch starts, and particles are run again, and so on.  However Trick, in its current implementation, doesn't allow this.  Rather, Trick runs all of the total set of monte carlo runs as fast as it can, allowing no control of batches.  Although Trick does allow an optimizer to run between each Slave run, it doesn't throttle the start of the next batch after a certain run of the optimizer.
+
+Because of the this Trick limitation, we can't fully implement parallel processing.  We've attempted to implement parallel processing on our own for PSO, with the _pso.py_ script, but its results aren't fully verified, and we don't recommend using it yet.
+
+Trick has an upgrade in work to allow control of batch runs.  When this is delivered, we'll modify our optimization code and examples to use it.  However as of writing, we don't know Trick will implement this upgrade.
 
 # MC/PSO Prototype
 
@@ -98,7 +106,7 @@ Although we started this effort in order to help users tune GUNNS fluid networks
 
 We currently have this prototype in _gunns/sims/SIM_mc_, but note that this will eventually move and get replaced.  The monte carlo manager and PSO scheme are implemented in _gunns/sims/SIM_mc/model/GunnsMonteCarlo_, and the test fluid model is in _model/GunnsMcModelFluid_.  Eventually, the PSO scheme will get moved out, and the MC manager will have a generic interface to the optimizer scheme as a plug-in, so we can easily swap out different optimizers.  We may implement other optimizers in the future, such as an adaptive genetic algorithm, amoeba, neural network, etc.
 
-Before building the sim, you will need to use the _gunns/draw/netexport.py_ script to export the _GunnsMcModelFluid_ drawing to source code.  Then build the sim with trick-CP as usual.  Run the sim from the _SIM_mc/_ folder with _$ python3 ./pso.py_.  The _pso.py_ is a Python wrapper that invokes each iteration of the PSO swarm as a separate Trick MC sim run.  This is needed because, as of now, Trick does not give us enough control to sequence the MC slave runs in batches, which is what most parallelized optimization schemes need.
+Run the sim from the _SIM_mc/_ folder with _$ python3 ./pso.py_.  The _pso.py_ is a Python wrapper that invokes each iteration of the PSO swarm as a separate Trick MC sim run.  This is needed because, as of now, Trick does not give us enough control to sequence the MC slave runs in batches, which is what most parallelized optimization schemes need.
 
 The input file defines:
 
