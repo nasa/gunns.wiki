@@ -42,6 +42,8 @@ Every GUNNS link has its own admittance matrix, class attribute _mAdmittanceMatr
 * **virtual void allocateAdmittanceMatrix()**.  This allocates the link's admittance matrix.  The default implementation sizes the array to _n x n_.
 * **virtual void updateAdmittanceMap()**.  This function is called by the link any time a port map is changed, such as during the initial mapping during initialization, and for any dynamic map changes during run.  This function updates the link's map to reflect changes in how the link's admittance array maps into the network's.  The link can arrange its own admittance matrix in any form it wants, as long as the map is updated to tell the solver how it maps into the network's matrix.  The default implementation maps the default link _n x n_ matrix to the network based on the link's node mapping.
 
+See the Compressed Link Admittance, Visualized section below for an example.
+
 A few important notes about how to use the custom admittance matrix & map:
 
 * Links must produce a symmetrical contribution to the network's matrix, i.e. both the upper and lower triangles are populated with symmetrical values.  Although it would be more efficient for links to only have to populate either the lower or upper triangle of the admittance matrix, since it is symmetrical, the GUNNS solver still requires both triangles to be populated.  The solver uses the upper triangle to check for matrix conditioning, while the lower triangle is used for the Cholesky LDU decomposition, which is the default and most commonly used solution option.
@@ -52,6 +54,18 @@ h3. The Network's Admittance Matrix
 The _Gunns_ solver class builds the network's [A] matrix as the sum of all of the link's individual [A] matrices.  Each link's [A] element is added into the network's [A] based on the link's admittance map, described above.  A link whose port 0 is mapped to network node 1 will have its row/column 0 terms added to the row/column 1 terms of the network's matrix.  The links own their node mapping; this allows them to change their mapping on the fly, i.e. change which nodes they connect to, and the network solution follows the change.  The following picture illustrates how multiple links' individual contributions are combined into the total network's [A] matrix:
 
 p=. !images/Gunns_Wiki_Building_Network_Admittance_Matrix.PNG!
+
+h3. Compressed Link Admittance, Visualized
+
+Given the descriptions of how the network and link admittances are related above, we can show an example of how a compressed link admittance matrix maps to the network's matrix.  In this example illustrated below, we have a network with a single 3-way valve in it.  A 3-way valve is really two 2-way valves, making a V shape between 3 network nodes:
+
+p=. !gunnshow/docs/shapes/GunnsFluid3WayValveConnections.png!
+
+The 3-way valve link never has a conductance between its ports 0 and 1, so the [0,1] and [1,0] off-diagonals in its admittance matrix are always zero.  So, we could compress the link's admittance matrix to be size 7 instead of 9, and save those 2 words of memory and the cost of adding those two zeroes to the network's matrix by the solver.  In the picture below, all 3 systems are equivalent.  The network's matrix is on the left, the uncompressed valve link's matrix in the middle, and this uncompressed example on the right:
+
+p=. !images/GunnsCompressedLinkAdmittance.png!
+
+This example doesn't represent much of a savings, and in fact at the time of writing the GUNNS 3-way valve link doesn't actually compress its admittance matrix.  However, when this concept is scaled up to links with tens or hundreds of ports, the memory and time savings from a compressed matrix can be significant.
 
 h3. Decomposition & Debugging
 
