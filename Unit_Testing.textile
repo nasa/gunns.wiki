@@ -10,15 +10,17 @@ h2. Running Individual Test Folders
 
 To run an individual test folder's tests, within the _test/_ folder do:
 
- test$ make clean; make
+$ make clean; make cleanlib; make
 
 This produces the CppUnit pass/fail results & summary, a Valgrind memory checker error report, and an LCOV code coverage report.
+
+The _make cleanlib_ step is only necessary if you have code changes to the actual GUNNS code (not unit test code).  If you are re-running a test without having made any changes to the GUNNS code, you can skip this step.
 
 h2. Running All Unit Tests
 
 You can run the unit tests for all gunns and relevant ms-utils folders in one go by running this script from the _gunns/_ folder:
 
- gunns$ test/make_all_ut.sh
+$ test/make_all_ut.sh
 
 This outputs a results summary to _gunns/make_all_ut.out_.  For each test folder this indicates an overall OK result, or failures to build, test failures, or memory errors.  View the _unit-tests-valgrind.log_ file in individual test folders for more detailed results.
 
