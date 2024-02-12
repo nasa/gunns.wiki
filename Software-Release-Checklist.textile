@@ -8,7 +8,8 @@
 # Check all code Trick library dependencies:
 ## Run the sims/SIM_class_test_compile/test_all.py script
 # Final check all UT's and test sims
-## Run the test/make_all_ut.sh script
+## Run the test/make_all_ut.sh script, verify no errors
+## Run the test/make_all_ut_asan.sh script, verify no errors
 # Update wiki:
 ## Document new features
 ## Add new GunnsDraw shape help pages
