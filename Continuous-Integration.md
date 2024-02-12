@@ -4,11 +4,19 @@ We currently only run all jobs on commits, and don't have any regularly schedule
 
 ## Unit Tests
 
-This runs the unit tests for most of the C & C++ code in the repository. The tests that are run are listed in the _test/make_all_ut.sh_ script. See [[Unit Testing|Unit_Testing]] for more information about the unit tests.
+This runs the unit tests, with Valgrind and LCOV, for most of the C & C++ code in the repository. The tests that are run are listed in the _test/make_all_ut.sh_ script. See [[Unit Testing|Unit_Testing]] for more information about the unit tests.
 
 This job does not depend on Trick.
 
 This CI job is defined by the _.github/workflows/unit_tests.yml_ file.
+
+## Unit Tests (ASan)
+
+This runs the unit tests, with AddressSanitizer, for most of the C & C++ code in the repository. The tests that are run are listed in the _test/make_all_ut_asan.sh_ script. See [[Unit Testing|Unit_Testing]] for more information about the unit tests.
+
+This job does not depend on Trick.
+
+This CI job is defined by the _.github/workflows/unit_tests_asan.yml_ file.
 
 ## Test Trick Sim
 
