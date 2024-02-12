@@ -2,27 +2,39 @@ h1. Unit Testing
 
 We strongly encourage you to always unit test your code.  When you are developing within the gunns & ms-utils repositories, or developing your own links with the intent of eventually including them in a GUNNS release, it helps us a lot if the code is well-tested.  For us to include your updates they must meet the coding & testing standards established by the existing baseline.  Updates submitted to us for inclusion in a GUNNS release should meet the requirements listed below.
 
-We use "CppUnit":http://sourceforge.net/projects/cppunit/ as our unit testing automation tool, "Valgrind":http://valgrind.org/ as our memory error checker, and "LCOV":http://ltp.sourceforge.net/coverage/lcov.php as our code coverage tool.  Each source folder in the gunns & ms-utils repositories has a _test/_ subfolder containing the unit test classes and makefiles to run them.  Example: _gunns/core/test/_.
+We use "CppUnit":http://sourceforge.net/projects/cppunit/ as our unit testing automation tool, "Valgrind":http://valgrind.org/ and "AddressSanitizer":https://github.com/google/sanitizers/wiki#addresssanitizer (ASan) as our memory error checkers, and "LCOV":http://ltp.sourceforge.net/coverage/lcov.php as our code coverage tool.  Each source folder in the gunns & ms-utils repositories has a _test/_ subfolder containing the unit test classes and makefiles to run them.  Example: _gunns/core/test/_.
 
 The tests are set up to work in the GUNNS environment, so you need to run: _source bin/cshrc_ from your _gunns/_ folder first, or use an equivalent setup.
 
 h2. Running Individual Test Folders
 
-To run an individual test folder's tests, within the _test/_ folder do:
+To run an individual test folder's tests with Valgrind+LCOV, within the _test/_ folder do:
 
 $ make clean; make cleanlib; make
 
 This produces the CppUnit pass/fail results & summary, a Valgrind memory checker error report, and an LCOV code coverage report.
 
-The _make cleanlib_ step is only necessary if you have code changes to the actual GUNNS code (not unit test code).  If you are re-running a test without having made any changes to the GUNNS code, you can skip this step.
+To run an individual test folder's tests with AddressSanitizer, within the _test/_ folder do:
+
+$ make clean; make cleanlib; make ASAN='1'
+
+This produces the CppUnit pass/fail results & summary, and memory errors found by ASan are output to std::err and logged in the _outputs/_ folder in files _asan.log*_.
+
+The _make cleanlib_ step is only necessary if you have code changes to the actual GUNNS code (not unit test code), or if you are switching between Valgrind & ASan testing.  If you are re-running a test without having made any changes to the GUNNS code, or are not switching between Valgrind/ASan, then you can skip this step.
 
 h2. Running All Unit Tests
 
-You can run the unit tests for all gunns and relevant ms-utils folders in one go by running this script from the _gunns/_ folder:
+You can run the unit tests with Valgrind & LCOV for all gunns and relevant ms-utils folders in one go by running this script from the _gunns/_ folder:
 
 $ test/make_all_ut.sh
 
 This outputs a results summary to _gunns/make_all_ut.out_.  For each test folder this indicates an overall OK result, or failures to build, test failures, or memory errors.  View the _unit-tests-valgrind.log_ file in individual test folders for more detailed results.
+
+You can run the unit tests with AddressSanitizer for all gunns and relevant ms-utils folders in one go by running this script from the _gunns/_ folder:
+
+$ test/make_all_ut_asan.sh
+
+This outputs a results summary to _gunns/make_all_ut.out_.  For each test folder this indicates an overall OK result, or failures to build, test failures, or memory errors.  View the _outputs/asan.log*_ files in individual test folders for more detailed ASan error descriptions.
 
 h2. Requirements
 
@@ -30,3 +42,4 @@ Before any release, we strive to meet these standards with our unit test results
 * *Zero test failures.*  
 * *100% test line coverage*, and yellow or green functions & branches coverage
 * *Zero Valgrind errors.*
+* *Zero AddressSanitizer errors.*
