@@ -23,11 +23,11 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
 ```
 
 * For any pointers, the _trick_chkpnt_io()_ field only controls the checkpointed-ness of the pointer itself (the address value), not the thing that is pointed to.
-  * In general, there is usually no good reason to checkpoint a pointer, so we usually _trick_chkpnt_io(**)_ them.
   * An example of where it would be appropriate is if the pointer changes to different objects during runtime as part of your model state (for example, switching between state objects in a state machine).
+  * **NOTE:** For pointers to Trick-managed memory allocations, you must checkpoint the pointer.  This is because all Trick-managed allocations are deleted and re-allocated during a checkpoint restart, and checkpointing the pointer allows Trick to update the pointer to the new memory location after the restart re-alloc.  Failing to checkpoint a pointer to Trick-managed dynamic allocations can cause your pointer to be pointing to the wrong memory after a restart, which can lead to unpredictable behavior, and usually the sim will crash.
 
 * For pointers to dynamic memory allocations, the pointer's _trick_chkpnt_io()_ field does not control the checkpointed-ness of the dynamic memory itself.
-  * If Trick knows about the dynamic memory (allocated with the TMM instead of new/delete, etc.) then Trick always checkpoint/restarts the dynamic array, and there's no way to control it.
+  * If Trick knows about the dynamic memory (allocated with the TMM instead of new/delete, etc.) then Trick always checkpoint/restarts the dynamic array, there's no way to prevent it, and you must checkpoint the pointer (see the note above).
   * Only way to not checkpoint-restart a dynamic array is to hide it from Trick, i.e. use new/delete instead of TMM
     * But then it's not visible on TV, so this is a trade-off.
 
@@ -41,6 +41,7 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
     * Counters: (elapsedTime += dt; FrameCounter++) are also numerical integrations
     * Any other thing calculated by your model and needed to persist for output to others, or as an input next pass
     * This can also be thought of an input to your model, even if it is an attribute of the same class - it's an input from last pass
+  * All pointers to Trick-managed dynamic allocations (see above)
   * **NOT** constants or thing that never change, e.g. config data
   * **NOT** continuously re-calculated output that doesn't depend on its own value from last pass
 
