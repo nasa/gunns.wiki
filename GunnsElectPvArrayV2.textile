@@ -4,7 +4,7 @@ h2. Background
 
 This is a variant of [[GunnsElectPvArray]] with a new & improved version 2 photovoltaic string/cell model (GunnsElectPvString2).  This model has a few improvements over the baseline ([[GunnsElectPvArray]] with the original GunnsElectPvString):
 
-* This avoids the efficiency problem present in the baseline GunnsElectPvArray, documented in issue #90.  This version 2 implements the cell efficiency correctly.  Whereas the old model uses efficiency as an input (incorrectly), this new model calculates the efficiency and fill factor as an output resulting from the other given configuration data.
+* This avoids the efficiency problem present in the baseline GunnsElectPvArray, documented in "Issue #90":https://github.com/nasa/gunns/issues/90#issue-1846822438.  This version 2 implements the cell efficiency correctly.  Whereas the old model uses efficiency as an input (incorrectly), this new model calculates the efficiency and fill factor as an output resulting from the other given configuration data.
 * This allows for specification of equivalent cell diode ideality, whereas the baseline version does not.
 * This models a more realistic performance curve of the cell, whereas the baseline model uses a linearization about the maximum power point.  This will give more realistic string currents at a given regulated voltage, and more realistic number of shunted strings by a shunting regulator.
 
