@@ -2,6 +2,7 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_El
 
 |[[GunnsElectBattery]] |=. !gunnshow/docs/shapes/GunnsElectBattery.png! |
 |[[GunnsElectPvArray]] |=. !gunnshow/docs/shapes/GunnsElectPvArray.png! |
+|[[GunnsElectPvArray (version 2 string model)|GunnsElectPvArrayV2]] |=. !gunnshow/docs/shapes/GunnsElectPvArrayV2.png! |
 |[[GunnsElectPvRegShunt]] |=. !gunnshow/docs/shapes/GunnsElectPvRegShunt.png! |
 |[[GunnsElectPvRegConv]] |=. !gunnshow/docs/shapes/GunnsElectPvRegConv.png! |
 |[[GunnsElectRealDiode]] |=. !gunnshow/docs/shapes/GunnsElectRealDiode.png! |
