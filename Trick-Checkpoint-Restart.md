@@ -1,3 +1,5 @@
+For background, reference [Trick's guide](https://nasa.github.io/trick/howto_guides/Checkpointing-Best-Practices) on checkpoint/restart knowledge and best practices.
+
 This describes how we make GUNNS compatible with Trick's checkpoint/restart capability.
 
 * The checkpointed-ness of a variable is controlled with the _trick_chkpnt_io()_ field in the Trick comment in the variable declaration.  For example:
