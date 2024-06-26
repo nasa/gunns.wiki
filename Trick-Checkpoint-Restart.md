@@ -26,12 +26,15 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
 
 * For any pointers, the _trick_chkpnt_io()_ field only controls the checkpointed-ness of the pointer itself (the address value), not the thing that is pointed to.
   * An example of where it would be appropriate is if the pointer changes to different objects during runtime as part of your model state (for example, switching between state objects in a state machine).
-  * **NOTE:** For pointers to Trick-managed memory allocations, you must checkpoint the pointer.  This is because all Trick-managed allocations are deleted and re-allocated during a checkpoint restart, and checkpointing the pointer allows Trick to update the pointer to the new memory location after the restart re-alloc.  Failing to checkpoint a pointer to Trick-managed dynamic allocations can cause your pointer to be pointing to the wrong memory after a restart, which can lead to unpredictable behavior, and usually the sim will crash.
+  * **NOTE:** For pointers to Trick-managed internal memory allocations (not those using the _EXT macros), you must checkpoint the pointer.  This is because internal Trick-managed allocations are deleted and re-allocated during a checkpoint restart, and checkpointing the pointer allows Trick to update the pointer to the new memory location after the restart re-alloc.  Failing to checkpoint a pointer to Trick-managed internal dynamic allocations can cause your pointer to be pointing to the wrong memory after a restart, which can lead to unpredictable behavior, and usually the sim will crash.
 
 * For pointers to dynamic memory allocations, the pointer's _trick_chkpnt_io()_ field does not control the checkpointed-ness of the dynamic memory itself.
-  * If Trick knows about the dynamic memory (allocated with the TMM instead of new/delete, etc.) then Trick always checkpoint/restarts the dynamic array, there's no way to prevent it, and you must checkpoint the pointer (see the note above).
-  * Only way to not checkpoint-restart a dynamic array is to hide it from Trick, i.e. use new/delete instead of TMM
+  * If Trick knows about the dynamic memory (allocated with the TS_NEW_* macros instead of new/delete, etc.) then Trick always checkpoint/restarts the dynamic array, there's no way to prevent it.
+  * If the array was allocated with the internal TS_NEW_* macro's (not the _EXT ones), then you must checkpoint the pointer (see the note above).  This is because for internally Trick-allocated arrays, Trick deletes and re-allocates them during the checkpoint load, and any pointers to that allocation must be checkpointed so that Trick can update them to point to the new allocation address.
+  * If the array was allocated with the external macro's (TS_NEW_*_EXT, etc.), then Trick does not delete and re-alloc the arrays, but it does save and load the array values to and from the checkpoint file during checkpoint/restart.  This also means that you don't have to checkpoint the pointer to that allocation, since the address doesn't change during checkpoint/restart.
+  * The only way to not checkpoint-restart a dynamic array at all is to hide it from Trick, i.e. use new/delete instead of TMM
     * But then it's not visible on TV, so this is a trade-off.
+  * We should always use the _EXT macros instead of the internal macros.  This supports 'checkpoint migration', or the practice of loading checkpoints into a different version or build of an executable than what the checkpoint was saved from.  This is mainly a TS21 requirement and not needed by other projects, but we should still adhere to supporting this capability for backward-compatibility with TS21.
 
 * Because the Trick I/O field defaults to I/O enabled, and checkpointed-ness defaults to match the Trick I/O field, then **by default, Trick checkpoints everything**.
   * This is actually bad - it adds unneeded bloat to the checkpoint files, and more things that can break in the restart.
@@ -43,9 +46,10 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
     * Counters: (elapsedTime += dt; FrameCounter++) are also numerical integrations
     * Any other thing calculated by your model and needed to persist for output to others, or as an input next pass
     * This can also be thought of an input to your model, even if it is an attribute of the same class - it's an input from last pass
-  * All pointers to Trick-managed dynamic allocations (see above)
+  * Any pointers to Trick-managed internal dynamic allocations (see above)
   * **NOT** constants or thing that never change, e.g. config data
   * **NOT** continuously re-calculated output that doesn't depend on its own value from last pass
+  * **NOT** pointers to external (using the _EXT macros) dynamic allocations, or non-Trick managed (new/delete) dynamic allocations.
 
 * Sim Bus is **NOT** checkpointed
   * Therefore you should checkpoint your intended inputs from Sim Bus
@@ -56,6 +60,20 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
 
 ```
     ("restart") network.restart(); 
+```
+
+There are a couple of Trick options that we should always use in Trick simulations using GUNNS and need checkpoint/restart.  These are set in the Trick input file:
+
+* Turn off Trick's reduced checkpoint option.  By default, Trick enables its reduced checkpoint option.  This option omits saving zero values to the checkpoint file, in an attempt to reduce the checkpoint file size bloat.  However, we can't use this option because any checkpointable term that has a value of zero when the checkpoint is cut will not be saved and reloaded at checkpoint load.  Add this to the input file to turn off the reduced checkpoint option:
+
+```
+trick.TMM_reduced_checkpoint(False)
+```
+
+* Turn on Trick's expanded arrays checkpoint option.  This saves arrays in the checkpoint file with separate assignment statements for each index in the array, e.g. model.array[2] = 12.0, rather than as a python list, e.g. model.array = {10.0, 12.0, 14.0}.  Expanding the array to individual assignment statements helps checkpoint migration (a TS21 requirement), because it allows Trick to ignore the extra assignment statements in a checkpoint file that exceed the current array size.  Add this to the input file to turn on the expanded arrays option:
+
+```
+trick_mm.mm.set_expanded_arrays(True)
 ```
 
 * Goal of checkpoint/restart is _**repeatability**_.  I call this the _A-B-C-B-C_ test:
@@ -70,9 +88,10 @@ double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by over
 ![Checkpoint_Repeatability](https://user-images.githubusercontent.com/47796628/177811668-1fd35af4-dea9-49f6-a8b8-6010cace7eb3.png)
 
 * More reading about the TMM and checkpointing from Trick:
-  * Ignore the stuff about the DMTCP checkpointing, as that stuff is obsolete and we don't use it.  We only use the ASCII checkpointing.
+  * [Trick's guide](https://nasa.github.io/trick/howto_guides/Checkpointing-Best-Practices) on checkpoint/restart knowledge and best practices.
   * trick/share/doc/trick/advanced/Trick_Memory_Manager_Overview.ppt
   * trick/share/doc/trick/advanced/Trick_Checkpointing.pptx
+  * Ignore the stuff about the DMTCP checkpointing, as that stuff is obsolete and we don't use it.  We only use the ASCII checkpointing.
 
 * TBD go into more detail about the checkpoint file itself, give examples of what stuff looks like in the file, etc.
 
