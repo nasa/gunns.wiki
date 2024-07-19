@@ -106,6 +106,22 @@ so it snaps fully open/closed in one pass, with little risk of the valve chatter
         the valve position chart above.  The higher the value, the more rapidly the valve will move
         when popping (note that the <b>rateLimit</b> always still applies).
         When desired, we typically use a value between 1 and 10.</li>
+        <li><b>inletDependencyCoeff0</b> (default = 0.0): This term, along with <b>inletDependencyCoeff1</b>,
+        configures the optional effect of the regulated pressure being biased in response to the inlet pressure.
+        This is commonly called the 'Inlet Dependency Effect' or 'Supply Pressure Effect'.  This terms defines
+        the 0th-order coefficient, or the intercept, of the line equation for the model of bias
+        to the regulated pressure as a linear function of the inlet (Port 0) pressure.  Leaving these
+        terms zero creates zero bias.</li>
+        <li><b>inletDependencyCoeff1</b> (default = 0.0): This term, along with <b>inletDependencyCoeff0</b>,
+        configures the optional effect of the regulated pressure being biased in response to the inlet pressure.
+        This is commonly called the 'Inlet Dependency Effect' or 'Supply Pressure Effect'.  This terms defines
+        the 1st-order coefficient, or the slope, of the line equation for the model of bias
+        to the regulated pressure as a linear function of the inlet (Port 0) pressure.  Leaving these
+        terms zero creates zero bias.  Real-world regulator valves commonly see
+        their regulated pressure decrease in response to increasing inlet pressure (a negative value for this slope term),
+        but this model allows you to define the bias to go in either direction relative to changing inlet pressure.
+        <b>Note:</b> you should take care to avoid excessively large values in this term, as that can create too much
+        sensitivity between the inlet and regulated pressures and lead to valve chatter and control instability.</li>
         </ul>
         
 <p><b>Input Data Parameters:</b></p>
