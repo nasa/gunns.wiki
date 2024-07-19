@@ -63,6 +63,8 @@ of nodes in the network, for maximum flexibility.</p>
         which the valve will move to fully open.</li>
         <li><b>popPosition</b>: Same as [[GunnsFluidRegulatorValve]].</li>
         <li><b>popSlopeScale</b>: Same as [[GunnsFluidRegulatorValve]].</li>
+        <li><b>inletDependencyCoeff0</b> Same as [[GunnsFluidRegulatorValve]], applying this bias to the relief pressure.</li>
+        <li><b>inletDependencyCoeff1</b> Same as [[GunnsFluidRegulatorValve]], applying this bias to the relief pressure.</li>
         </ul>
         
 <p><b>Input Data Parameters:</b></p>
