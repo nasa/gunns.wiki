@@ -2,7 +2,7 @@
 
 h2. Background
 
-This link is the GUNNS implementation of the [[Distributed Bi-Directional Flow Fluid Interface|Distributed-Bi-Directional-Flow-Fluid-Interface]].  It is similar to [[GunnsFluidExternalSupply]] and [[GunnsFluidExternalDemand]], but combines their functions into a single link, with improved performance and stability across high latency interfaces.  This link is intended for combining fluid networks in separate simulations, but can also be used within the same simulation.
+This link is the GUNNS implementation of the [[Generic Distributed Bi-Directional Flow Fluid Interface|Distributed-Bi-Directional-Flow-Fluid-Interface]].  It is similar to [[GunnsFluidExternalSupply]] and [[GunnsFluidExternalDemand]], but combines their functions into a single link, with improved performance and stability across high latency interfaces.  This link is intended for combining fluid networks in separate simulations, but can also be used within the same simulation.
 
 These links work in pairs, with each member of the pair residing in different networks, similar to the GunnsFluidExternalSupply and Demand.  In this case, however, both links are of this same type.  They implement the same kind of Supply and Demand roles as the former links, and they automatically handshake between themselves and swap roles when needed to ensure stability, by keeping the Supply role on the side with the larger local network capacitance.
 
