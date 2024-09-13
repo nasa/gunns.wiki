@@ -9,7 +9,7 @@ Typically users will extend GUNNS for their own projects by writing new link or 
 New code should:
 * Conform to the software license,
 * Add generic & reusable value for other users,
-* Include [[unit tests in our existing CppUnit test framework|Unit_Testing]]  with 100% line coverage and zero Valgrind errors,
+* Include [[unit tests in our existing CppUnit test framework|Unit_Testing]] with 100% line coverage, zero Valgrind errors, and zero Address Sanitizer (ASan) errors,
 * Contain no sensitive or personally identifiable information.
 
 h2. Requirements of bug fixes
@@ -21,7 +21,7 @@ We welcome fixes to the existing code case.  Submissions are encouraged to be un
 
 h2. How to submit changes
 
-For non-core GUNNS developers, such as public contributors: after satisfying the requirements above, push your changes to a branch in in your repository clone, then initiate a pull request here in the GUNNS GitHub to merge to master.  The pull request should be associated with an issue, and you are welcome to create a new issue for your updates if there isn't already one.  We will review and accept or reject the changes, and take it from there.
+For non-core GUNNS developers, such as public contributors: after satisfying the requirements above, submit a pull request here in the GUNNS GitHub to merge to master.  The pull request should be associated with an issue, and you are welcome to create a new issue for your updates if there isn't already one.  We will review and accept or reject the changes, and take it from there.
 
 h2. Repository push access for core developers
 
