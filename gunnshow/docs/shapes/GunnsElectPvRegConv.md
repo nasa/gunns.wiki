@@ -10,8 +10,8 @@
 [[GunnsElectPvArray]] that uses a DC-DC voltage converter to
 control the output voltage, similar to the Solar Array Regulator (SAR) in the AMPS project.</p>
 <p>This link, paired with a [[GunnsElectPvArray]], is intended to
-be an improvement over the old [[GunnsSolarArrayRegulator]] and
-[[SolarArray]] pairing. </p>
+be an improvement over the old <i>GunnsSolarArrayRegulator</i> and
+<i>SolarArray</i> link pairing. </p>
 <p>The DC-DC voltage conversion is configured with a conversion efficiency, and an upper
 limit to the output/input voltage ratio.  No lower limit is applied -- the output
 voltage can be lowered to near zero.  Losses due to the conversion efficiency are
