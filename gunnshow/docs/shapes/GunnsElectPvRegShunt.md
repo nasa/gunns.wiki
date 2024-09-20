@@ -11,7 +11,7 @@
 array strings to control the output voltage, similar to the Sequential Shunting Units
 (SSU) in the ISS.</p>
 <p>This link, paired with a [[GunnsElectPvArray]], is intended to
-be an improvement over the old ISS SSU link and [[SolarArray]] pairing.</p>
+be an improvement over the old ISS <i>SSU</i> and <i>SolarArray</i> link pairing.</p>
 <p>In this shunting control scheme, some of the array strings are tied to the regulator
 output channel until the demanded power load from downstream is met and the desired
 voltage setpoint begins to be exceeded -- then the remaining strings are shunted
