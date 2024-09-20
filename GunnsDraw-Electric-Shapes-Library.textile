@@ -10,14 +10,12 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_El
 |[[GunnsElectUserLoadSwitch]] |=. !gunnshow/docs/shapes/GunnsElectUserLoadSwitch.png! |
 |[[GunnsElectUserLoadSwitch2]] |=. !gunnshow/docs/shapes/GunnsElectUserLoadSwitch2.png! |
 |[[GunnsElectSelector]] |=. !gunnshow/docs/shapes/GunnsElectSelector.png! |
-|[[ConverterElect]] |=. !gunnshow/docs/shapes/ConverterElect.png! |
 |[[GunnsElectricalResistor]] |=. !gunnshow/docs/shapes/GunnsElectricalResistor.png! |
 |[[GunnsResistorPowerFunction]] |=. !gunnshow/docs/shapes/GunnsResistorPowerFunction.png! |
 |[[GunnsResistiveLoad]] |=. !gunnshow/docs/shapes/GunnsResistiveLoad.png! |
 |[[EpsConstantPowerLoad]] |=. !gunnshow/docs/shapes/EpsConstantPowerLoad.png! |
 |[[GunnsBasicFlowController]] |=. !gunnshow/docs/shapes/GunnsBasicFlowController.png! |
 |[[GunnsElectIps]] | !gunnshow/docs/shapes/GunnsElectIps.png! |
-|PowerBusElect | *TBD* |
 |[[GunnsElectShort]] |=. !gunnshow/docs/shapes/GunnsElectShort.png! |
 |[[GunnsElectConverterInput]] |=. !gunnshow/docs/shapes/GunnsElectConverterInput.png! |
 |[[GunnsElectConverterOutput]] |=. !gunnshow/docs/shapes/GunnsElectConverterOutput.png! |
