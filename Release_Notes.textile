@@ -1,3 +1,24 @@
+h2. v19.5
+
+Release is planned for September 2024.
+
+Here is a summary of the changes in this release:
+
+* Many deprecated classes were deleted, including obsolete links such as GunnsFluidImpeller, ConverterElect, FetSwitchElect, SolarArray, and others.
+* Much code cleanup submitted by the user community including fixes to many compile warnings, spelling errors and minor bugs.
+* The Inlet Dependency effect was added to pressure sensitive valve links such as [[GunnsFluidRegulatorValve]].
+* [[GunnsFluidMetabolic2]] was upgraded to input externally-supplied biases to metabolic loads.
+* Some fixes were made to support Trick checkpoint/restart.
+* Continuous Integration testing was expanded to include running Address Sanitizer (ASan) on the unit tests.
+* A much improved solar cell model was added to [[GunnsElectPvArray]].
+* Monte Carlo [[Optimization]] was improved by finishing the monte carlo manager, gradient descent and particle-swarm optimization classes.
+* The solver and link base class were upgraded to enable using compressed link admittance matrixes.
+* Various other minor upgrades and fixes.
+
+Issues closed in this release:
+
+#75, #76, #77, #78, #79, #82, #83, #87, #90, #91, #92, #93, #100, #101, #104, #108, #109, #120, #122, #123
+
 h2. v19.4
 
 Released on May 4, 2023.
