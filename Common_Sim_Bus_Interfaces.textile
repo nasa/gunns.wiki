@@ -259,8 +259,6 @@ h3. Fluid Links
 | GunnsFluidHeatExchanger | GunnsFluidConductor | mSegTemperature | mSegEnergyGain |
 | GunnsFluidHotAdsorber | GunnsFluidAdsorber | -- | -- |
 | GunnsFluidHotReactor | GunnsFluidReactor | -- | -- |
-|/2. GunnsFluidImpeller |/2. GunnsFluidPotential | mWallTemperature | mWallHeatFlux |
-| mMotorSpeed | |
 |/2. GunnsFluidJumper |/2. GunnsFluidConductor | mPlug [0].mDirectConnectionRequest |/2. -- |
 | mPlug [1].mDirectConnectionRequest |
 | GunnsFluidLeak | GunnsFluidConductor | -- | -- |
@@ -325,35 +323,42 @@ h3. Thermal Links
 h3. Electrical Links
 
 |_.Link |_.Extends |_.Inputs |_.Outputs |
-| BattElect | GunnsBasicLink | mColdPlateTemp | mPowerDissipation |
-| BatteryElectEmu | GunnsBasicLink | -- | -- |
-|/2. BatteryElectNiH |/2. GunnsBasicLink | mOru.mBatterySleeveTempTruth| mOru.mHeatGeneratedStack |
-| mOru.mBatteryStackTempTruth | |
-|/4. CommonBattElect |/4. GunnsBasicLink | mCellSleeveTemp |/4. -- |
-| mContactorOn |
-| mControllerOn |
-| mVoltageEov |
-|/3. ConverterElect |/3. GunnsBasicLink | mConverterOnCmd | mConverter.mHeatDissipation |
-| | mOutVoltageSensor.mSensedOutput |
-| | mOutCurrentSensor.mSensedOutput |
+|/2. GunnsElectBattery |/2. GunnsBasicPotential |/2. -- | mHeat |
+| mSoc |
+|/3. GunnsElectConverterInput |/3. GunnsBasicLink | mEnabled | mTotalPowerLoss |
+| mResetTrips | mInputUnderVoltageTrip.mIsTripped |
+| | mInputOverVoltageTrip.mIsTripped |
+|/4. GunnsElectConverterOutput |/4. GunnsBasicLink | mEnabled | mTotalPowerLoss |
+| mSetpoint | mOutputOverVoltageTrip.mIsTripped |
+| mResetTrips | mOutputUnderVoltageTrip.mIsTripped |
+| | mOutputOverCurrentTrip.mIsTripped |
 | EpsConstantPowerLoad | GunnsBasicConductor | mDesiredPower | mPowerDraw |
-| DiodeElect | GunnsBasicLink | -- | -- |
-| FetSwitchElect | GunnsBasicLink | mSwitch.mFetCmd | mSwitch.mPowerDissipation |
+| GunnsElectRealDiode | GunnsBasicPotential | -- | -- |
 | GunnsElectricalResistor | GunnsBasicConductor | -- | mWasteHeat |
 | GunnsResistiveLoad | GunnsElectricalResistor | mLoadSwitch.mSwitchCommandedClosed | mPowerValid |
-| GunnsSolarArrayRegulator | ConverterElect | -- | -- |
-| IpsElect | GunnsBasicLink | mCommandOnUsed | mheatGenerated |
-| LoadSwitchesElect |\3. _(This is an incomplete, not recommended for use.)_ |
+|/2. GunnsElectIps |/2. GunnsBasicLink | mCommandOnUsed | mHeatGenerated |
+| mCommandOn | mActivePowerSource |
+|/2. GunnsElectUserLoadSwitch |/2. GunnsBasicConductor | mSwitch.mSwitchCommandedClosed | mSwitch.mPosTrip |
+| mSwitch.mTripReset | mSwitch.mNegTrip |
+|/4. GunnsElectUserLoadSwitch2 |/4. GunnsBasicConductor | mSwitch.mPositionCommand | mSwitch.mInputUnderVoltageTrip.mIsTripped |
+| mSwitch.mResetTripsCommand | mSwitch.mInputOverVoltageTrip.mIsTripped |
+| | mSwitch.mPosOverCurrentTrip.mIsTripped |
+| | mSwitch.mNegOverCurrentTrip.mIsTripped |
+|/2. SwitchElect |/2. GunnsBasicConductor | mSwitch.mSwitchCommandedClosed | mPosTrip |
+| mTripReset | mNegTrip |
 |/2. PowerBusElect |/2. GunnsBasicLink | mLoad[#].mLoadOperMode | mLoad[#].mPowerValid |
-| mPlug [0].mDirectConnectionRequest | |
-|/6. SolarArray |/6. GunnsBasicLink | mSections[#].mSolarPowerOnSection |/6. -- |
-| mSections[#].mTemperature |
-| mSections[#].mSunAngleFromHorizontal |
-| mSections[#].mSunIntensity |
-| mSections[#].mZPlusLOSIsClear |
-| mSections[#].mZMinusLOSIsClear |
-| SptuElect |\3. _(This is an incomplete, not recommended for use.)_ |
-| SwitchElect | GunnsBasicConductor | mSwitch.mSwitchCommandedClosed | -- |
-|/3. SwitchCardElect |/3. GunnsBasicLink | mSwitch[#].mSwitchCommandedClosed | (all _mTlm..._ terms) |
-| mLoad[#].mLoadOperMode | mUserLoadPowerValid[#] |
-| | mThermalWasteHeat |
+| mPlug[ 0 ].mDirectConnectionRequest | |
+|/4. GunnsElectPvArray |/4. GunnsBasicLink | mSections[#].mInput.mSourceFluxMagnitude |/4. mTerminal.mPower |
+| mSections[#].mInput.mSourceAngle |
+| mSections[#].mInput.mSourceExposedFraction |
+| mSections[#].mInput.mTemperature |
+|/5. GunnsElectPvRegShunt |/5. GunnsBasicLink | mEnabled | mTrips.mInOverVoltage.mIsTripped |
+| mPowered | mTrips.mInOverCurrent.mIsTripped |
+| mVoltageSetpoint | mTrips.mOutOverVoltage.mIsTripped |
+| mResetTrips | mTrips.mOutOverCurrent.mIsTripped |
+| | mTrips.mOutUnderVoltage.mIsTripped |
+|/5. GunnsElectPvRegConv |/5. GunnsBasicLink | mEnabled | mTrips.mInOverVoltage.mIsTripped |
+| mPowered | mTrips.mInOverCurrent.mIsTripped |
+| mVoltageSetpoint | mTrips.mOutOverVoltage.mIsTripped |
+| mResetTrips | mTrips.mOutOverCurrent.mIsTripped |
+| | mTrips.mOutUnderVoltage.mIsTripped |
