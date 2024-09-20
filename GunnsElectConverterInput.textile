@@ -4,7 +4,7 @@ h2. Background
 
 This link models the input, or primary, side of an electrical DC-DC power converter.  It is designed to interface with a [[GunnsElectConverterOutput]] link, which models the output, or secondary side.  Such a pair of links models a one-way DC-DC converter, voltage regulator, transformer, current or power controller.  A pair of pairs, arranged in opposite directions, can model a bi-directional converter.  See [[GunnsElectConverterOutput]] for more info on its modes of operation and how they can model various devices.
 
-This pairing of links has several improvements over the old [[ConverterElect]] link:
+This pairing of links has several improvements over the old _ConverterElect_ link:
 
 * They can combine in the same network, or across different networks or sims, for greater flexibility.
 * Across different networks or sims, they function similarly to the [[GunnsBasicExternalSupply]] and [[GunnsBasicExternalDemand]] links as a general model-to-model supply and demand interface, to share electrical power between models.  
@@ -23,7 +23,7 @@ Below illustrates a pair of links in separate networks in a sim, connected via t
 
 !gunnshow/docs/shapes/GunnsElectConverterConnections1.png!
 
-Below shows a pair of links in the same network.  This is most similar to the old [[ConverterElect]] link.  Current flows from left to right.  In this configuration, the links interface automatically via pointers to each other, and the sim bus is not used to interface them.
+Below shows a pair of links in the same network.  This is most similar to the old _ConverterElect_ link.  Current flows from left to right.  In this configuration, the links interface automatically via pointers to each other, and the sim bus is not used to interface them.
 
 !gunnshow/docs/shapes/GunnsElectConverterConnections2.png!
 
