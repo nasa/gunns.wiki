@@ -10,7 +10,7 @@ Here is a summary of the changes in this release:
 * [[GunnsFluidMetabolic2]] was upgraded to input externally-supplied biases to metabolic loads.
 * Some fixes were made to support Trick checkpoint/restart.
 * Continuous Integration testing was expanded to include running Address Sanitizer (ASan) on the unit tests.
-* A much improved solar cell model was added to [[GunnsElectPvArray]].
+* A much improved solar cell model was added to [[GunnsElectPvArray]], as [[GunnsElectPvArrayV2]].
 * Monte Carlo [[Optimization]] was improved by finishing the monte carlo manager, gradient descent and particle-swarm optimization classes.
 * The solver and link base class were upgraded to enable using compressed link admittance matrixes.
 * Various other minor upgrades and fixes.
