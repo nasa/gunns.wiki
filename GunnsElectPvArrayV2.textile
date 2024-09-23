@@ -26,6 +26,8 @@ Same as [[GunnsElectPvArray]].
 
 h3. Configuration Data Parameters:
 
+Note that some of these parameters, such as Voc, Isc, Vmp, Imp, Reference T, etc. are likely to be found on the vendor's data sheet for real-world solar cells & arrays.
+
 * *cellRefVoc*: same as *cellOpenCircuitVoltage* from [[GunnsElectPvArray]].
 * *cellRefIsc*: same as *cellShortCircuitCurent* from [[GunnsElectPvArray]].
 * *cellRefVmp* (default = 0 (V), must be between DBL_EPSILON and *cellRefVoc*): This is the reference cell's voltage at its Maximum Power Point at reference conditions.
