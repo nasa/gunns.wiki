@@ -1,6 +1,6 @@
 h2. v19.5
 
-Release is planned for September 2024.
+Released on September 23, 2024.
 
 Here is a summary of the changes in this release:
 
