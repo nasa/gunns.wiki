@@ -5,7 +5,7 @@ This describes how we make GUNNS compatible with Trick's checkpoint/restart capa
 * The checkpointed-ness of a variable is controlled with the _trick_chkpnt_io()_ field in the Trick comment in the variable declaration.  For example:
 
 ```
-double mVelocity; /**< (m/s) trick_chpnt_io(**) This is not checkpointed, by overriding the I/O setting.
+double mVelocity; /**< (m/s) trick_chkpnt_io(**) This is not checkpointed, by overriding the I/O setting.
                                                 This is how we usually NOT checkpoint. */
 ```
 
@@ -21,7 +21,7 @@ double mVelocity; /**< (**) (m/s) This is not checkpointed, because of the I/O s
 * The _trick_chkpnt_io()_ field overrides the Trick I/O field for determining checkpointed-ness.  For example:
 
 ```
-double mVelocity; /**< (**) (m/s) trick_chpnt_io() This is checkpointed, by overriding the I/O setting. */
+double mVelocity; /**< (**) (m/s) trick_chkpnt_io() This is checkpointed, by overriding the I/O setting. */
 ```
 
 * For any pointers, the _trick_chkpnt_io()_ field only controls the checkpointed-ness of the pointer itself (the address value), not the thing that is pointed to.
