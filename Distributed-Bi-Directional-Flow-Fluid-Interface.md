@@ -60,7 +60,7 @@ This summarizes the operations in the interface between the local model and the 
 4.  Model calls this->getFluidState() or getFlowState() based on role.
 5.  Model applies the returned fluid or flow state boundary conditions to its interface volume.
 6.  If in Demand role, model calls this->computeDemandLimit()
-7.  Model does its main update.  If in Demand role, applies the demand flow rate limit.
+7.  Model does its main update.  If in Demand role, the model applies the demand flow rate limit.  Note that the interface itself does not enforce this limit; rather it is up to the models to obey the limited rate from step 6.  However, in some cases it is okay to exceed this limit, such as in fan circulation around multiple interfaces.
 8.  Model calculates its local capacitance at the interface.
 9.  Model calls this->setFluidState() or setFlowState() based on role.
 10. Model calls this->processOutputs()
