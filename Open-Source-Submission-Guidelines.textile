@@ -21,7 +21,13 @@ We welcome fixes to the existing code case.  Submissions are encouraged to be un
 
 h2. How to submit changes
 
-For non-core GUNNS developers, such as public contributors: after satisfying the requirements above, submit a pull request here in the GUNNS GitHub to merge to master.  The pull request should be associated with an issue, and you are welcome to create a new issue for your updates if there isn't already one.  We will review and accept or reject the changes, and take it from there.
+For non-core GUNNS developers, such as public contributors: after satisfying the requirements above, submit a pull request here in the GUNNS GitHub to merge to master.  Please follow these instructions:  
+
+* The pull request should be associated with an issue in the "issue tracker":https://github.com/nasa/gunns/issues, and you are welcome to create a new issue for your updates if there isn't already one.
+* The commits should reference the issue number in the commit message.  This creates the association between the pull request and the issue. 
+ For example, our convention is like: ```(#115) add float limitRange function, update models```
+
+We will review and accept or reject the changes, and take it from there.  We may ask to you resubmit your updates with changes before accepting them.  We will usually require the CI jobs to pass before merging to master.
 
 h2. Repository push access for core developers
 
