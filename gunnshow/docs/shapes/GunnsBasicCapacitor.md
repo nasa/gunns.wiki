@@ -11,7 +11,6 @@
 capacitance across the attached basic nodes.  Nodes with an attached capacitor or similar link are
 called capacitive nodes; those that do not are called non-capacitive nodes.</p>
 <p>In GUNNS, capacitance <i>C</i> is the change in quantity <i>Q</i> needed to cause a unit change in potential <i>P</i>.</p>
-<p><b>NOTE:</b> this link is not designed to work in non-linear networks.  So although this link can be used in linear electrical and thermal networks, it <i>should not</i> be used in non-linear electrical networks.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This picture shows the ways that basic capacitors can be connected to nodes.  Unlike the 
 [[GunnsThermalCapacitor]] and 
