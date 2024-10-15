@@ -4,6 +4,7 @@ Here is a quick reference table of dependencies and their versions.  Later versi
 
 |_.GUNNS Version |_.Trick |_.Compiler                |_.Python |_glib  |_.CppUnit |_.Doxygen|
 |19.0            |17.1+   | gcc 4.8.5+, LLVM 10.0.1+ |2.7, 3   |2.34.3 |1.12.1    |1.6.1    |
+|19.5            |19.0+   | gcc 8.5.0 - 11.4.0, LLVM 15.0.0 | 3 |2.34.3 |1.12.1    |1.6.1    | 
 
 Notes:
 
