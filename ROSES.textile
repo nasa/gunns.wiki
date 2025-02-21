@@ -97,24 +97,31 @@ threshold estimates:          675          388
 
 Here are some benchmarks we have observed on example systems:
 
-* System: a DELL Precision T7600 with Xeon CPU E5-2687W @ 3.10 GHz, CENTOS 7, Trick 17, GeForce GTX 770:
+* System: a DELL Precision T7600 with Xeon CPU E5-2687W @ 3.10 GHz, CENTOS 7, Trick 17, GeForce GTX 770, CUDA 8.5:
 
 <pre><code>GPU # nodes
 threshold estimates           676          391
 (10 run average):
 </code></pre>
 
-* System: a DELL Precision T7600 with Xeon CPU E5-2687W @ 3.10 GHz, CENTOS 7, Trick 17, GeForce GTX 970:
+* System: a DELL Precision T7600 with Xeon CPU E5-2687W @ 3.10 GHz, CENTOS 7, Trick 17, GeForce GTX 970, CUDA 8.5:
 
 <pre><code>GPU # nodes
 threshold estimates           604          284
 (10 run average):
 </code></pre>
 
-* System: a DELL Precision T7600 with Xeon CPU E5-2687W @ 3.10 GHz, CENTOS 7, Trick 17, GeForce GTX 1080Ti:
+* System: a DELL Precision T7600 with Xeon CPU E5-2687W @ 3.10 GHz, CENTOS 7, Trick 17, GeForce GTX 1080Ti, CUDA 8.5:
 
 <pre><code>GPU # nodes
 threshold estimates           549          261
+(10 run average):
+</code></pre>
+
+* System: a DELL ??? with Xeon GOLD 6242 CPU @ 2.8 GHz, RHEL 8, Trick 19, GeForce GTX 1080Ti, CUDA 12.2:
+
+<pre><code>GPU # nodes
+threshold estimates           507          244
 (10 run average):
 </code></pre>
 
