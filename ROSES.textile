@@ -1,6 +1,6 @@
 h1. Routines for Optimizing SparsE Systems (ROSES)
 
-New in v17.2 are options for running the GUNNS solver's numerical methods on a computer's Graphical Processing Unit (GPU), for speed.  Modern GPU's have thousands of processing cores that can massively parallelize math operations.  This has benefits for rapid image rendering, but also for pure number crunching in crypto-currency mining and the kinds of numerical methods that GUNNS uses.
+We have options for running the GUNNS solver's numerical methods on a computer's Graphical Processing Unit (GPU), for speed.  Modern GPU's have thousands of processing cores that can massively parallelize math operations.  This has benefits for rapid image rendering, but also for pure number crunching in crypto-currency mining and the kinds of numerical methods that GUNNS uses.
 
 nVidia provides a run-time library called "CUDA":https://developer.nvidia.com/cuda-math-library to interface with and run processes on its GPU's.  They currently dominate the GPU market and their GPU's are commonly found in our workstations.  So our initial delivery of ROSES only supports CUDA and nVidia GPU's.  We may eventually add support for other GPU brands and their run-time libraries, provided they have similar API's.
 
@@ -12,7 +12,19 @@ We now provide 3 modes for controlling where the solver's numerical methods are 
 
 All of these options have advantages and disadvantages.  In general, the CPU mode is still faster than the GPU modes for all but very large networks.  This is mainly due to the added overhead of copying the [A] matrix back and forth between main memory and the GPU.  However as network size increases, the gains from higher computational speed in the GPU start to outweigh the memory copy overhead, and the GPU modes overtake the CPU in speed.  These trends, and the relative pros & cons of the various modes are explained in detail below.
 
-At the time of writing, there are no current users of GUNNS that have networks large enough to really benefit from this capability.  We expect the most likely first use of ROSES will be for large thermal networks, on the order of thousands of nodes, [[imported from Thermal Desktop.|Thermal_Desktop_and_Thermal_Registry_Networks]]
+We expect the most likely use of ROSES will be for large thermal networks, on the order of thousands of nodes, [[imported from Thermal Desktop.|Thermal_Desktop_and_Thermal_Registry_Networks]]
+
+h2. Compatible CUDA Versions
+
+Note that we have limited compatibility between GUNNS and CUDA versions:
+
+* GUNNS releases 17.2 - 19.5 are compatible with CUDA 8, and we tested with 8.5.
+* As of Febrauary 2025, the GUNNS master branch is compatible with CUDA 12, is tested with 12.2, and is not compatible with CUDA 8.
+* We don't know the compatibility with CUDA versions 9 through 11.
+
+All of the code that interfaces with CUDA is in the _gunns/ms-utils/math/linear_algebra/cuda_ folder.  The  8 & 12 versions are not cross-compatible, and we have no requirement for backwards compatibility.  Users of the latest GUNNS master branch who still need to use CUDA 8 will need to revert the GUNNS code in that folder to the 19.5 release version.
+
+The CUDA API has changed a lot over the years, and there are still more changes coming that will affect us.  Most of our calls to the API are deprecated in 12.2 and may break in versions post-12.2.  It looks like they are planning to move all the linear algebra to a new cuDSS library.  We will update GUNNS to follow these changes at some point TBD.
 
 h2. Installation of CUDA
 
@@ -30,8 +42,6 @@ ROSES requires CUDA to be installed, both for compilation and run-time.  We have
 ** libcusparse_static.a
 ** libculibos.a
 
-We have tested with CUDA version 8.0.
-
 See here for nVidia's guide for "installing on Linux":https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#post-installation-actions.  
 * Note that in Section 3.2, step 6, we had to change the command to _$ sudo yum install cuda-10-0_, because by default just "cuda" didn't install the latest version.
 * You should end up with _/usr/local/cuda-10.0_ (or whatever version) and a symbolic link to it at _/usr/local/cuda_.
@@ -40,10 +50,10 @@ h2. Building ROSES
 
 By default, ROSES is disabled.  ROSES is enabled in GUNNS by compiling the solver (_Gunns_ class) with the _GUNNS_CUDA_ENABLE_ compiler option.  To compile with ROSES, add this:
 
-<pre><code> -I/usr/local/cuda-8.0/include -L/usr/local/cuda-8.0/lib64 -DGUNNS_CUDA_ENABLE=1
+<pre><code> -I/usr/local/cuda/include -L/usr/local/cuda/lib64 -DGUNNS_CUDA_ENABLE=1
 </code></pre>
 
-...to the _CXXFLAGS_ environment variable, or if in Trick, to _TRICK_CFLAGS_ and _TRICK_CXXFLAGS_.  Note that the include and lib paths may vary based on your CUDA installation.  In Trick, also make sure to add _TRICK_EXCLUDE += /usr/local/cuda-8.0_ (or your install location) so that Trick will not attempt to compile, ICG or SWIG the CUDA stuff.
+...to the _CXXFLAGS_ environment variable, or if in Trick, to _TRICK_CFLAGS_ and _TRICK_CXXFLAGS_.  Note that the include and lib paths may vary based on your CUDA installation.  In Trick, also make sure to add _TRICK_EXCLUDE += /usr/local/cuda_ (or your install location) so that Trick will not attempt to compile, ICG or SWIG the CUDA stuff.
 
 See _gunns/sims/SIM_roses_benchmark/S_overrides.mk_ for an example of how to set Trick sim makefile options to enable ROSES.
 
@@ -118,7 +128,7 @@ threshold estimates           549          261
 (10 run average):
 </code></pre>
 
-* System: a DELL ??? with Xeon GOLD 6242 CPU @ 2.8 GHz, RHEL 8, Trick 19, GeForce GTX 1080Ti, CUDA 12.2:
+* System: a DELL Precision 7920 with Xeon GOLD 6242 CPU @ 2.8 GHz, RHEL 8, Trick 19, GeForce GTX 1080Ti, CUDA 12.2:
 
 <pre><code>GPU # nodes
 threshold estimates           507          244
@@ -128,7 +138,7 @@ threshold estimates           507          244
 Some notes:
 * As # nodes increases, GPU_SPARSE overtakes GPU_DENSE in speed before GPU_DENSE overtakes NO_GPU.
 * GPU_SPARSE becomes faster than GPU_DENSE because GUNNS matrices are usually very sparse, and it has a smaller amount of data it has to move between CPU & GPU memory, i.e. one [A] and one {b} vs. two [A].
-* As expected, better graphics cards lower the GPU threshold.
+* As expected, better graphics cards and modern systems lower the GPU threshold.
 * The network used in this sim has similar sparsity as the typical GUNNS aspects, i.e. around 3-4 incident links per node.
 
 h3. Run-time Instrumentation
