@@ -10,7 +10,7 @@
 
 # What is Capacitance
 
-This article describes the fluid capacitance used by the [[GunnsFluidDistributed2WayBus interface|Distributed Bi Directional Flow Fluid Interface]] and how to calculate it for your local model.
+This article describes the fluid capacitance used by the [[Distributed2WayBusFluid interface|Distributed Bi Directional Flow Fluid Interface]] and how to calculate it for your local model.
 
 In general, the fluid capacitance, _C_, at a location is the amount of fluid moles, _n_, added to the location to raise its pressure, _p_,  by unit.  We can write this as _C = dn/dp_, and we use the base SI units of (mol/Pa).  See the equations for calculating capacitance of a single volume in the section below, but realize that the capacitance we're after is more complicated than that of a single volume.
 
@@ -40,7 +40,7 @@ An interface in Demand mode adds real capacitance to the local model, because it
 
 # Examples
 
-Here is the ISS+VV example from the [[GunnsFluidDistributed2WayBus interface|Distributed Bi Directional Flow Fluid Interface]] article, showing what is included in each of the 4 _GunnsFluidDistributed2WayBus_:
+Here is the ISS+VV example from the [[Distributed2WayBusFluid interface|Distributed Bi Directional Flow Fluid Interface]] article, showing what is included in each of the 4 _Distributed2WayBusFluid_:
 
 ![Distributed_Fluid_Capacitance_Examples](https://github.com/nasa/gunns/assets/47796628/20ea4ab6-c322-451b-87b6-d7cc57ade567)
 
