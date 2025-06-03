@@ -27,6 +27,7 @@ h2. What the Electrical Aspect Does and How It Works
 2.2.3 Iterating to Convergence
 2.2.4 Solution Checks: Confirm, Delay, Reject
 2.2.5 Iteration Limits
+2.2.6 Non-Linear Links
 
 2.3 The GUNNS Effects
 2.3.1 Conductance
