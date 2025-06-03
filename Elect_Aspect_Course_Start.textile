@@ -8,7 +8,7 @@ Prerequisites and Presentation
 h2. 1. Introduction to the Electrical Aspect
 
 1.1 What is the Electrical Aspect?
-1.2 Vehicle Systems: Electrical Power (EPS)
+1.2 [[Vehicle Systems: Electrical Power (EPS)|Elect_Aspect_Course_1_2]]
 1.3 Power Generation
 1.4 Power Distribution
 1.5 Power Loads
