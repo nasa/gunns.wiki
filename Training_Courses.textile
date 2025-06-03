@@ -14,7 +14,7 @@ The fluid aspect is perhaps the most complicated and difficult to use.  This fol
 
 h2. GUNNS Electrical Aspect Course
 
-TBD
+[[Link to web-based course: GUNNS Electrical Aspect Course|Elect_Aspect_Course_Start]]
 
 h2. GUNNS Thermal Aspect Course
 
