@@ -5,7 +5,7 @@ h1. GUNNS Electrical Aspect Course
 Summary and Synopsis
 Prerequisites and Presentation
 
-h2. Introduction to the Electrical Aspect
+h2. 1. Introduction to the Electrical Aspect
 
 1.1 What is the Electrical Aspect?
 1.2 Vehicle Systems: Electrical Power (EPS)
@@ -13,7 +13,7 @@ h2. Introduction to the Electrical Aspect
 1.4 Power Distribution
 1.5 Power Loads
 
-h2. What the Electrical Aspect Does and How It Works
+h2. 2. What the Electrical Aspect Does and How It Works
 
 2.1 Capabilities
 2.1.1 Direct Current Only
@@ -61,10 +61,11 @@ h2. 4. Building Electrical Networks in GunnsDraw
 4.8 How To Model
 4.8.1 Batteries
 4.8.2 Solar Array & Regulators
-4.8.3 Power Converters & Regulators
-4.8.4 Switches and Switch Cards
-4.8.5 Fuses and Circuit Breakers
-4.8.6 Current Limiting
+4.8.3 Fuel Cells & Electrolysis
+4.8.4 Power Converters & Regulators
+4.8.5 Switches and Switch Cards
+4.8.6 Fuses and Circuit Breakers
+4.8.7 Current Limiting
 
 h2. 5. Interfacing Electrical Networks Together
 
@@ -75,8 +76,8 @@ h2. 6. Runtime and Debugging
 
 6.1 Common Signs of Failure
 6.1.1 H&S Messages
-6.1.1 Static Network
-6.1.2 Things Appear to be Dead
+6.1.2 Static Network
+6.1.3 Things Appear to be Dead
 
 6.2 Troubleshooting Convergence Failures
 6.2.1 Step Limits
