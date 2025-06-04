@@ -1,0 +1,37 @@
+h1. Constant-Power Loads
+
+There are two ways to model a constant-power load, and each has pros and cons.  From P = IV and V = IR, we can represent a power load as either a current source I = P/V, or as a conductance G = 1/R, P = V<sup>2</sup>/R, G = P/V<sup>2</sup>.  Conveniently, these fit the generic flow source and conductance effects in GUNNS, respectively.
+
+h2. ...as a Conductance
+
+GUNNS used to model all constant-power loads as a conductance G = P/V<sup>2</sup>.  Given the desired power load P, G would be continuously recomputed from the most recent V solution from the previous minor step, until convergence.  For the special case where V <= 0, we would just turn the load off completely, or under-volt trip, etc.  
+
+h2. ...as a Current
+
+Recently we've started updating the various constant-power load links to calculate their loads as a current source in the source vector instead of the old conductance approach, because it helps the network converge in less minor steps.  The drawback to this approach is the general instability of generic flow source effect - it can demand more flow than the upstream circuit can supply, and pull voltage down to negative values.  To avoid this problem requires either special logic to fall back to a conductive load, or simply relying on an under-volt trip.
+
+h2. Current source converges faster
+
+We illustrate the faster convergence of the current source below.  In this example we have a voltage source of 120 V with an internal resistance (droop) of 200 ohm, feeding a constant power load of 5 W.  This is a 1-node case and we can easily write the equation for the result, for both types of load.
+
+The voltage regulator is a potential source effect with [A] = G<sub>reg</sub> and {b} = V<sub>reg</sub> * G<sub>reg</sub>.
+
+The load as a current is I = P/V, so it is a flow source effect with [A] = 0 and {b} = -P/V.  The negative sign is because it is a flow demand pulling current out of the node.
+
+Adding the terms into a single equation for the node voltage:
+
+G<sub>reg</sub>V = V<sub>reg</sub>G<sub>reg</sub> - P/V
+
+V = V<sub>reg</sub> - P / V / G<sub>reg</sub>
+
+The exact solution for V can be found by the quadratic equation; with the above values, it is 110.990195 volts.  However, GUNNS doesn't know that, and instead iterates on V until it converges.  
+
+The load as a conductance is G = P/V<sup>2</sup>, so it is a conductance effect with [A] = P/V<sup>2</sup> and {b} = 0.  Combining with the voltage regulator as above we get another equation for the node voltage, which GUNNS would iterate on:
+
+(G<sub>reg</sub> + P/V<sup>2</sup>)V = V<sub>reg</sub>G<sub>reg</sub>
+
+V = V<sub>reg</sub>G<sub>reg</sub> / (G<sub>reg</sub> + P/V<sup>2</sup>)
+
+Below we show each of the above two equations converging to the exact solution, and we can see how the current-source version approaches faster than the conductance version.
+
+p=. !images/Gunns_Wiki_Elect_2_2_1.png!
