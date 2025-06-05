@@ -65,7 +65,8 @@ h2. 4. Building Electrical Networks in GunnsDraw
 4.8.4 Power Converters & Regulators
 4.8.5 Switches and Switch Cards
 4.8.6 Fuses and Circuit Breakers
-4.8.7 Current Limiting
+4.8.7 Diodes
+4.8.8 Current Limiting
 
 h2. 5. Interfacing Electrical Networks Together
 
