@@ -2,19 +2,20 @@
 <html>
 <body>
 
-<h1>Switch</h1>
+<h1>GunnsElectSwitchUtil</h1>
 
 <h3><u>Background</u></h3>
 <p>This is a utility class that is imbedded in several types of GUNNS links.  It is not a GUNNS link
 in itself.</p>
-<p>The Switch class emulates an electrical switch, either physical or transistor.  The switch
+<p>Note that this class was renamed from <i>Switch</i> to <i>GunnsElectSwitchUtil</i> to follow our class naming convention, avoid confusion with the <i>switch</i> C++ keyword, and avoid name collision with any other class named <i>Switch</i> in project code.</p>
+<p>The GunnsElectSwitchUtil class emulates an electrical switch, either physical or transistor.  The switch
 can be configured to trip open at variable electrical current levels in either direction.  The
 current trip function can also be disabled so the switch can handle infinite current. 
 The switch incorporates a trip priority function to model the staggered trip
 times in some electrical networks, such as in the International Space Station.  This system ensures
 that the switch closest to a short circuit or trip condition is the one that opens, minimizing the
 impact to the overall network as intended.</p>
-<p>The switch class used to have capability to trip on an input under-voltage, but this function is
+<p>The GunnsElectSwitchUtil class used to have capability to trip on an input under-voltage, but this function is
 no longer present.  Its configuration data attributes are still in the class but aren't used.</p>
 
 
