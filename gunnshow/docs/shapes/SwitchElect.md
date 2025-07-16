@@ -49,13 +49,13 @@ similar to the [[GunnsResistiveLoad]] example.</p>
         
 <p><b>Configuration Data Parameters:</b></p>
         <ul>
-        <li><b>config</b> (default = 0, must call a SwitchConfigData constructor): This link
+        <li><b>config</b> (default = 0, must call a GunnsElectSwitchUtilConfigData constructor): This link
         configures the built-in [[Switch]] object differently than
         [[GunnsResistiveLoad]].  Unlike the latter, which has
         its own individual config parameters that are passed to the Switch object, this link uses a
         single SwitchConfigData object, which you must construct here.  The syntax to enter into this
         field is that of calling the C++ object constructor.  For example:<br><br>
-        <div align=center><i>SwitchConfigData(0.005, false, false, 105.0, false, 0, 1, false)</i></div>
+        <div align=center><i>GunnsElectSwitchUtilConfigData(0.005, false, false, 105.0, false, 0, 1, false)</i></div>
         <br>The contructor arguments are the individual configuration data parameters listed in
         [[Switch]] (defaultSwitchResistance = 0.005, overCurrentProtection =
         false, etc).
@@ -66,11 +66,11 @@ similar to the [[GunnsResistiveLoad]] example.</p>
         <ul>
         <li><b>malfBlockageFlag</b>: Same as [[GunnsBasicConductor]].</li>
         <li><b>malfBlockageValue</b>: Same as [[GunnsBasicConductor]].</li>
-        <li><b>inputData</b> (default = 0, must call a SwitchInputData constructor): Similar to the
+        <li><b>inputData</b> (default = 0, must call a GunnsElectSwitchUtilInputData constructor): Similar to the
         <b>config</b> parameter, this link initializes the Switch using a single SwitchInputData
         object, which you must construct here.  The syntax to enter into this
         field is that of calling the C++ object constructor.  For example:<br><br>
-        <div align=center><i>SwitchInputData(false, 0, true, 500.0, -500.1)</i></div>
+        <div align=center><i>GunnsElectSwitchUtilInputData(false, 0, true, 500.0, -500.1)</i></div>
         <br>The contructor arguments are the individual input data parameters listed in
         [[Switch]] (switchMalfFlag = false, switchMalfValue = 0, etc).
         </li>
