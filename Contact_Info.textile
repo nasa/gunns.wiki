@@ -1,17 +1,16 @@
 h1. GUNNS Contact Info
 
+"The Godfather" Jason L. Harvey retired in September 2025. Best-of-luck Jason! We will do our best to carry on!
+
 h2. GunnSmiths
 
 We develop & maintain GUNNS for NASA/ER7 and give some support to NASA contracts.  We're also the curators of this Wiki.
 
-Jason Harvey _(Project Lead, Core, GunnsDraw)_
-jason.l.harvey@nasa.gov
+Joe Valerioti _(Project Lead)_
+joseph.valerioti@nasa.gov
 
 Sean Harmeyer _(NASA Lead)_
 sean.g.harmeyer@nasa.gov
-
-Collin Blake _(Radiation aspect)_
-collin.w.blake@nasa.gov
 
 Keaton Dodd _(Radiation, Fluid aspects)_
 keaton.c.dodd@nasa.gov
@@ -33,8 +32,8 @@ david.d.gillispie@nasa.gov
 
 h3. GUNNS in NASA/ER Projects
 
-Jason Harvey
-jason.l.harvey@nasa.gov
+Joe Valerioti
+joseph.valerioti@nasa.gov
 
 Collin Blake
 collin.w.blake@nasa.gov
@@ -56,8 +55,6 @@ Dr. Teems Lovett _(Core)_
 Kevin Supak _(Core, fluid & thermal)_
 
 Minh Tran _(Electrical)_
-
-Joe Valerioti _(Thermal)_
 
 Ken McMurtrie _(Fluid)_
 
