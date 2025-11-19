@@ -3,7 +3,7 @@ We provide Dockerfiles for you to easily build your own [Docker](https://www.doc
 # 'Unloaded' Image
 
 This includes everything _except_ the GUNNS repository: 
-* a linux (CentOS 7) environment
+* an Oracle 8 Linux environment (We use Oracle 8 as a substitute for RHEL8 since it is still 'RHEL-like', and free.)
 * all of the NASA Trick and GUNNS compile dependencies
 * NASA Trick is built into _/home/trick_ 
 * The Draw.io desktop application
@@ -14,14 +14,14 @@ This is meant for you to map your local host _gunns/_ folder into the container 
 
 To build this image, go to the _gunns/docker/_ folder, then:
 ```
-$ docker build unloaded -t gunns_unloaded
+$ docker build unloaded_or8 -t gunns_unloaded_or8
 ```
 
 It should take 5-15 minutes to build the image.  The image should be roughly 2.8 GB in size.
 
 To run the image:
 ```
-$ docker run -it <OS display export> -v <your gunns folder absolute path>:/home/gunns gunns_unloaded
+$ docker run -it <OS display export> -v <your gunns folder absolute path>:/home/gunns gunns_unloaded_or8
 ```
 
 where:
@@ -39,12 +39,12 @@ More notes about the image:
 
 # 'Loaded' Image
 
-This builds on the 'gunns_unloaded' image by installing a fresh clone of GUNNS into the image at _/home/gunns_.  It also builds the various GUNNS compiled libraries in _gunns/lib_.  This is meant for convenience when you want a complete image with GUNNS and all of its dependencies and related tools installed.
+This builds on the 'gunns_unloaded_or8' image by installing a fresh clone of GUNNS into the image at _/home/gunns_.  It also builds the various GUNNS compiled libraries in _gunns/lib_.  This is meant for convenience when you want a complete image with GUNNS and all of its dependencies and related tools installed.
 
-To build this image, first build the 'gunns_unloaded' image (above).  Then in the _gunns/docker_ folder:
+To build this image, first build the 'gunns_unloaded_or8' image (above).  Then in the _gunns/docker_ folder:
 
 ```
-$ docker build loaded -t gunns_loaded
+$ docker build loaded_or8 -t gunns_loaded_or8
 ```
 
 This will take around 5 minutes to build, and should be roughly 3.5 GB in size.
@@ -52,7 +52,7 @@ This will take around 5 minutes to build, and should be roughly 3.5 GB in size.
 To run the image:
 
 ```
-$ docker run -it <OS display export> gunns_loaded
+$ docker run -it <OS display export> gunns_loaded_or8
 ```
 
 # Exporting Graphics to Local Display
