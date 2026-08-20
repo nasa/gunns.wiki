@@ -34,12 +34,12 @@ See "gunns/sims/icd/icd_generate":https://github.com/nasa/gunns/blob/master/sims
 
 <pre><code class="python">
 ## File to assign sim object models to execution threads
-thread_file = rdir +'/simobj_to_thread_mapping.txt'
+my_thread_map_file = rdir +'/simobj_to_thread_mapping.txt'
 
 #-----------------------------------------------------------------------
 def icd_generate(icds, tgt) :
    if opt == tgt or opt == '' :
-      icdgen(icds, tgt, thread_file)
+      icdgen(icds, tgt, thread_map_file=my_thread_map_file)
 
 #########################################################################
 ##     Common ICD lists can be placed here                             ##
@@ -63,11 +63,11 @@ icds = [
 icd_generate(icds, 'SIM_simbus_example')
 </code></pre>
 
-h3. threadfile (simobj_to_thread_mapping.txt)
+h3. thread_map_file (simobj_to_thread_mapping.txt)
 
-See "gunns/sims/icd/simobj_to_thread_mapping.txt":https://github.com/nasa/gunns/blob/master/sims/icd/simobj_to_thread_mapping.txt. This file assigns sim objects or their components (i.e. GUNNS networks) to execution threads.  This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread. 
+See "gunns/sims/icd/simobj_to_thread_mapping.txt":https://github.com/nasa/gunns/blob/master/sims/icd/simobj_to_thread_mapping.txt. This file assigns sim objects or their components (i.e., GUNNS networks) to execution threads.  This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread. 
 
-Although this file causes extra Trick child threads to be created, it does not assign the threads to different CPU's.  By default, Trick runs all threads on the same CPU and it takes additional set-up to change that, not covered here.
+Although this file causes extra Trick child threads to be created, it does not assign the threads to different CPUs.  By default, Trick runs all threads on the same CPU and it takes additional set-up to change that, not covered here.
 
 h3. S_overrides.mk
 
@@ -85,13 +85,13 @@ The rest of this makefile invokes the _S_simbus.mk_ makefile (described below) a
 
 h3. S_simbus.mk
 
-See _/sims/SIM_simbus_example/S_simbus.mk_.  This makefile actually controls how the Sim Bus is made, the various _make_ targets, etc., using the defined _ICD_HOME_ and _SIMBUS_HOME_ environment variables from _S_overrides.mk_.
+See "gunns/sims/SIM_simbus_example/S_simbus.mk":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_simbus.mk.  This makefile actually controls how the Sim Bus is made, the various _make_ targets, etc., using the defined _$ICD_HOME_ and _$SIMBUS_HOME_ environment variables from _S_overrides.mk_.
 
 h3. Test.sm
 
-See _/sims/S_modules/Test.sm_.  We call these "Sim Object" or ".sm" files, and they define a sim object class.  This is where we ensure that we execute the networks in the same threads that we defined for the sim bus in the _simobj_to_thread_mapping.txt_ file above.
+See "gunns/sims/S_modules/Test.sm":https://github.com/nasa/gunns/blob/master/sims/S_modules/Test.sm.  We call these "Sim Object" or ".sm" files, and they define a sim object class.  This is where we ensure that we execute the networks in the same threads that we defined for the sim bus in the _simobj_to_thread_mapping.txt_ file above.
 
-The sim object class constructor has arguments to pass in the thread ID's for each separate thread being used by the sim object and its components (networks), and passes these to Trick when setting up the Trick run jobs.
+The sim object class constructor has arguments to pass in the thread ID's for each separate thread being used by the sim object and its components (i.e., networks), and passes these to Trick when setting up the Trick run jobs.
 
 h3. S_define
 
