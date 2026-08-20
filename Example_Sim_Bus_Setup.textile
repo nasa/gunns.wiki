@@ -1,6 +1,6 @@
 h1. Example Sim Bus Setup
 
-See _sims/SIM_simbus_example_ in your _gunns/_ repo.  This is an example Trick sim that uses the [[Thread-Safe Sim Bus|glossary#sim-bus]].  This page will go through all the relevant files that set it up and make it work.
+See "gunns/sims/SIM_simbus_example":https://github.com/nasa/gunns/tree/master/sims/SIM_simbus_example.  This is an example Trick sim that uses the [[Thread-Safe Sim Bus|glossary#sim-bus]].  This page will go through all the relevant files that set it up and make it work.
 
 This sim is identical to _sims/SIM_test_ except that it assigns the different networks to separate threads and adds a thread-safe simbus interface between a couple of objects in different networks.  See notes on multi-threading between aspects [[here|aspect_architecture#multi-threading-and-flexibility]].
 
@@ -12,13 +12,13 @@ Let's examine the relevant files that the sim bus uses:
 
 h2. Sim Bus Source Code Repository (icd-tools)
 
-By default, the sim tries to build the sim bus from source code in the _icd-tools_ repository.  The path to this is set in the S_overides.mk script below.
+By default, the sim tries to build the sim bus from source code in the _icd-tools_ repository, currently hosted on "esgl-gitlab.jsc.nasa.gov":https://esgl-gitlab.jsc.nasa.gov/gunns/icd-tools.  The path to this is set in the S_overides.mk script below.
 
 h2. User-Generated Files
 
 h3. TEST_ICD.txt
 
-See _sims/icd/TEST_ICD.txt_.  This is an example of an "ICD .txt" file -- files such as this define all the variable-to-variable transfers (reads & writes) that your simbus will do.  Here are the contents of our example file.  Notice how it writes the _thermal.capacitor.mTemperature_ to its internal _tankShellT_ variable, which is then read by _fluid.tank.mShellTemperature_.
+See "gunns/sims/icd/TEST_ICD.txt":https://github.com/nasa/gunns/blob/master/sims/icd/TEST_ICD.txt.  This is an example of an "ICD.txt" file -- files such as this define all the variable-to-variable transfers (reads & writes) that your simbus will do.  Here are the contents of our example file.  Notice how it writes the _thermal.capacitor.mTemperature_ to its internal _tankShellT_ variable, which is then read by _fluid.tank.mShellTemperature_.
 
 <pre>
 PUI     SYS     BUS     SUBSYS  VAR_NAME        ACTION  RATE            SIM_OBJECT                      SIM_VAR_NAME                    TYPE    UNITS   COMMENTS 
@@ -27,6 +27,14 @@ PUI     SYS     BUS     SUBSYS  VAR_NAME        ACTION  RATE            SIM_OBJE
 xxxx    gunns   simbus  test    tankShellT      WRITE   ECLSS_LO        TestSimObject testSimObject     thermal.capacitor.mTemperature  double  (K)     Tank shell temperature
 xxxx    gunns   simbus  test    tankShellT      READ    ECLSS_LO        TestSimObject testSimObject     fluid.tank.mShellTemperature    double  (K)     Tank shell temperature
 </pre>
+
+Some guidelines:
+* The SYS, BUS, SUBSYS, and VAR_NAME fields serve to organize and name the C++ variables that are generated from these ICD.txt files. In the above example above, you can think of the data between stored in a variable named <code>gunns.simbus.test.tankShellT</code>.
+* Every SYS.BUS.SUBSYS.VAR_NAME variable must have exactly one WRITE and zero or more READs.
+* Take care to choose the SIM_VAR_NAME variables from Trick that are designed for interfacing.
+** SIM_VAR_NAME used as a WRITE should be an "output" member of a Trick object, calculated internally and usually updating every cycle.
+** SIM_VAR_NAME used as a READ should be an "input" member of a Trick object, designed for consumption by the Trick object in some other calculation. It should not be updated cyclically within the Trick object (otherwise the simbus READ would get immediately overwritten).
+* The sim bus can do some of its own unit conversions between the WRITE and READ jobs. See _icd-tools/src/icd/unitconv.py_ for a list of available conversions.
 
 h3. icd_generate
 
