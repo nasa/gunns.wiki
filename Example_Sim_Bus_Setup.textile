@@ -103,7 +103,7 @@ The sim object class constructor has arguments to pass in the thread ID's for ea
 
 h3. S_define
 
-See "/sims/SIM_simbus_example/S_define":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_define.  The S_define does two important things related to our use of the sim bus.
+See "gunns/sims/SIM_simbus_example/S_define":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_define.  The S_define does two important things related to our use of the sim bus.
 
 First, we include the built Sim Bus and thread definition code into our sim:
 
