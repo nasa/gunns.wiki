@@ -1,5 +1,3 @@
-{{>toc}}
-
 h1. Example Sim Bus Setup
 
 See _sims/SIM_simbus_example_ in your _gunns/_ repo.  This is an example Trick sim that uses the [[Thread-Safe Sim Bus|glossary#sim-bus]].  This page will go through all the relevant files that set it up and make it work.
@@ -32,9 +30,17 @@ xxxx    gunns   simbus  test    tankShellT      READ    ECLSS_LO        TestSimO
 
 h3. icd_generate
 
-See _/sims/icd/icd_generate_.  This python script describes which ICD .txt files to include in the build for each sim.  See these two sections: this example builds our _SIM_simbus_example_ sim using just the _TEST_ICD.txt_ file.  This _icd_generate_ script is invoked by the _S_simbus.mk_ makefile below.
+See "gunns/sims/icd/icd_generate":https://github.com/nasa/gunns/blob/master/sims/icd/icd_generate.  This python script describes which ICD .txt files to include in the build for each sim.  See these two sections: this example builds our _SIM_simbus_example_ sim using just the _TEST_ICD.txt_ file.  This _icd_generate_ script is invoked by the _S_simbus.mk_ makefile below.
 
 <pre><code class="python">
+## File to assign sim object models to execution threads
+thread_file = rdir +'/simobj_to_thread_mapping.txt'
+
+#-----------------------------------------------------------------------
+def icd_generate(icds, tgt) :
+   if opt == tgt or opt == '' :
+      icdgen(icds, tgt, thread_file)
+
 #########################################################################
 ##     Common ICD lists can be placed here                             ##
 ##     Note: please be careful when adjusting these lists, they may    ##
@@ -57,15 +63,15 @@ icds = [
 icd_generate(icds, 'SIM_simbus_example')
 </code></pre>
 
-h3. simobj_to_thread_mapping.txt
+h3. threadfile (simobj_to_thread_mapping.txt)
 
-This file assigns sim objects or their components (i.e. GUNNS networks) to execution threads.  This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread.
+See "gunns/sims/icd/simobj_to_thread_mapping.txt":https://github.com/nasa/gunns/blob/master/sims/icd/simobj_to_thread_mapping.txt. This file assigns sim objects or their components (i.e. GUNNS networks) to execution threads.  This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread. 
 
 Although this file causes extra Trick child threads to be created, it does not assign the threads to different CPU's.  By default, Trick runs all threads on the same CPU and it takes additional set-up to change that, not covered here.
 
 h3. S_overrides.mk
 
-See _/sims/SIM_simbus_example/S_overrides.mk_.  This is a general _make_ overrides file that Trick always looks for when building a sim.  It can contain nothing, or all kinds of sim build customizations.  We include stuff to build the Sim Bus in here.
+See "gunns/sims/SIM_simbus_example/S_overrides.mk":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_overrides.mk.  This is a general _make_ overrides file that Trick always looks for when building a sim.  It can contain nothing, or all kinds of sim build customizations.  We include stuff to build the Sim Bus in here.
 
 The first statement defines an environment variable _ICD_HOME_ that holds the location of the folder containing your ICD .txt and _icd_generate_ files, described above.  In our example, this is at _gunns/sims/icd_:
 
@@ -89,7 +95,7 @@ The sim object class constructor has arguments to pass in the thread ID's for ea
 
 h3. S_define
 
-See _/sims/SIM_simbus_example/S_define_.  The S_define does two important things related to our use of the sim bus.
+See "/sims/SIM_simbus_example/S_define":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_define.  The S_define does two important things related to our use of the sim bus.
 
 First, we include the built Sim Bus and thread definition code into our sim:
 
@@ -121,11 +127,21 @@ These are files that are generated into the SIM_ folder during the Sim Bus build
 
 h3. alloc_simbus.out
 
-This is a report output by the build process.  It will report success or error messages that may help in troubleshooting.
+This is a report output by the build process.  It will report success or error messages that may help in troubleshooting. 
 
 h3. icd_files.out
 
 Same thing as as alloc_simbus.out, above.  For a successful build, these will look pretty close to identical.  For build errors, these files may give status on different areas of the build.
+
+| Check _alloc_simbus.out_ and _icd_files.out_ if the *thread_safe_bus* directory fails to be generated!! |
+| <code>   S_define:10:10: fatal error: 'thread_safe_bus/thread_map.sm' file not found
+       10  #include "thread_safe_bus/thread_map.sm"
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    1 error generated.
+    Error in S_define. Exit!
+</code> |
+|<code>$ cat alloc_simbus.out</code>
+ <code>$ cat icd_files.out</code>|
 
 h2. Auto-Generated Files in _thread_safe_bus_ Folder
 
