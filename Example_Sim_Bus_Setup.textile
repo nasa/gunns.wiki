@@ -83,11 +83,11 @@ See "gunns/sims/SIM_simbus_example/S_overrides.mk":https://github.com/nasa/gunns
 
 The first statement defines an environment variable _ICD_HOME_ that holds the location of the folder containing your ICD .txt and _icd_generate_ files, described above.  In our example, this is at _gunns/sims/icd_:
 
- ICD_HOME = ${GUNNS_HOME}/sims/icd
+ <pre><code>ICD_HOME = ${GUNNS_HOME}/sims/icd</code></pre>
 
 The second statement defines where your Sim Bus source code is (described above).  In our example, since we're using the _icd-tools_ git repository, we point to it:
 
- SIMBUS_HOME ?= ${HOME}/repos/icd-tools
+ <pre><code>SIMBUS_HOME ?= ${HOME}/repos/icd-tools</code></pre>
 
 The rest of this makefile invokes the _S_simbus.mk_ makefile (described below) and sets up some Trick include paths that the Sim Bus build needs.
 
