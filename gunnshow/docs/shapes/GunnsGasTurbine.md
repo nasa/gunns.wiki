@@ -78,19 +78,29 @@ The following terms define the turbine efficiency vs. pressure ratio performance
 </ul></ul>
 
 Efficiency curve parameters:
+- These represent the polynomial coefficients (0th, 1st, 2nd, 3rd, 4th, and 5th order) for the corrected speed reference efficiency curves, one for the low-speed reference curve, and one for the high-speed reference curve. Each defaults to zero.
 
-- **efficiencyCoeffLow0** (default = 0): This is the 0th-order polynomial coefficient for the low corrected speed reference efficiency curve.
-- **efficiencyCoeffLow1** (default = 0): This is the 1st-order polynomial coefficient for the low corrected speed reference efficiency curve.
-- **efficiencyCoeffLow2** (default = 0): This is the 2nd-order polynomial coefficient for the low corrected speed reference efficiency curve.
-- **efficiencyCoeffLow3** (default = 0): This is the 3rd-order polynomial coefficient for the low corrected speed reference efficiency curve.
-- **efficiencyCoeffLow4** (default = 0): This is the 4th-order polynomial coefficient for the low corrected speed reference efficiency curve.
-- **efficiencyCoeffLow5** (default = 0): This is the 5th-order polynomial coefficient for the low corrected speed reference efficiency curve.
-- **efficiencyCoeffHigh0** (default = 0): This is the 0th-order polynomial coefficient for the high corrected speed reference efficiency curve.
-- **efficiencyCoeffHigh1** (default = 0): This is the 1st-order polynomial coefficient for the high corrected speed reference efficiency curve.
-- **efficiencyCoeffHigh2** (default = 0): This is the 2nd-order polynomial coefficient for the high corrected speed reference efficiency curve.
-- **efficiencyCoeffHigh3** (default = 0): This is the 3rd-order polynomial coefficient for the high corrected speed reference efficiency curve.
-- **efficiencyCoeffHigh4** (default = 0): This is the 4th-order polynomial coefficient for the high corrected speed reference efficiency curve.
-- **efficiencyCoeffHigh5** (default = 0): This is the 5th-order polynomial coefficient for the high corrected speed reference efficiency curve.
+<ul><ul>
+
+|  |  |
+|---------------------------|----------------------------|
+| **efficiencyCoeffLow0** (C<sub>L0</sub>) | **efficiencyCoeffHigh0** (C<sub>H0</sub>) |
+| **efficiencyCoeffLow1** (C<sub>L1</sub>) | **efficiencyCoeffHigh1** (C<sub>H1</sub>) |
+| **efficiencyCoeffLow2** (C<sub>L2</sub>) | **efficiencyCoeffHigh2** (C<sub>H2</sub>) |
+| **efficiencyCoeffLow3** (C<sub>L3</sub>) | **efficiencyCoeffHigh3** (C<sub>H3</sub>) |
+| **efficiencyCoeffLow4** (C<sub>L4</sub>) | **efficiencyCoeffHigh4** (C<sub>H4</sub>) |
+| **efficiencyCoeffLow5** (C<sub>L5</sub>) | **efficiencyCoeffHigh5** (C<sub>H5</sub>) |
+
+</ul></ul>
+
+<ul><ul>
+Used by the GunnsGasTurbine model to calculate efficiency at two reference speeds:
+
+&#951;<sub>L</sub> = C<sub>L0</sub> PR + C<sub>L1</sub>PR + C<sub>L2</sub>PR<sup>2</sup> + C<sub>L3</sub>PR<sup>3</sup> + C<sub>L4</sub>PR<sup>4</sup> + C<sub>L5</sub>PR<sup>5</sup>
+
+&#951;<sub>H</sub> = C<sub>H0</sub> PR + C<sub>H1</sub>PR + C<sub>H2</sub>PR<sup>2</sup> + C<sub>H3</sub>PR<sup>3</sup> + C<sub>H4</sub>PR<sup>4</sup> + C<sub>H5</sub>PR<sup>5</sup>
+</ul></ul>
+
 - **minEffLimitLowSpeed** (default = 0, must be > 0): This is the lower bound on evaluations of the low corrected speed efficiency curve.
 - **minEffLimitHighSpeed** (default = 0, must be > 0): This is the lower bound on evaluations of the high corrected speed efficiency curve.
 - **maxEffLimitLowSpeed** (default = 0, must be > **minEffLimitLowSpeed**): This is the upper bound on evaluations of the low corrected speed efficiency curve.
