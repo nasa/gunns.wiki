@@ -56,7 +56,6 @@ The following terms define the turbine flow rate vs. pressure ratio performance 
                 a design point speed (0.6, 1.0, 1.2, etc) but your speeds are in actual (rev/min)
                 units, defined later:</li>
 <div align=center><img src="gunnshow/docs/shapes/GunnsGasTurbineFlowCurve.png" alt="default_img"></div>
-<div align=center>source: http://www.gasturb.de/check-the-map-1.html</div>
 </ul></ul>
 
 Configuration parameters continued:
@@ -76,7 +75,6 @@ The following terms define the turbine efficiency vs. pressure ratio performance
 <div align=center>N<sub>correct</sub> = N &middot; T<sub>ref</sub> / T<sub>in</sub></div>
                 <li>Below is an example of what your curve fits should look like:</li>
 <div align=center><img src="gunnshow/docs/shapes/GunnsGasTurbineEffCurve.png" alt="default_img"></div>
-<div align=center>source: http://www.gasturb.de/check-the-map-1.html</div>
 </ul></ul>
 
 Efficiency curve parameters:
@@ -118,4 +116,4 @@ Efficiency curve parameters:
 
 ### References
 
-- N/A
+- Images from http://www.gasturb.de/check-the-map-1.html.
