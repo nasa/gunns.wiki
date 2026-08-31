@@ -1,6 +1,6 @@
 h1. Example Sim Bus Setup
 
-See "gunns/sims/SIM_simbus_example":https://github.com/nasa/gunns/tree/master/sims/SIM_simbus_example.  This is an example Trick sim that uses the [[Thread-Safe Sim Bus|glossary#sim-bus]].  This page will go through all the relevant files that set it up and make it work.
+See "gunns/sims/SIM_simbus_example":../tree/master/sims/SIM_simbus_example.  This is an example Trick sim that uses the [[Thread-Safe Sim Bus|glossary#sim-bus]].  This page will go through all the relevant files that set it up and make it work.
 
 This sim is identical to _sims/SIM_test_ except that it assigns the different networks to separate threads and adds a thread-safe simbus interface between a couple of objects in different networks.  See notes on multi-threading between aspects [[here|aspect_architecture#multi-threading-and-flexibility]].
 
@@ -18,7 +18,7 @@ h2. User-Generated Files
 
 h3. TEST_ICD.txt
 
-See "gunns/sims/icd/TEST_ICD.txt":https://github.com/nasa/gunns/blob/master/sims/icd/TEST_ICD.txt.  This is an example of an "ICD.txt" file -- files such as this define all the variable-to-variable transfers (reads & writes) that your simbus will do.  Here are the contents of our example file.  Notice how it writes the _thermal.capacitor.mTemperature_ to its internal _tankShellT_ variable, which is then read by _fluid.tank.mShellTemperature_.
+See "gunns/sims/icd/TEST_ICD.txt":../blob/master/sims/icd/TEST_ICD.txt.  This is an example of an "ICD.txt" file -- files such as this define all the variable-to-variable transfers (reads & writes) that your simbus will do.  Here are the contents of our example file.  Notice how it writes the _thermal.capacitor.mTemperature_ to its internal _tankShellT_ variable, which is then read by _fluid.tank.mShellTemperature_.
 
 <pre>
 PUI     SYS     BUS     SUBSYS  VAR_NAME        ACTION  RATE            SIM_OBJECT                      SIM_VAR_NAME                    TYPE    UNITS   COMMENTS 
@@ -38,7 +38,7 @@ Some guidelines:
 
 h3. icd_generate
 
-See "gunns/sims/icd/icd_generate":https://github.com/nasa/gunns/blob/master/sims/icd/icd_generate.  This python script describes which ICD .txt files to include in the build for each sim.  See these two sections: this example builds our _SIM_simbus_example_ sim using just the _TEST_ICD.txt_ file.  This _icd_generate_ script is invoked by the _S_simbus.mk_ makefile below.
+See "gunns/sims/icd/icd_generate":../blob/master/sims/icd/icd_generate.  This python script describes which ICD .txt files to include in the build for each sim.  See these two sections: this example builds our _SIM_simbus_example_ sim using just the _TEST_ICD.txt_ file.  This _icd_generate_ script is invoked by the _S_simbus.mk_ makefile below.
 
 <pre><code class="python">
 ## File to assign sim object models to execution threads
@@ -73,13 +73,13 @@ icd_generate(icds, 'SIM_simbus_example')
 
 h3. thread_map_file (simobj_to_thread_mapping.txt)
 
-See "gunns/sims/icd/simobj_to_thread_mapping.txt":https://github.com/nasa/gunns/blob/master/sims/icd/simobj_to_thread_mapping.txt. This file assigns sim objects or their components (i.e., GUNNS networks) to execution threads.  This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread. 
+See "gunns/sims/icd/simobj_to_thread_mapping.txt":../blob/master/sims/icd/simobj_to_thread_mapping.txt. This file assigns sim objects or their components (i.e., GUNNS networks) to execution threads.  This ensures that all the simbus writes/reads to/from a particular network happen before/after that network executes, in the proper order in each thread. 
 
 Although this file causes extra Trick child threads to be created, it does not assign the threads to different CPUs.  By default, Trick runs all threads on the same CPU and it takes additional set-up to change that, not covered here.
 
 h3. S_overrides.mk
 
-See "gunns/sims/SIM_simbus_example/S_overrides.mk":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_overrides.mk.  This is a general _make_ overrides file that Trick always looks for when building a sim.  It can contain nothing, or all kinds of sim build customizations.  We include stuff to build the Sim Bus in here.
+See "gunns/sims/SIM_simbus_example/S_overrides.mk":../blob/master/sims/SIM_simbus_example/S_overrides.mk.  This is a general _make_ overrides file that Trick always looks for when building a sim.  It can contain nothing, or all kinds of sim build customizations.  We include stuff to build the Sim Bus in here.
 
 The first statement defines an environment variable _ICD_HOME_ that holds the location of the folder containing your ICD .txt and _icd_generate_ files, described above.  In our example, this is at _gunns/sims/icd_:
 
@@ -93,17 +93,17 @@ The rest of this makefile invokes the _S_simbus.mk_ makefile (described below) a
 
 h3. S_simbus.mk
 
-See "gunns/sims/SIM_simbus_example/S_simbus.mk":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_simbus.mk.  This makefile actually controls how the Sim Bus is made, the various _make_ targets, etc., using the defined _$ICD_HOME_ and _$SIMBUS_HOME_ environment variables from _S_overrides.mk_.
+See "gunns/sims/SIM_simbus_example/S_simbus.mk":../blob/master/sims/SIM_simbus_example/S_simbus.mk.  This makefile actually controls how the Sim Bus is made, the various _make_ targets, etc., using the defined _$ICD_HOME_ and _$SIMBUS_HOME_ environment variables from _S_overrides.mk_.
 
 h3. Test.sm
 
-See "gunns/sims/S_modules/Test.sm":https://github.com/nasa/gunns/blob/master/sims/S_modules/Test.sm.  We call these "Sim Object" or ".sm" files, and they define a sim object class.  This is where we ensure that we execute the networks in the same threads that we defined for the sim bus in the _simobj_to_thread_mapping.txt_ file above.
+See "gunns/sims/S_modules/Test.sm":../blob/master/sims/S_modules/Test.sm.  We call these "Sim Object" or ".sm" files, and they define a sim object class.  This is where we ensure that we execute the networks in the same threads that we defined for the sim bus in the _simobj_to_thread_mapping.txt_ file above.
 
 The sim object class constructor has arguments to pass in the thread ID's for each separate thread being used by the sim object and its components (i.e., networks), and passes these to Trick when setting up the Trick run jobs.
 
 h3. S_define
 
-See "gunns/sims/SIM_simbus_example/S_define":https://github.com/nasa/gunns/blob/master/sims/SIM_simbus_example/S_define.  The S_define does two important things related to our use of the sim bus.
+See "gunns/sims/SIM_simbus_example/S_define":../blob/master/sims/SIM_simbus_example/S_define.  The S_define does two important things related to our use of the sim bus.
 
 First, we include the built Sim Bus and thread definition code into our sim:
 
