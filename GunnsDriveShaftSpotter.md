@@ -47,4 +47,4 @@ This spotter needs no ConstructorArgs.
 
 ## References:
 
-N/A
+* See the GunnsDriveShaftSpotter in action as part of the [Closed Brayton Cycle Fluid network](../blob/master/sims/networks/brayton/ClosedBraytonCycleFluid.xml), and the example [SIM_brayton](../tree/master/sims/SIM_brayton).
