@@ -29,9 +29,9 @@ This spotter needs no ConstructorArgs.
 
 ### Configuration Data Parameters:
 
-* frictionConstant (default 0 N*m/rpm): This is the dynamic friction torque constant.
-* frictionMinSpeed (default 0 rpm): This is the minimum speed for dynamic friction.
-* inertia (default 0 kg*m2): This is the inertia of the drive shaft system.
+* frictionConstant (default 0 N*m/rpm): This is the dynamic friction torque constant. The friction resisting the torque is equivalent to this constant times the rotational speed of the shaft.
+* frictionMinSpeed (default 0 rpm): This is the minimum speed for dynamic friction. If the current rotational speed of the shaft is below this minimum value, then the friction calculation will use this value instead (i.e., friction torque = frictionConstant * speefrictionMinSpeed). Therefore the friction just becomes constant at motor speeds below this minimum, to avoid the motor taking forever to stop. 
+* inertia (default 0 kg*m2): This is the inertia of the drive shaft system. A higher inertia increases the time needed to accelerate or decelerate the shaft speed. A higher inertia can help with stability.
 
 ### Input Data Parameters:
 
@@ -43,7 +43,8 @@ This spotter needs no ConstructorArgs.
     * Turn off any input to the compressor and turbine motor speeds.
     * In TrickView or input file, set `turbine.mMotorSpeed` to the expected steady-state RPM value. Read the value of `turbine.mImpellerTorque` in N*m.
     * In TrickView or input file, set `compressor.mMotorSpeed` to the expected steady-state RPM value. Read the value of `compressor.mImpellerTorque` in N*m.
-    * Compare the two torque values. If they do not balance (i.e., do not sum to zero) then the steady-state RPM will vary from your target value. Adjust the two `mMotorSpeed` values (in sync) to see where the torques are balanced. If this new speed value is not acceptable, tune the configuration data for either the compressor or turbine to increase or decrease the resulting shaft torque.
+    * Compare the two torque values. If they do not balance (i.e., do not sum to zero) then the steady-state RPM will vary from your target value. If too far apart, the network may go unstable.
+    * Adjust the two `mMotorSpeed` values (in sync) to see where the torques are balanced. If this new speed value is not acceptable, tune the configuration data for either the compressor or turbine to increase or decrease the resulting shaft torque.
 
 ## References:
 
