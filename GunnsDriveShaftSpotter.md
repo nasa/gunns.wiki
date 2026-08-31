@@ -10,9 +10,9 @@ The drive shaft model sums the external torques of all objects attached to it, t
 
 The spotter also makes three power calculations, based on the enthalpies into and out of each turbomachine. These variables are simply outputs that can be delivered to an external model calculating electricity generation, if needed.
 
-`mPowerOutTurb` = &#951;<sub>turb</sub>ṁ(_h_<sub>turb,out</sub> - _h_<sub>turb,in</sub>)<br>
-`mPowerInFan` = ṁ(_h_<sub>comp,in</sub> - _h_<sub>comp,out</sub>)<br>
-`mPowerExcess` = `mPowerOutTurb`-`mPowerInFan`
+`mPowerOutTurb` = &#951;<sub>turb</sub> ṁ (_h_<sub>turb,out</sub> - _h_<sub>turb,in</sub>)<br>
+`mPowerInFan` = ṁ (_h_<sub>comp,in</sub> - _h_<sub>comp,out</sub>)<br>
+`mPowerExcess` = `mPowerOutTurb` - `mPowerInFan`
 
 ## How To Use in GunnsDraw
 You'll find this spotter in the gunns/draw/libraries/GUNNS_Spotters.xml shape library. Because it is a spotter, the **GunnsDriveShaftSpotter** doesn't have port connections to nodes or links in the drawing. The associated gas and fan models must be added to the drive shaft with an external call to **addImpeller()**.
