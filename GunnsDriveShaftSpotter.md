@@ -8,7 +8,7 @@ simobj.network.fluid.driveShaft.addImpeller(simobj.network.fluid.turbine)
 
 The drive shaft model sums the external torques of all objects attached to it, then calculates its shaft speed. This speed is then imposed on all of the connected impellers (turbine and compressor/fan).
 
-The spotter makes three power calculations, based on the enthalpy into and out of each turbomachine. These variables are simply outputs that can be delivered to an external model that calculates electricity generation, if needed.
+The spotter also makes three power calculations, based on the enthalpies into and out of each turbomachine. These variables are simply outputs that can be delivered to an external model calculating electricity generation, if needed.
 
 `mPowerOutTurb` = &#951;<sub>turb</sub>ṁ(_h_<sub>turb,out</sub> - _h_<sub>turb,in</sub>)<br>
 `mPowerInFan` = ṁ(_h_<sub>comp,in</sub> - _h_<sub>comp,out</sub>)<br>
@@ -29,13 +29,13 @@ This spotter needs no ConstructorArgs.
 
 ### Configuration Data Parameters:
 
-* frictionConstant (default 0 N*m/rpm): This is the dynamic friction torque constant. The friction resisting the torque is equivalent to this constant times the rotational speed of the shaft.
-* frictionMinSpeed (default 0 rpm): This is the minimum speed for dynamic friction. If the current rotational speed of the shaft is below this minimum value, then the friction calculation will use this value instead (i.e., friction torque = frictionConstant * speefrictionMinSpeed). Therefore the friction just becomes constant at motor speeds below this minimum, to avoid the motor taking forever to stop. 
-* inertia (default 0 kg*m2): This is the inertia of the drive shaft system. A higher inertia increases the time needed to accelerate or decelerate the shaft speed. A higher inertia can help with stability.
+* **frictionConstant** (default 0 N*m/rpm): This is the dynamic friction torque constant. The friction resisting the torque is equivalent to this constant times the rotational speed of the shaft.
+* **frictionMinSpeed** (default 0 rpm): This is the minimum speed for dynamic friction. If the current rotational speed of the shaft is below this minimum value, then the friction calculation will use this value instead (i.e., friction torque = frictionConstant * speefrictionMinSpeed). Therefore the friction just becomes constant at motor speeds below this minimum, to avoid the motor taking forever to stop. 
+* **inertia** (default 0 kg*m2): This is the inertia of the drive shaft system. A higher inertia increases the time needed to accelerate or decelerate the shaft speed. A higher inertia can help with stability.
 
 ### Input Data Parameters:
 
-* motorSpeed (default 0 rpm): This is the initial rotational speed of the shaft.
+* **motorSpeed** (default 0 rpm): This is the initial rotational speed of the shaft.
 
 ## Common Problems:
 
