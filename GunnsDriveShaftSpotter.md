@@ -29,17 +29,21 @@ This spotter needs no ConstructorArgs.
 
 ### Configuration Data Parameters:
 
-* frictionConstant
-* frictionMinSpeed
-* inertia
+* frictionConstant (default 0 N*m/rpm): This is the dynamic friction torque constant.
+* frictionMinSpeed (default 0 rpm): This is the minimum speed for dynamic friction.
+* inertia (default 0 kg*m2): This is the inertia of the drive shaft system.
 
 ### Input Data Parameters:
 
-* motorSpeed
+* motorSpeed (default 0 rpm): This is the initial rotational speed of the shaft.
 
 ## Common Problems:
 
 * The coupling of the compressor's and turbine's spin speeds makes the fluid network dangerously unstable. Before imposing a shared drive shaft to the network's compressor(s) and turbine(s), it is recommended to estimate the steady state impeller speed manually.
+    * Turn off any input to the compressor and turbine motor speeds.
+    * In TrickView or input file, set `turbine.mMotorSpeed` to the expected steady-state RPM value. Read the value of `turbine.mImpellerTorque` in N*m.
+    * In TrickView or input file, set `compressor.mMotorSpeed` to the expected steady-state RPM value. Read the value of `compressor.mImpellerTorque` in N*m.
+    * Compare the two torque values. If they do not balance (i.e., do not sum to zero) then the steady-state RPM will vary from your target value. Adjust the two `mMotorSpeed` values (in sync) to see where the torques are balanced. If this new speed value is not acceptable, tune the configuration data for either the compressor or turbine to increase or decrease the resulting shaft torque.
 
 ## References:
 
