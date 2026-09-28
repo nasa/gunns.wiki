@@ -29,7 +29,7 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Fl
 |[[GunnsFluidExternalDemand]] |=. !gunnshow/docs/shapes/GunnsFluidExternalDemand.png! |
 |[[GunnsFluidSelectiveMembrane]] |=. !gunnshow/docs/shapes/GunnsFluidSelectiveMembrane.png! |
 |[[GunnsFluidHeatExchanger]] |=. !gunnshow/docs/shapes/GunnsFluidHeatExchanger.png! |
-|Heat Exchanger (Dynamic HTC) |=. *TBD* |
+|[[GunnsFluidHxDynHtc]] |=. !gunnshow/docs/shapes/GunnsFluidHxDynHtc.png! |
 |[[GunnsGasFan]] |=. !gunnshow/docs/shapes/GunnsGasFan.png! |
 |[[GunnsLiquidCentrifugalPump]] |=. !gunnshow/docs/shapes/GunnsLiquidCentrifugalPump.png! |
 |[[GunnsGasDisplacementPump]] |=. !gunnshow/docs/shapes/GunnsGasDisplacementPump.png! |
