@@ -12,9 +12,6 @@ joseph.valerioti@nasa.gov
 Sean Harmeyer _(NASA Lead)_
 sean.g.harmeyer@nasa.gov
 
-Keaton Dodd _(Radiation, Fluid aspects)_
-keaton.c.dodd@nasa.gov
-
 h2. GunnSlingers
 
 These are our primary points of contact for GUNNS in current major projects:
@@ -37,9 +34,6 @@ joseph.valerioti@nasa.gov
 
 Collin Blake
 collin.w.blake@nasa.gov
-
-Keaton Dodd
-keaton.c.dodd@nasa.gov
 
 h3. GUNNS in Boeing/Starliner
 
@@ -75,6 +69,8 @@ Christopher Motl _(GunnShow, GunnSite)_
 Carlo Bocatto _(GunnShow, electrical)_
 
 Chris Brownschidle _(Fluid)_
+
+Keaton Dodd _(Radiation, Fluid aspects)_
 
 Alex Lin _(ROSES)_
 
