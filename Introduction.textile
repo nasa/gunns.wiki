@@ -53,9 +53,9 @@ GUNNS' value to NASA, as compared to public domain tools:
 
 h2. Use Cases
 
-Recommendations on when to use GUNNS, and when not to, is covered here [[Use Cases|Use_Cases]], including a discussion on fidelity.
+Recommendations on when to use GUNNS, including a discussion on fidelity, are covered here: [[Use Cases|Use_Cases]].
 
-h3. Current Customers
+h2. Current Customers
 
 GUNNS is well-established as a training simulation tool in NASA's Flight Operations Directorate, and it is seeing growing use in future vehicle design studies in the Engineering Directorate.
 
