@@ -88,7 +88,7 @@ Several projects have used GUNNS models to provide simulated sensor data and sys
 
 # Use With Caution or Consider Alternative Tools
 
-### 🙁 High-fidelity Physics Analysis
+### 🙁 Doing High-fidelity Physics Analysis
 
 GUNNS is generally intended as a system-level engineering simulator rather than a first-principles analysis tool. We consider it a "medium-fidelity" model. GUNNS favors stability and reliability over accuracy, and is therefore generally less accurate than more specialized tools.
 
@@ -100,15 +100,15 @@ When the primary objective is detailed modeling of the following, advanced analy
  - Detailed chemical kinetics
  - Fine-grained temperature profile prediction
 
-### 🙁 Transient Effects are Important
+### 🙁 When Transient Effects are Important
 
 GUNNS is a ‘steady-state’ solver. That is, the computed flows are assumed to be constant during each step, and do not include higher order dynamic effects that a ODE or PDE solver would model. GUNNS does have time-dependent effects, such as Capacitance, and models are time- and input-dependent and change their state and flows from step to step. However because of the steady-state nature of the solution, GUNNS models tend to be inaccurate over short time scales. GUNNS is therefore not good at modeling most high-frequency, transient effects. This can be somewhat improved by cycling the model at smaller time steps, at the expense of using more CPU.
 
-### 🙁 Dynamic Growth or Contraction
+### 🙁 Needing Dynamic Growth or Contraction
 
 Current GUNNS architectures are built around predefined network members. GUNNS does not currently support dynamically adding links to a network during runtime and characterized such capability as a future enhancement area. Applications that rely heavily on runtime creation and destruction of network elements may be better served by other approaches.
 
-### 🙁 Fluid Problems Outside of Scope
+### 🙁 Solving Fluid Problems Outside of Scope
 
 GUNNS is not a true CFD and has many simplifying limitations and assumptions, cataloged here: [[Limitations and Assumptions |Limitations_And_Assumptions]].
 
