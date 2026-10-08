@@ -110,14 +110,14 @@ Current GUNNS architectures are built around predefined network members. GUNNS d
 
 ### 🙁 Fluid Problems Outside of Scope
 
-GUNNS is not a true CFD and has many simplifying assumptions and limitations, cataloged here: https://github.com/nasa/gunns/wiki/Limitations_And_Assumptions.
+GUNNS is not a true CFD and has many simplifying limitations and assumptions, cataloged here: [[Limitations and Assumptions |Limitations_And_Assumptions]].
 
 
 
 
 # Software Classification and Safety Considerations
 
-Regarding "NASA Standards Compliance":NASA-Standards-Compliance, the generic GUNNS code base has been identified as:
+Regarding [[NASA Standards Compliance|NASA-Standards-Compliance]], the generic GUNNS code base has been identified as:
 
 - Class D software under NASA NPR 7150.2B
 - Non-Safety-Critical software under NASA-STD-8739.8
