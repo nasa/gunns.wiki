@@ -1,6 +1,6 @@
 # When Should I Use GUNNS?
 
-This page provides guidance on when the General Use Nodal Network Solver (GUNNS) is an appropriate modeling tool, when it is not, and how its strengths and limitations should influence use case decisions.
+This page provides guidance on when the [[General Use Nodal Network Solver (GUNNS)|Introduction]] is an appropriate modeling tool, when it is not, and how its strengths and limitations should influence use case decisions.
 
 GUNNS is an open-source, reusable modeling framework that combines nodal circuit analysis with hydraulic, thermal, and electrical analogies to model flow networks. It is commonly used to model fluid, electrical, and thermal systems and can be integrated into larger simulation environments for engineering analysis, mission planning, testing, and training. 
 
