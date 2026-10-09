@@ -22,9 +22,9 @@ GUNNS is an open-source, reusable modeling framework that combines nodal circuit
 
 ## Weaknesses
 
-- *Not a Substitute for Hardware Testing or Advanced Analysis Tools*. Simulation results do not replace validation against test data, flight data, hardware demonstrations, or high-fidelity analysis tools like Thermal Desktop.
+- *Not a Substitute for Hardware Testing or Advanced Analysis Tools*. GUNNS simulation results do not replace validation against test data, flight data, hardware demonstrations, or high-fidelity analysis tools like Thermal Desktop.
 
-- *Convergence Sensitivity*. Capacitance placement, solver tuning, and configuration choices can significantly affect convergence behavior and runtime performance. GUNNS networks can be prototyped quickly (90% solution) but the fine-tuning process can be lengthy (100% solution). 
+- *Convergence Sensitivity*. Capacitance placement, solver tuning, and configuration choices can significantly affect convergence behavior and runtime performance. GUNNS networks can be prototyped quickly (the "90% solution") but the fine-tuning process can be lengthy (the "100% solution"). 
 
 
 
