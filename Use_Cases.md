@@ -9,11 +9,11 @@ GUNNS is an open-source, reusable modeling framework that combines nodal circuit
 
  - *Rapid Model Development*. GUNNS provides reusable components and drawing-based model generation, allowing engineers to construct and modify systems quickly. 
 
- - *Multi-Domain Integration*. Fluid, thermal, electrical, control, and signal-domain models can be integrated into a common simulation environment. 
+ - *Multi-Domain Integration*. Fluid, thermal, electrical, and signal-domain models can be easily integrated together. 
 
- - *Operational Realism*. GUNNS supports realistic operational scenarios including malfunctions, telemetry, sensor modeling, controller interactions, and operator actions. 
+ - *Operational Realism*. GUNNS supports realistic operational scenarios including built-in hooks for malfunctions and operator actions. 
 
- - *Reusability*. Networks, links, and aspect models can be reused across projects, reducing development cost and improving consistency. 
+ - *Reusability*. Models are designed to be reused across projects, reducing development cost and improving consistency. 
 
  - *Simulation Integration*. GUNNS integrates effectively with Trick and into distributed simulations.
 
@@ -24,7 +24,7 @@ GUNNS is an open-source, reusable modeling framework that combines nodal circuit
 
 - *Not a Substitute for Hardware Testing or Advanced Analysis Tools*. GUNNS simulation results do not replace validation against test data, flight data, hardware demonstrations, or high-fidelity analysis tools like Thermal Desktop.
 
-- *Convergence Sensitivity*. Capacitance placement, solver tuning, and configuration choices can significantly affect convergence behavior and runtime performance. GUNNS networks can be prototyped quickly (the "90% solution") but the fine-tuning process can be lengthy (the "100% solution"). 
+- *Configuration Details*. Capacitance placement, solver tuning setpoints, and configuration choices can significantly affect convergence behavior and runtime accuracy. GUNNS networks can be prototyped quickly (the "90% solution") but the fine-tuning process can be lengthy (the "100% solution"). 
 
 
 
@@ -93,12 +93,11 @@ Several projects have used GUNNS models to provide simulated sensor data and sys
 GUNNS is generally intended as a system-level engineering simulator rather than a first-principles analysis tool. We consider it a "medium-fidelity" model. GUNNS favors stability and reliability over accuracy, and is therefore generally less accurate than more specialized tools.
 
 When the primary objective is detailed modeling of the following, advanced analysis tools will often provide higher physical fidelity:
- - Internal turbulence
+ - Internal turbulence or boundary layers
+ - Fine-grained fluid dynamics
  - Complex combustion phenomena
- - Computational fluid dynamics (CFD)
- - Finite-element thermal analysis
  - Detailed chemical kinetics
- - Fine-grained temperature profile prediction
+ - Temporal temperature profile prediction
 
 ### 🙁 When Transient Effects are Important
 
@@ -110,7 +109,7 @@ Current GUNNS architectures are built around predefined network members. GUNNS d
 
 ### 🙁 Solving Fluid Problems Outside of Scope
 
-GUNNS is not a true CFD and has many simplifying limitations and assumptions, cataloged here: [[Limitations and Assumptions |Limitations_And_Assumptions]].
+GUNNS is not a true Computational Fluid Dynamics (CFD) platform and has many simplifying limitations and assumptions, cataloged here: [[Limitations and Assumptions |Limitations_And_Assumptions]].
 
 
 
