@@ -32,7 +32,7 @@ The key features of this link include:
 
 The GunnsFluidCondensingHx can be connected in the same ways as [[GunnsFluidHeatExchanger]].
 
-Each segment in the HX link typically has its own thermal aspect in a thermal network. Each fluid segment sends the convection heat flux to the thermal aspect (the "Q" sim bus data shown above), and receives a wall temperature from the thermal aspect (the "T" data).
+Each segment in the HX link typically has its own thermal aspect in a thermal network. Each fluid segment sends the convection heat flux to the thermal aspect (the "Q" sim bus data from the GunnsFluidHeatExchanger diagram), and receives a wall temperature from the thermal aspect (the "T" data).
 
 **Port Connection Rules** (These are limitations on the port connection to nodes that the link enforces in run-time):
 
@@ -50,7 +50,7 @@ Each segment in the HX link typically has its own thermal aspect in a thermal ne
 
 - **maxConductivity**: Same as [[GunnsFluidConductor]].
 
-- **numSegments** (default = 0, must be > 0): This is the number of segments used in this heat exchanger link. More segments generally provide better accuracy for condensation modeling, but with diminishing returns. Start with 3-5 segments for most applications.
+- **numSegments** (default = 0, must be > 0): This is the number of segments used in this heat exchanger link. More segments generally provide better accuracy for condensation modeling, but with diminishing returns.
 
 - **htcCoeff0** (default = 0.0 W/K, must be >= 0): This is the 0th-order (constant) term in the heat transfer coefficient equation. This represents the base heat transfer coefficient when there is no flow.
 
