@@ -1,5 +1,3 @@
-# GunnsFluidMetabolic3
-
 <img width="80" height="80" alt="image" src="https://github.com/user-attachments/assets/cb8078b7-7e89-4cbc-b134-9b1852a6b18d" />
 
 ## Background
