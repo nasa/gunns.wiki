@@ -1,6 +1,7 @@
 # GunnsFluidHxDynHtc
 
-![Heat Exchanger Dynamic HTC Logo](GunnsFluidHxDynHtc.png)
+<img width="106" height="97" alt="image" src="https://github.com/user-attachments/assets/ea3848c7-82f9-4219-a298-19deb0419109" />
+
 
 ## Background
 
@@ -89,7 +90,7 @@ Note that while the GunnsFluidHxDynHtc link inherits the GunnsFluidHeatExchanger
 **HTC exponent out of range**: The HTC exponent (either overall or per-segment) must be in the range (0.05, 20). Values outside this range will cause initialization to fail.
 
 **Wall Temperature-Heat Flux Instability**: Fluid-to-Fluid heat exchangers typically have a very thin plate of metal between the fluid layers to maximize the heat transfer and reduce the thermal lag in response to changing inlet conditions. We represent that metal layer as the thermal aspect for the segment. This metal, being thin, would realistically have a very small thermal capacity, which is an important configuration data of the thermal capacitor. However, if this thermal capacity is too small compared to the heat fluxes we place on it, the system can go unstable and the temperature of the thermal aspect can oscillate wildly. Some tips to avoid this:
-- Making the capacitance of the thermal aspect large enough. The gunns/aspects/fluid/tuning/Gunns_HX_Tuning_Helper.xlsx Spreadsheet estimates a safe value for the 4-segment counter-flow HX setup.
+- Making the capacitance of the thermal aspect large enough. The [gunns/aspects/fluid/tuning/Gunns_HX_Tuning_Helper.xlsx](https://github.com/aspects/fluid/tuning/Gunns_HX_Tuning_Helper.xlsx) spreadsheet estimates a safe value for the 4-segment counter-flow HX setup.
 - Make sure to update the HX dummy thermal network at the same rate as your fluid networks, and the simbus read/writes too.
 
 ## References
