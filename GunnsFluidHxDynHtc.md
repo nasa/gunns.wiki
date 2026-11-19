@@ -3,7 +3,8 @@
 <body>
 
 <h1>GunnsFluidHxDynHtc</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHxDynHtc.png" alt="default_img">
+<img width="106" height="97" alt="image" src="https://github.com/user-attachments/assets/b6a4fcef-2e56-4b4e-a708-6f3881683deb" />
+
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidHeatExchanger]] with variable heat exchanger segement Heat Transfer Coefficient (HTC) dependent on: 
