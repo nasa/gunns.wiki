@@ -14,7 +14,7 @@ reactions, which happen in series -- the results
 of each reaction feed into the input of the next reaction, etc.  This can limit the amount of reactants
 available to following reactions, which is perhaps not ideal and is a model limitation.</p>
 <p>GUNNS has a defined set of reaction types that can be used.  These are defined in the <i>Type</i> enumeration
-in the <i>ChemicalReaction</i> class in the <i>gunns/ms-utils/properties/ChemicalReaction.hh</i> file.  Some are
+in the [[ChemicalReaction]] class in the [ChemicalReaction.hh](https://github.com/nasa/gunns/blob/master/ms-utils/properties/ChemicalReaction.hh) file.  Some are
 listed below, but see that file for the complete list of available reactions:
         <ul>
         <li>CO_REMOVAL (2CO + O2 --> 2CO2)</li>
@@ -23,7 +23,7 @@ listed below, but see that file for the complete list of available reactions:
         </ul>
 <p>These reactions make use of a defined set of chemical compounds, which are defined in the <i>Type</i> enumeration
 in the <i>ChemicalCompound</i> class in the 
-<i>gunns/ms-utils/properties/ChemicalCompound.hh</i> file.  Some are listed below, but see that file for the
+[ChemicalCompound.hh](https://github.com/nasa/gunns/blob/master/ms-utils/properties/ChemicalCompound.hh) file.  Some are listed below, but see that file for the
 complete list of available compounds:
         <ul>
         <li>NH42HPO4   (Di-Ammonium hydrogen phosphate)</li>
@@ -66,13 +66,13 @@ Default shapes for these lists are found in the GUNNS_Fluid.xml shape library, c
 left side of their title bar.  Expanding a default set of lists will look like this:</p>
 <div align=center><img src="gunnshow/docs/shapes/GunnsFluidReactorStep2.png" alt="default_img"></div>
 <p>Now, give each list a unique name in the network by editing their titles in their title bars.
-In the Reactions list, modify the list data items to list the reactions types, from <i>ChemicalReaction.hh</i> above,
+In the Reactions list, modify the list data items to list the reactions types, from [[ChemicalReaction]] above,
 that the reactor link is to model.  New rows can be inserted by selecting a row, then clicking &lt;Ctrl+Enter&gt;,
 and rows can be deleted by selecting a row and clicking &lt;Delete&gt; or &lt;Backspace&gt;.  The reactor link
 will model the reactions as occurring in the order they are listed in this list.  Similarly, modify the Compounds list
 to contain the entire set of compounds, from <i>ChemicalCompound.hh</i> above, used by all the reaction types
 in your Reactions list.  Make sure that each reaction you use has every one of the compounds it needs listed in
-your Compounds list.  The compounds that each reaction type needs is in <i>ChemicalReaction.hh</i>.  The compounds can
+your Compounds list.  The compounds that each reaction type needs is in [[ChemicalReaction]].  The compounds can
 be in any order in the list, but don't duplicate compounds or reactions in a list.
 Specify any initial mass of a particular compound present in the reactor in the <i>Mass</i> column.
 This would be important for catalysts in a reaction for which we don't have a fluid type, like H3PO4 in the
