@@ -4,7 +4,7 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Sp
 |Basic Island Analyzer |
 |[[Electrical Resistive User Load|GunnsElectUserLoad]] |
 |[[Electrical Constant Power User Load|GunnsElectUserLoad]] |
-|Fluid Island Analyzer |
+|[[Fluid Island Analyzer|GunnsFluidIslandAnalyzer]] |
 |Fluid Flow Integrator |
 |Fluid Volume Monitor |
 |[[Fluid Pressure Head|GunnsFluidPressureHead]] |

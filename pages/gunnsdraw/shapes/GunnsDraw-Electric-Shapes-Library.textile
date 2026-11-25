@@ -16,6 +16,7 @@ These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_El
 |[[EpsConstantPowerLoad]] |=. !images/EpsConstantPowerLoad.png! |
 |[[GunnsBasicFlowController]] |=. !images/GunnsBasicFlowController.png! |
 |[[GunnsElectIps]] | !images/GunnsElectIps.png! |
+|[[PowerBusElect]] (deprecated) | |
 |[[GunnsElectShort]] |=. !images/GunnsElectShort.png! |
 |[[GunnsElectConverterInput]] |=. !images/GunnsElectConverterInput.png! |
 |[[GunnsElectConverterOutput]] |=. !images/GunnsElectConverterOutput.png! |

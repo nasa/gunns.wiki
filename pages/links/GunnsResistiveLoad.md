@@ -21,8 +21,8 @@ resistance is used as the total resistance of the simulated load in series with 
 Port 1 to Ground, since most equipment loads in an electrical system discharge to the circuit return line, which we usually
 model as referenced to Ground.  This saves
 on the number of nodes in the network. Placing many of these links in parallel, sharing the same
-input node, creates a simple model of a switch card without the overhead of using the full-blown
-[[SwitchCardElect]] link.  The picture below shows an example of using
+input node, creates a simple model of a switch card without the overhead of the old SwitchCardElect
+link, which has since been removed from GUNNS.  The picture below shows an example of using
 these links to model a 4-switch card.  Note that the [[GunnsElectUserLoadSwitch]] link provides more flexibility
 for modeling switch cards in this fashion, with User Loads.</p>
 <div align=center><img src="images/GunnsResistiveLoadConnections.png" alt="default_img"></div>
