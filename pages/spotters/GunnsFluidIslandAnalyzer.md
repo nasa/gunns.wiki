@@ -52,5 +52,4 @@ This spotter has no input data.  The attached node, **mAttachedNode**, isn't par
 
 ## References
 
-* _gunns/core/GunnsFluidIslandAnalyzer.hh_
-* [[Islands]]
+* N/A.

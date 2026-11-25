@@ -112,8 +112,7 @@ aspect senses the heated node's temperature and commands the user load on and of
 <h3><u>References</u></h3>
 <p>
         <ul>
-        <li><i>gunns/aspects/thermal/GunnsThermalHeater.hh</i></li>
-        <li><i>gunns/aspects/thermal/GunnsThermalSource.hh</i></li>
+        <li>N/A</li>
         </ul>
 </p>
 

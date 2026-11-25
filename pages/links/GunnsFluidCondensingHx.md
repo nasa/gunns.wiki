@@ -8,7 +8,7 @@ This link extends [[GunnsFluidConductor]] with a model of a condensing heat exch
 
 The key features of this link include:
 
-- **Multi-segment heat transfer**: Like [[GunnsFluidHeatExchanger]], this link divides the heat exchanger into configurable segments, each with its own wall temperature and heat transfer coefficient. The exit of one segment leads into the next segment.
+- **Multi-segment heat transfer**: Like [[GunnsFluidHeatExchanger]], this link divides the heat exchanger into configurable segments, each with its own wall temperature. The exit of one segment leads into the next segment. Unlike [[GunnsFluidHeatExchanger]], all segments share the same heat transfer coefficient (see below).
 
 - **Water vapor condensation**: This link calculates the condensation rate of water vapor (GUNNS_H2O) based on:
   - Water vapor concentration in the air stream
@@ -27,6 +27,7 @@ The key features of this link include:
 - If you need a model that pools condensate on the fins and includes a phase separator, use [[GunnsFluidCondensingHxSeparator]] instead.
 - This link **does not modify the mixture** of non-condensing gases passing through it.
 - Unlike [[GunnsFluidHeatExchanger]], this link **does not model isentropic expansion** cooling.
+- Heat transfer and condensation are **only modeled for forward flow** (Port 0 to Port 1).  Condensing heat exchangers are designed for one flow direction, so for reverse flow the gas passes through with no heat transfer or condensation.
 
 ## How To Use in GunnsDraw
 
@@ -66,7 +67,9 @@ The total heat transfer coefficient is calculated as follows. The real-world val
 <p><div align=center> HTC<sub>total</sub> = htcCoeff0 + htcCoeff1 * ṁ <sup>htcExponent</sup></p></div>
 <br>
 
-Unlike [[GunnsFluidHeatExchanger]], which uses a single overall heat transfer coefficient divided equally among segments, this link uses a flow-dependent calculation. The total coefficient is divided equally among all segments. Individual segments cannot have different coefficients in this link.
+The mass flow rate used in this equation is limited to a maximum of 10 kg/s, and the total heat transfer coefficient is limited to the range (0 - **htcLimit**).
+
+Unlike [[GunnsFluidHeatExchanger]], which uses a constant overall heat transfer coefficient, this link uses a flow-dependent calculation. The total coefficient is divided equally among all segments, and individual segments cannot have different coefficients in this link. The segment coefficient is a single value shared by all segments, and it is recalculated from the above equation every pass, so it can't be overridden per segment from the Trick input file either. This differs from [[GunnsFluidHeatExchanger]], which accepts optional per-segment coefficient overrides in its input data. If you need different coefficients per segment, use separate GunnsFluidCondensingHx links in series.
 
 ## Input Data Parameters
 
@@ -75,6 +78,10 @@ Unlike [[GunnsFluidHeatExchanger]], which uses a single overall heat transfer co
 - **malfBlockageValue**: Same as [[GunnsFluidConductor]].
 
 - **wallTemperature** (default = 0.0 K, must be >= FLT_EPSILON): This is the initial wall temperature of all segments in the HX link. There is no capability to set different initial temperatures for each segment. However, the segment wall temperatures are almost always driven by their thermal aspects, and those thermal aspect temperatures can be initialized to different values.
+
+## Malfunctions
+
+- **mMalfHxDegradeFlag**, **mMalfHxDegradeValue** (--): The HX degrade malfunction.  When active, the heat transfer coefficient of each segment is multiplied by **mMalfHxDegradeValue** (limited to >= 0).  Values less than 1 degrade the heat transfer, and values greater than 1 increase it.  This can be set from the Trick input file or events, or with the link's `setMalfHxDegrade()` method.
 
 ## Common Problems
 
@@ -86,6 +93,8 @@ Unlike [[GunnsFluidHeatExchanger]], which uses a single overall heat transfer co
 - Are the HX wall temperatures below the dewpoint of the incoming air?
 - Is there sufficient flow rate through the HX?
 - Is the blockage malfunction active?
+- Is the flow in the forward direction (Port 0 to Port 1)?  There is no condensation in reverse flow.
+- Is the HX degrade malfunction active with a small value?
 
 **Excessive condensation**: If condensation rates are unrealistically high:
 - Check that wall temperatures are not unrealistically cold

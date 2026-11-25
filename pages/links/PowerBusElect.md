@@ -114,8 +114,7 @@ code to create the user load objects and pass them in.  This is one reason to us
 <h3><u>References</u></h3>
 <p>
         <ul>
-        <li><i>gunns/aspects/electrical/PowerBus/PowerBusElect.hh</i></li>
-        <li><i>gunns/aspects/electrical/UserLoad/UserLoadBase.hh</i></li>
+        <li>N/A</li>
         </ul>
 </p>
 

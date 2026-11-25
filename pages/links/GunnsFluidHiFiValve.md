@@ -119,8 +119,7 @@ itself doesn't use it.</p>
 <h3><u>References</u></h3>
 <p>
         <ul>
-        <li><i>gunns/aspects/fluid/hi-fi/GunnsFluidHiFiValve.hh</i></li>
-        <li>[[Hi-Fi Flows|Hi_Fi_Flows]]</li>
+        <li>N/A</li>
         </ul>
 </p>
 

@@ -131,8 +131,7 @@ it is slightly cheaper.</p>
 <h3><u>References</u></h3>
 <p>
         <ul>
-        <li><i>gunns/aspects/fluid/conductor/GunnsFluidPipe.hh</i></li>
-        <li>The heat transfer coefficient and convection functions in <i>gunns/core/GunnsFluidUtils.hh</i>.</li>
+        <li>N/A</li>
         </ul>
 </p>
 
