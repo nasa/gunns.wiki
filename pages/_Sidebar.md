@@ -8,9 +8,7 @@
 * [[Glossary|Glossary]]
 * [[Introduction|Introduction]]
 * [[Release Notes|Release_Notes]]
-* [[Tech Disclosure|Tech_Disclosure]]
 * [[Use Cases|Use_Cases]]
-* [[User's Guide Links References|User's_Guide_Links_References]]
 * [[Wiki Rehost Notes|Wiki_Rehost_Notes]]
 
 </details>
@@ -187,6 +185,7 @@
 * [[Thermal Desktop and Thermal Registry Networks TS21|Thermal_Desktop_and_Thermal_Registry_Networks_TS21]]
 * [[Trick Sim Products|Trick_Sim_Products]]
 * [[Units|Units]]
+* [[User's Guide Links References|User's_Guide_Links_References]]
 
 <details><summary>Sim Bus</summary>
 
@@ -416,10 +415,11 @@
 
 </details>
 
-<details><summary><b>Validation</b></summary>
+<details><summary><b>Assurance</b></summary>
 
 * [[Continuous Integration|Continuous-Integration]]
 * [[NASA Standards Compliance|NASA-Standards-Compliance]]
+* [[Tech Disclosure|Tech_Disclosure]]
 * [[Unit Testing|Unit_Testing]]
 * [[Validation Plan|Validation_Plan]]
 
