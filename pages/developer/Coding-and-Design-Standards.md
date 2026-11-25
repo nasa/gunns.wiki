@@ -2,7 +2,7 @@
 
 ## C++ Code Standards
 
-GUNNS was initially written under the TS21 coding standards.  [The full TS21 C++ coding stadards document is here.](https://raw.githack.com/wiki/nasa/gunns/files/CppCodingStandard.html "CppCodingStandard.html")  During development under the TS21 project from 2010-2014, these standards were quite strictly followed and enforced through peer review.  Since 2014, we've tried to follow these standards in spirit, but have gradually bent or abandoned some.  
+GUNNS was initially written under the TS21 coding standards.  [The full TS21 C++ coding stadards document is here.](https://raw.githack.com/wiki/nasa/gunns/documents/CppCodingStandard.html "CppCodingStandard.html")  During development under the TS21 project from 2010-2014, these standards were quite strictly followed and enforced through peer review.  Since 2014, we've tried to follow these standards in spirit, but have gradually bent or abandoned some.  
 
 This page summarizes the most important rules, and applies a few 'house rules' we use for GUNNS that override the TS21 standards.  The standards listed below supercede the TS21 standards.
 
