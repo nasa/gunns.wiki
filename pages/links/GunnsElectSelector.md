@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectSelector</h1>
-<img src="gunnshow/docs/shapes/GunnsElectSelector.png" alt="default_img">
+<img src="images/GunnsElectSelector.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link creates a conductance from the input port 0 to the output port selected by the user.
@@ -22,7 +22,7 @@ isolating all ports.  The connection is similar in function to the
 nodes are on Ports 1 and up.  Note the GunnsDraw shape doesn't care where you connect ports, so flip
 or rotate the shape as needed for clarity in your drawing.</p>
 
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectSelectorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsElectSelectorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

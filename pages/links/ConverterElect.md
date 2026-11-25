@@ -3,7 +3,7 @@
 <body>
 
 <h1>ConverterElect</h1>
-<img src="gunnshow/docs/shapes/ConverterElect.png" alt="default_img">
+<img src="images/ConverterElect.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p><b>Note:</b> this link is obsoleted by the [[GunnsElectConverterInput]] and [[GunnsElectConverterOutput]] links.</p>
@@ -22,7 +22,7 @@ can be individually configured, or inhibited to bypass the trip functionality wh
 
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This picture shows how to connect the ConverterElect link to nodes:</p>
-<div align=center><img src="gunnshow/docs/shapes/ConverterElectConnections.png" alt="default_img"></div>
+<div align=center><img src="images/ConverterElectConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidMetabolic</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidMetabolic.png" alt="default_img">
+<img src="images/GunnsFluidMetabolic.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidSource]] with a model of human
@@ -19,7 +19,7 @@ crew with differing metabolic rates.
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>The typical connection of this link is shown here.  The link is usually connected to a crewed
 cabin volume node:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidMetabolicExample.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidMetabolicExample.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

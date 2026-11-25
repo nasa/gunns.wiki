@@ -15,7 +15,7 @@ from subprocess import call
 #
 # This script:
 #
-# - Updates the gunns.wiki/gunnshow/docs/shapes folder with
+# - Updates the gunns.wiki/images (.png) and gunns.wiki/pages/links (.md) folders with
 #   the GunnShow link help page .html and .png files from:
 #     /users/gunns/gunns/gunnshow/docs/shapes/
 #
@@ -41,23 +41,21 @@ def replaceAhref(line):
                 lineout = lineout.replace('<a'+n+'</a>', fix)
     return lineout
 
-# For any <img src="...> tag, insert gunnshow/docs/shapes/ into its path
+# For any <img src="...> tag, insert images/ into its path
 def fixImg(line):
     lineout = line
     if '<img src=' in line:
         idx = line.index('\"')
-        lineout = line[:idx+1] + 'gunnshow/docs/shapes/' + line[idx+1:]
+        lineout = line[:idx+1] + 'images/' + line[idx+1:]
     return lineout
 
 # Main script:
-#call("rm ../gunnshow/docs/shapes/*.png", shell=True)
-#call("rm ../gunnshow/docs/shapes/*.md", shell=True)
-call("cp /users/gunns/gunns/gunnshow/docs/shapes/*.png ../gunnshow/docs/shapes", shell=True)
+call("cp /users/gunns/gunns/gunnshow/docs/shapes/*.png ../images", shell=True)
 
 for filename in glob.glob('/users/gunns/gunns/gunnshow/docs/shapes/*.html'):
     pathname, extension = os.path.splitext(filename)
     base = os.path.basename(pathname)
-    with open('../gunnshow/docs/shapes/'+base+'.md', 'w') as fout:
+    with open('../pages/links/'+base+'.md', 'w') as fout:
         with open(filename, 'r') as fin:
             for line in fin:
                 line = replaceAhref(line)

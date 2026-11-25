@@ -1,4 +1,4 @@
-![default_img](gunnshow/docs/shapes/GunnsFluidSimpleH2Redox.png)
+![default_img](images/GunnsFluidSimpleH2Redox.png)
 
 ## Background
 
@@ -31,13 +31,13 @@ These are limitations on the port connection to nodes that the link enforces in 
 
 Pictured below is the aspect diagram for this link and its electrical aspect running as a fuel cell.  The fluid network must flow enough H2 & O2 to the nodes to maintain at least 1 Pa of those gas types in the nodes or the reaction trips off and outputs zero voltage.  H2 & O2 are removed, and H2O added in proportion to the current.  The electrical aspect feeds downstream loads, and the resulting current drives the fluid reaction rate.
 
-![default_img](gunnshow/docs/shapes/GunnsFluidSimpleH2RedoxFuelCell.png)
+![default_img](images/GunnsFluidSimpleH2RedoxFuelCell.png)
 
 #### Electrolysis Configuration
 
 Electrolysis is basically the reverse of the fuel cell flow directions, but the connections between the aspects are similar, as shown below.  A constant-current or constant-power source (GunnsElectConverterOutput) controls the current through the electrical aspect, which drives the electrolysis reaction in the fluid aspect.  The fluid network must flow enough H2O to the node to maintain at least 1 Pa of H2O pressure or the reaction trips off.
 
-![default_img](gunnshow/docs/shapes/GunnsFluidSimpleH2RedoxElectrolysis.png)
+![default_img](images/GunnsFluidSimpleH2RedoxElectrolysis.png)
 
 #### Configuration Data Parameters:
 

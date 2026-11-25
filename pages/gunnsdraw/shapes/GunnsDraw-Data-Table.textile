@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsDrawDataTable.png!
+!images/GunnsDrawDataTable.png!
 
 h2. Background
 
@@ -17,7 +17,7 @@ h3. Rules
 
 You can expand and collapse the table contents by toggling the '+' shape in the title bar.  The default table will appear like this when expanded:
 
-<div align=center>!gunnshow/docs/shapes/GunnsDrawDataTableDefault.png!</div>
+<div align=center>!images/GunnsDrawDataTableDefault.png!</div>
 
 To fill out the table:
 * You can change the X & Y column titles to your liking.  However, these will be appended to the table name in the exported network code, so these follow C variable naming rules, like no hyphens, etc.
@@ -30,7 +30,7 @@ To fill out the table:
 
 Here is an example of a filled-out table:
 
-<div align=center>!gunnshow/docs/shapes/GunnsDrawDataTableExample.png!</div>
+<div align=center>!images/GunnsDrawDataTableExample.png!</div>
 
 h2. Common Problems
 

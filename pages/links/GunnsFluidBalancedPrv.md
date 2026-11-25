@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidBalancedPrv</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidBalancedPrv.png" alt="default_img">
+<img src="images/GunnsFluidBalancedPrv.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models an ideal balanced pressure reducing valve (downstream pressure regulator valve),
@@ -56,7 +56,7 @@ are:
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This has similar connections as GunnsFluidRegulatorValve except there is only one reference
 pressure port instead of two.  The suggested connections are shown below:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidBalancedPrvConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidBalancedPrvConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

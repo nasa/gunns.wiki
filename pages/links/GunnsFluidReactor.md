@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidReactor</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidReactor.png" alt="default_img">
+<img src="images/GunnsFluidReactor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidConductor]] with a model of
@@ -61,10 +61,10 @@ Similar to [[GunnsFluidJumper]], reactors involve several steps
 to set up properly.  The reactor link requires a list of reactions and compounds to model.
 These lists are defined by a <i>Reactor Reactions</i> and a <i>Reactor Compounds</i> list in GunnsDraw, respectively.
 Default shapes for these lists are found in the GUNNS_Fluid.xml shape library, circled below:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidReactorStep1.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidReactorStep1.png" alt="default_img"></div>
 <p>Drag one of each into your network container.  They can be expanded by clicking the '+' symbol in the
 left side of their title bar.  Expanding a default set of lists will look like this:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidReactorStep2.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidReactorStep2.png" alt="default_img"></div>
 <p>Now, give each list a unique name in the network by editing their titles in their title bars.
 In the Reactions list, modify the list data items to list the reactions types, from [[ChemicalReaction]] above,
 that the reactor link is to model.  New rows can be inserted by selecting a row, then clicking &lt;Ctrl+Enter&gt;,
@@ -77,7 +77,7 @@ be in any order in the list, but don't duplicate compounds or reactions in a lis
 Specify any initial mass of a particular compound present in the reactor in the <i>Mass</i> column.
 This would be important for catalysts in a reaction for which we don't have a fluid type, like H3PO4 in the
 example shown below.  This is an example of what these two lists would look like for a set of reactions:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidReactorStep3.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidReactorStep3.png" alt="default_img"></div>
 <p>Multiple reactor links can use the same lists, and a network can have multiple lists.  For example, 
 you could have multiple Compounds lists for the same Reaction list, specifying different initial compound masses.
 You could have multiple sets of Reactions and Compounds lists for different types of reactors.</p>

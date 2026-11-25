@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidMultiAdsorber</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidMultiAdsorber.png" alt="default_img">
+<img src="images/GunnsFluidMultiAdsorber.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is similar to [[GunnsFluidAdsorber]] and
@@ -154,7 +154,7 @@ the non-bold text are the names of your particular sim object, network and link,
     <li><b>Breakthrough Exponent</b> (default = 1, must be >= 1 and <= 100): This sets the curvature of
     the breakthrough effect when the <b>Taper-Off Flag</b> is used.  The trend of varying this value is
     illustrated below.  Higher values produce a more sudden breakthrough effect.</li>
-    <div align=center><img src="gunnshow/docs/shapes/GunnsFluidMultiAdsorberBreakthroughExponent.png" alt="default_img"></div>
+    <div align=center><img src="images/GunnsFluidMultiAdsorberBreakthroughExponent.png" alt="default_img"></div>
     </ul
 <p>Note that some arguments are optional, but this is a call to a C++ method so any provided
 arguments must be in the correct order.  You can't skip Heat Of Adsorption if you want to set

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectPvRegConv</h1>
-<img src="gunnshow/docs/shapes/GunnsElectPvRegConv.png" alt="default_img">
+<img src="images/GunnsElectPvRegConv.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models an output voltage regulator for a
@@ -55,7 +55,7 @@ without these sensors.</p>
 lines anyway, for clarity.  This makes the drawing look more like a circuit that your users will
 understand, as shown below:</li>
 </ul>
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectPvRegConvConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsElectPvRegConvConnections.png" alt="default_img"></div>
 
 <p><b>Order Dependency:</b></p>
 <p>This link must run after the array in the network.  This can be set up in the drawing in

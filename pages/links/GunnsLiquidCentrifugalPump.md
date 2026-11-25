@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsLiquidCentrifugalPump</h1>
-<img src="gunnshow/docs/shapes/GunnsLiquidCentrifugalPump.png" alt="default_img">
+<img src="images/GunnsLiquidCentrifugalPump.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This extends [[GunnsGasFan]] with a model of liquid cavitation.

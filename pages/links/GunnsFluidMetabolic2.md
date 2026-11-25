@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidMetabolic2</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidMetabolic2.png" alt="default_img">
+<img src="images/GunnsFluidMetabolic2.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This is an improved version of [[GunnsFluidMetabolic]].  The

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSocket</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSocket.png" alt="default_img">
+<img src="images/GunnsFluidSocket.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link works in conjunction with [[GunnsFluidJumper]]s.
@@ -46,7 +46,7 @@ The first example is the most typical application we use - this socket controls 
 jumper at a time to Node 0, and its ambient Node 1 is the surrounding room/cabin/etc.  The second
 example shows how the ambient node can be Ground (pure vacuum) which we can use a lot in space
 applications.  Putting both ports on Ground is a good way to store spare links.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSocketConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSocketConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

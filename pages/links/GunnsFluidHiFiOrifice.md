@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHiFiOrifice</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHiFiOrifice.png" alt="default_img">
+<img src="images/GunnsFluidHiFiOrifice.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models fixed-area thin orifice devices such as restriction plates, orfice plates, venturi tubes,

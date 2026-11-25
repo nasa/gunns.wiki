@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermalPanel</h1>
-<img src="gunnshow/docs/shapes/GunnsThermalPanel.png" alt="default_img">
+<img src="images/GunnsThermalPanel.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsThermalSource]] with an interface to

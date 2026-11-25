@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermalMultiPanel</h1>
-<img src="gunnshow/docs/shapes/GunnsThermalMultiPanel.png" alt="default_img">
+<img src="images/GunnsThermalMultiPanel.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This is a variant of [[GunnsThermalPanel]].  Like GunnsThermalPanel,

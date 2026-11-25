@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsSolarArrayRegulator</h1>
-<img src="gunnshow/docs/shapes/GunnsSolarArrayRegulator.png" alt="default_img">
+<img src="images/GunnsSolarArrayRegulator.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p><b><font color="red">NOTE: this link is obsolete and replaced by
@@ -25,7 +25,7 @@ and begins charging the battery again, and so on.</p>
 
 <h3><u>How To Use in Gunnshow</u></h3>
 <p>This picture shows how to connect the GunnsSolarArrayRegulator link to nodes:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsSolarArrayRegulatorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsSolarArrayRegulatorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

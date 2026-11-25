@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidCondensingHxSeparator</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidCondensingHxSeparator.png" alt="default_img">
+<img src="images/GunnsFluidCondensingHxSeparator.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This extends [[GunnsFluidConductor]] with a model of the 
@@ -43,7 +43,7 @@ remove and add water vapor from/to the gas stream passing through it.</p>
 
 <h3><u>How To Use in GunnsDraw</u></h3>
 The following diagram shows how this link can interface with other GUNNS links, for best results:
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidCondensingHxSeparatorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidCondensingHxSeparatorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

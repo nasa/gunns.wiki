@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectRealDiode</h1>
-<img src="gunnshow/docs/shapes/GunnsElectRealDiode.png" alt="default_img">
+<img src="images/GunnsElectRealDiode.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsBasicPotential]] with a model of an

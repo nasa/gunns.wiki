@@ -3,7 +3,7 @@
 <body>
 
 <h1>SolarArray</h1>
-<img src="gunnshow/docs/shapes/SolarArray.png" alt="default_img">
+<img src="images/SolarArray.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p><b><font color="red">NOTE: this link is obsolete and replaced by

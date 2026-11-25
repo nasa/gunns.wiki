@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluid3WayValve</h1>
-<img src="gunnshow/docs/shapes/GunnsFluid3WayValve.png" alt="default_img">
+<img src="images/GunnsFluid3WayValve.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models a 3-port valve.  It has 3 ports - two inputs
@@ -25,7 +25,7 @@ to or split from the exit.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>The picture illustrates how the 3-way valve is hooked up in a network, and its equivalence to the
 two embedded GunnsFluidValves:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluid3WayValveConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluid3WayValveConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

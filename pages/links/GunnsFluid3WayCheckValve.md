@@ -3,14 +3,14 @@
 <body>
 
 <h1>GunnsFluid3WayCheckValve</h1>
-<img src="gunnshow/docs/shapes/GunnsFluid3WayCheckValve.png" alt="default_img">
+<img src="images/GunnsFluid3WayCheckValve.png" alt="default_img">
 <!---->
 <h3><u>Background</u></h3>
 <p>This class models the fluid aspect of a three-way check valve. It is identical to a normal 3-way 
 valve, but controls its own position based on the difference in pressure drop across path A and B. 
 When this difference is within the minimum pressure differential range, the valve will stay at half 
 open.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluid3WayCheckValvePressPlot.png" width="800"></div>
+<div align=center><img src="images/GunnsFluid3WayCheckValvePressPlot.png" width="800"></div>
 <p>If valve position is relative to flow path B, the above graph is reflected across the y-axis.</p>
 
 <h3><u>How To Use in GunnsDraw</u></h3>

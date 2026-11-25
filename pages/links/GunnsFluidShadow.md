@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidShadow</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidShadow.png" alt="default_img">
+<img src="images/GunnsFluidShadow.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This class inherits [[GunnsFluidPotential]],
@@ -27,7 +27,7 @@ partial pressures.</li>
 
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This picture shows how the GunnsFluidShadow link should be connected to the node it controls.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidShadowConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidShadowConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

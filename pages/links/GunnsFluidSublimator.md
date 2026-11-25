@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSublimator</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSublimator.png" alt="default_img">
+<img src="images/GunnsFluidSublimator.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This is the fluid aspect of a sublimator.  The sublimator takes in liquid coolant from
@@ -21,14 +21,14 @@ connected to either a gas node or the Ground node.  The sublimator link can mode
 back-pressure in the vapor vent area - use a gas node connected to your system's vent region of the
 network in this case.  If no modeling of back-pressure is needed, or you want a perfect vent, hook
 up the exit port to the Ground node.  These options are shown below:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSublimatorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSublimatorConnections.png" alt="default_img"></div>
 <p>The aspect diagram below gives an example of how the sublimator link interfaces with other aspects
 for cooling a system. The sublimator controls the temperature of its thermal node via a potential
 source in the thermal network. The strength of that control is dependent on several factors, including
 the amount of ice in the sublimator's ice pack, etc.  The thermal node receives heat flux from attached heat exchangers
 or other objects, and the resulting total heat balance is returned to the fluid sublimator link.
 This heat balance drives the rate of ice sublimation and demand rate on the feedwater supply.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSublimatorAspects.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSublimatorAspects.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

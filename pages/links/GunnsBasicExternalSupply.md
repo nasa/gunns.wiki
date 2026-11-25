@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsBasicExternalSupply</h1>
-<img src="gunnshow/docs/shapes/GunnsBasicExternalSupply.png" alt="default_img">
+<img src="images/GunnsBasicExternalSupply.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This class inherits [[GunnsBasicSource]], and is used in tandem with the
@@ -21,7 +21,7 @@ The arrowheads in the supply & demand link shapes imply a flow direction from th
 demand node, but in fact flow can go in either direction, and always flows from the higher-potential side to
 the lower-potential side, as a regular conductor would.  The arrowheads simply indicate the direction of
 positive flow values.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsBasicExternalSupplyDemandInterface.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsBasicExternalSupplyDemandInterface.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

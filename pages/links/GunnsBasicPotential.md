@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsBasicPotential</h1>
-<img src="gunnshow/docs/shapes/GunnsBasicPotential.png" alt="default_img">
+<img src="images/GunnsBasicPotential.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This is the simplest potential source link for basic networks.  It extends

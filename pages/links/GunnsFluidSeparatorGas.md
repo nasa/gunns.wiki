@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSeparatorGas</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSeparatorGas.png" alt="default_img">
+<img src="images/GunnsFluidSeparatorGas.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p><font color="red">NOTE:</font> This is an obsolete link. We recommend using the
@@ -33,7 +33,7 @@ remove water vapor from the gas stream passing through it.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 The following diagram shows how the GunnsFluidSeparatorGas and GunnsFluidSeparatorLiquid links
 interfaces for transferring of pumped condensate to the liquid network:
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSeparatorGasConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSeparatorGasConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

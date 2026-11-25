@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsBasicCapacitor</h1>
-<img src="gunnshow/docs/shapes/GunnsBasicCapacitor.png" alt="default_img">
+<img src="images/GunnsBasicCapacitor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models an electrical capacitor in GUNNS networks and its ability to store charge as
@@ -17,7 +17,7 @@ called capacitive nodes; those that do not are called non-capacitive nodes.</p>
 [[GunnsFluidCapacitor]] links, which must connect their Port 1
 to ground, the basic capacitor can connect between two non-Ground nodes.  Also, unlike the thermal
 and fluid capacitors, you can put more than one basic capacitor on the same node.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsBasicCapacitorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsBasicCapacitorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

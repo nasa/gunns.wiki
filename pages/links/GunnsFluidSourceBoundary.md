@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSourceBoundary</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSourceBoundary.png" alt="default_img">
+<img src="images/GunnsFluidSourceBoundary.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link forces a mass flow rate of fluid at a given mixture and temperature into or out of a
@@ -26,7 +26,7 @@ properties.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>The source boundary link has only one port, Port 0. It can
 be attached to any kind of node, as shown below.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSourceBoundaryConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSourceBoundaryConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

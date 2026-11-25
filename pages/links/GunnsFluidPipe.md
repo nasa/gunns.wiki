@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidPipe</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidPipe.png" alt="default_img">
+<img src="images/GunnsFluidPipe.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidConductor]] with convective

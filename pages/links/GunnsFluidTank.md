@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidTank</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidTank.png" alt="default_img">
+<img src="images/GunnsFluidTank.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidCapacitor]] with several extra
@@ -80,7 +80,7 @@ capacitor link when these features aren't needed for your application.</p>
         fluid tank uses its <b>surfaceArea</b> and <b>shellRadius</b> to calculate the heat flux to
         the shell from the fluid, given the shell temperature from the thermal aspect.  The heat flux is
         passed to the thermal aspect for integration into a new temperature.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidTankThermal1.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidTankThermal1.png" alt="default_img"></div>
         <p>Alternatively, the tank can use a shell heat flux calculated from outside.  One example
         of such an integration with the thermal aspect is shown below.  In this method, we leave
         the fluid tank's <b>surfaceArea</b> and <b>shellRadius</b> zero, and let
@@ -90,7 +90,7 @@ capacitor link when these features aren't needed for your application.</p>
         the fluid network providing the temperature.  The thermal network solution results in
         a flux through the potential source link (from Node 0 to Ground in this picture), which is passed
         to the fluid network as the conducted heat flux to the fluid.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidTankThermal2.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidTankThermal2.png" alt="default_img"></div>
         </ul>
 
 

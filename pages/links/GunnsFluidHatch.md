@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHatch</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHatch.png" alt="default_img">
+<img src="images/GunnsFluidHatch.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidValve]] with some additional effects

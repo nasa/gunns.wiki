@@ -1,4 +1,4 @@
-![default_img](gunnshow/docs/shapes/GunnsElectIps.png)
+![default_img](images/GunnsElectIps.png)
 
 ## Background
 
@@ -16,7 +16,7 @@ These are limitations on the port connection to nodes that the link enforces in 
 
 The picture below illustrates an example setup and connections in the network.  This is an example of a 2-port IPS.
 
-![default_img](gunnshow/docs/shapes/GunnsElectIpsConnections.png)
+![default_img](images/GunnsElectIpsConnections.png)
 
 #### Configuration Data Parameters:
 

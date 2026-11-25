@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidAdsorber</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidAdsorber.png" alt="default_img">
+<img src="images/GunnsFluidAdsorber.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidConductor]] with a simple model

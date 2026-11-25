@@ -3,7 +3,7 @@
 <body>
 
 <h1>EpsConstantPowerLoad</h1>
-<img src="gunnshow/docs/shapes/EpsConstantPowerLoad.png" alt="default_img">
+<img src="images/EpsConstantPowerLoad.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsBasicConductor]] with the ability
@@ -19,7 +19,7 @@ dividing by zero but also for network stability.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This link has the same connection rules as [[GunnsBasicConductor]].
 The picture below shows how it is typically used:</p>
-<div align=center><img src="gunnshow/docs/shapes/ConstantPowerLoadConnections.png" alt="default_img"></div>
+<div align=center><img src="images/ConstantPowerLoadConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

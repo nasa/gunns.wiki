@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSimpleRocket</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSimpleRocket.png" alt="default_img">
+<img src="images/GunnsFluidSimpleRocket.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is a simple model of a rocket engine, including a combustion chamber and de Laval
@@ -45,7 +45,7 @@ the real-world propellants would still be in the liquid or gas phases inside the
 the link works best if the combustion chamber node is a gas node, and you provide for the phase-change
 from liquid to gas via GunnsFluidPhaseChangeConductor links for the injector plate or
 further upstream.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSimpleRocketConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSimpleRocketConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

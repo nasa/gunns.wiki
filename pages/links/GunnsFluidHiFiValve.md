@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHiFiValve</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHiFiValve.png" alt="default_img">
+<img src="images/GunnsFluidHiFiValve.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends the [[GunnsFluidHiFiOrifice]] link with

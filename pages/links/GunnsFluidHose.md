@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHose</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHose.bmp" alt="default_img">
+<img src="images/GunnsFluidHose.bmp" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>Some background information on what the link is based on, what it usually represents, what it can accomplish, etc...</p>

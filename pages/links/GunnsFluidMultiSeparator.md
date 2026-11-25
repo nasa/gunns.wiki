@@ -1,4 +1,4 @@
-![default_img](gunnshow/docs/shapes/GunnsFluidMultiSeparator.png)
+![default_img](images/GunnsFluidMultiSeparator.png)
 
 ## Background
 
@@ -20,7 +20,7 @@ These are limitations on the port connection to nodes that the link enforces in 
 
 The picture below illustrates an example setup and connections in the network.  Bulk flow through the conductor flows from right to left, Ports 0 to 1.  Extracted fluids are sent to Ports 2 and 3.
 
-![default_img](gunnshow/docs/shapes/GunnsFluidMultiSeparatorConnections.png)
+![default_img](images/GunnsFluidMultiSeparatorConnections.png)
 
 #### Configuration Data Parameters:
 

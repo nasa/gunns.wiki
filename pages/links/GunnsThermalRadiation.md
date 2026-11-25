@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermalRadiation</h1>
-<img src="gunnshow/docs/shapes/GunnsThermalRadiation.png" alt="default_img">
+<img src="images/GunnsThermalRadiation.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsBasicConductor]] and models

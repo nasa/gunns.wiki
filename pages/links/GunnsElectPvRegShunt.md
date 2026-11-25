@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectPvRegShunt</h1>
-<img src="gunnshow/docs/shapes/GunnsElectPvRegShunt.png" alt="default_img">
+<img src="images/GunnsElectPvRegShunt.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models an output voltage regulator for a
@@ -45,7 +45,7 @@ without these sensors.</p>
 <li>Port 0 is the input node, shared with the array output.</li>
 <li>Port 1 is the output node to the downstream circuit, whose voltage is controlled.</li>
 </ul>
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectPvRegShuntConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsElectPvRegShuntConnections.png" alt="default_img"></div>
 
 <p><b>Order Dependency:</b></p>
 <p>This link must run after the array in the network.  This can be set up in the drawing in

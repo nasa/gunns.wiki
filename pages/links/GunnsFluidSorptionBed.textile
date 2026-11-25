@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsFluidSorptionBed.png!
+!images/GunnsFluidSorptionBed.png!
 
 h2. Background
 
@@ -18,7 +18,7 @@ h2. How To Use In GunnsDraw
 
 Below is an aspect diagram of the link in a typical swing-bed configuration.  For clarity, we only show the thermal aspect for bed_A, but bed_B would also have a similar thermal aspect.  Cooling to the beds, for adsorption, would connect to some heat sink such as a heat pump or a coolant loop, not shown:
 
-!gunnshow/docs/shapes/GunnsFluidSorptionBedSwingBed.png!
+!images/GunnsFluidSorptionBedSwingBed.png!
 
 This link is connected to nodes similar to [[GunnsFluidConductor]].  This link actually inherits [[GunnsFluidConductor]], and adds the bed segments and sorption interactions with the fluid passing through the conductor.
 

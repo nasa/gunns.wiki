@@ -3,7 +3,7 @@
 <body>
 
 <h1>SensorAnalog</h1>
-<img src="gunnshow/docs/shapes/SensorAnalog.png" alt="default_img">
+<img src="images/SensorAnalog.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This is a generic analog sensor model that can be instantiated directly within a GUNNS network.

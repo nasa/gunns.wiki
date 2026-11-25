@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHotAdsorber</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHotAdsorber.png" alt="default_img">
+<img src="images/GunnsFluidHotAdsorber.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidAdsorber]] with an

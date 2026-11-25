@@ -3,7 +3,7 @@
 <body>
 
 <h1>SwitchElect</h1>
-<img src="gunnshow/docs/shapes/SwitchElect.png" alt="default_img">
+<img src="images/SwitchElect.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsBasicConductor]] with a
@@ -35,7 +35,7 @@ similar to the [[GunnsResistiveLoad]] example.</p>
     load.  This is functionally similar to the <i>Switch_1</i> example except this way saves a node
     in the network.</li>
     </ul>
-<div align=center><img src="gunnshow/docs/shapes/SwitchElectConnections.png" alt="default_img"></div>
+<div align=center><img src="images/SwitchElectConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

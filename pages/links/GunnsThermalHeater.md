@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermalHeater</h1>
-<img src="gunnshow/docs/shapes/GunnsThermalHeater.png" alt="default_img">
+<img src="images/GunnsThermalHeater.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsThermalSource]] and is used to model
@@ -17,7 +17,7 @@ from an electrical model, and its internal demanded flux term is set equal to th
 <p>This is a variable port link like [[GunnsThermalSource]], and is connected to nodes in the same way. The
 following illustrates how we typically set up and connect the various aspects for a model of an electrical heater:</p>
 
-<img src="gunnshow/docs/shapes/GunnsThermalHeaterAspect.png" alt="default_img">
+<img src="images/GunnsThermalHeaterAspect.png" alt="default_img">
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

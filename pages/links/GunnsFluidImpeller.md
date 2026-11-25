@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidImpeller</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidImpeller.png" alt="default_img">
+<img src="images/GunnsFluidImpeller.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p><b>Note:</b> this link has been obsoleted by the [[GunnsGasFan]] link.  We recommend using that link instead.

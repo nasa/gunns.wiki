@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermalPhaseChangeBattery</h1>
-<img src="gunnshow/docs/shapes/GunnsThermalPhaseChangeBattery.png" alt="default_img">
+<img src="images/GunnsThermalPhaseChangeBattery.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 
@@ -51,7 +51,7 @@ battery temperature when connected to the network Ground node.</p>
         <li>The link can also exhange heat with other objects elsewhere in the thermal network.
         This happens automatically and doesn't require a sim-bus interface.</li>
         </ul>
-<div align=center><img src="gunnshow/docs/shapes/GunnsThermalPhaseChangeBatteryConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsThermalPhaseChangeBatteryConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

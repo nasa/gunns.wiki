@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSource</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSource.png" alt="default_img">
+<img src="images/GunnsFluidSource.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link forces a mass flow rate between two nodes.
@@ -13,7 +13,7 @@ The link does not modify any properties of the fluid passing through it.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This picture shows the various ways fluid sources can be connected to nodes, and one way they can't.
 Putting both ports on Ground is a good way to store spare links.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSourceConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSourceConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>
@@ -66,7 +66,7 @@ Putting both ports on Ground is a good way to store spare links.</p>
                 fluid conductor in parallel with the pump to model normal back-flow through internal
                 seals also helps to reduce this pressure spike.  Some flexible volume on the inlet & exit
                 nodes is recommended for the relief valve pressure ports, and further reduces the pressure spike. This arrangement is shown here:</li>
-                <div align=center><img src="gunnshow/docs/shapes/GunnsFluidSourceSafetyValve.png" alt="default_img"></div></li>
+                <div align=center><img src="images/GunnsFluidSourceSafetyValve.png" alt="default_img"></div></li>
                 </ul></li>
         </ul>
 </p>

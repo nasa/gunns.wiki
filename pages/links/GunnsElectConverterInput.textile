@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsElectConverterInput.png!
+!images/GunnsElectConverterInput.png!
 
 h2. Background
 
@@ -21,15 +21,15 @@ This is a one-port link.  Connect port 0 to the node supplying power to the conv
 
 Below illustrates a pair of links in separate networks in a sim, connected via the sim bus.  Current flows from left to right:
 
-!gunnshow/docs/shapes/GunnsElectConverterConnections1.png!
+!images/GunnsElectConverterConnections1.png!
 
 Below shows a pair of links in the same network.  This is most similar to the old _ConverterElect_ link.  Current flows from left to right.  In this configuration, the links interface automatically via pointers to each other, and the sim bus is not used to interface them.
 
-!gunnshow/docs/shapes/GunnsElectConverterConnections2.png!
+!images/GunnsElectConverterConnections2.png!
 
 Below shows a pair of pairs, one transferring flow in each direction, for modeling a bi-directional converter.  They are paired by rows, with the top row flowing left to right, and the bottom row right to left. Depending on network voltages, one pair will flow in its direction, and the other pair will bypass.
 
-!gunnshow/docs/shapes/GunnsElectConverterConnections3.png!
+!images/GunnsElectConverterConnections3.png!
 
 h3. Port Connection Rules
 

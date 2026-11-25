@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidEvaporation</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidEvaporation.png" alt="default_img">
+<img src="images/GunnsFluidEvaporation.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models evaporation of a liquid pool into a gas volume, by the equation given below.
@@ -47,7 +47,7 @@ evaporation link connects from the liquid pool node to the gas node.</p>
 <p>In both cases, the evaporation link on the liquid side requires there to be a
 [[GunnsFluidAccum]] link to represent the pooled
 liquid mass.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidEvaporationAspects.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidEvaporationAspects.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsBasicSocket</h1>
-<img src="gunnshow/docs/shapes/GunnsBasicSocket.png" alt="default_img">
+<img src="images/GunnsBasicSocket.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link works in conjunction with [[GunnsBasicJumper]]s.

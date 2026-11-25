@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidJumper</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidJumper.png" alt="default_img">
+<img src="images/GunnsFluidJumper.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link works in conjunction with [[GunnsFluidSocket]]s.
@@ -40,7 +40,7 @@ physical plug types are only compatible with certain sockets.  In this way, ever
 plug can have its own list of sockets it can connect to, or reuse the same list as other plugs.</p>
 <p>To create a new socket list, add a new Socket List object from the GUNNS_Generic.xml GunnsDraw shape library
 into your network container.  It is circled in red in the picture below:</p>
-<p><div align=center><img src="gunnshow/docs/shapes/GunnsFluidJumperAddSocketList.png" alt="default_img"></div></p>
+<p><div align=center><img src="images/GunnsFluidJumperAddSocketList.png" alt="default_img"></div></p>
 <p>Now we need to configure the socket list.  Expand the socket list container by clicking the '+' button in the
 side of the title bar (shown below in the first column).  Give the socket list a unique name (something
 identifying what all the contained sockets have in common is most useful), by selecting the socket list
@@ -48,9 +48,9 @@ and typing the name.  The name appears in the title bar of the socket list conta
 Then replace the data rows in the list with the names of the socket links from the drawing that are to be included.
 To edit a row, double-click on it and type.  To insert a new row, select a row, then type &lt;Ctrl+Enter&gt;.  To delete
 a row, select the row to be deleted and type &lt;Backspace&gt; or &lt;Delete&gt;.</p>
-<p><div align=center><img src="gunnshow/docs/shapes/GunnsFluidJumperSocketListDialogue.png" alt="default_img"></div></p>
+<p><div align=center><img src="images/GunnsFluidJumperSocketListDialogue.png" alt="default_img"></div></p>
 <p>Here's an example network <i>SomeNetwork</i> with some socket lists in it:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidJumperSomeSocketLists.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidJumperSomeSocketLists.png" alt="default_img"></div>
 <p>Now that you've got your socket lists, you are ready to start adding jumpers to the drawing.
 You can always edit the contents of a socket list later by expanding it and modifying the socket link names in its data rows.</p>
 

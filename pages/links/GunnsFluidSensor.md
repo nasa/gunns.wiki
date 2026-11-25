@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSensor</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSensor.png" alt="default_img">
+<img src="images/GunnsFluidSensor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidConductor]] with extra data attributes for output to sensor models:
@@ -22,7 +22,7 @@
 <p>The GunnsFluidSensor can be hooked up to nodes in exactly the same ways that regular fluid conductors can.
 Typical uses of the sensor link are shown below.  The default text label of the shape is a "P", but this can
 be changed in the <b>TypeLabel</b> shape data.  This can be used to document to the user what parameters are being sent to the sensor models.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidSensorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidSensorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

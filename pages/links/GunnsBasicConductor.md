@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsBasicConductor</h1>
-<img src="gunnshow/docs/shapes/GunnsBasicConductor.png" alt="default_img">
+<img src="images/GunnsBasicConductor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is the simplest conductor used in thermal and electrical networks and is the base class
@@ -28,7 +28,7 @@ potential is temperature <i>T</i>.</p>
 <p>This picture shows the various ways fluid conductors can be connected to nodes, and one way they can't.
 Putting both ports on Ground is a good way to store spare links.  We're reusing the picture from
 fluid conductors as they have the same rules:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidConductorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidConductorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

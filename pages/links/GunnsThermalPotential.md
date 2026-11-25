@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermalPotential</h1>
-<img src="gunnshow/docs/shapes/GunnsThermalPotential.png" alt="default_img">
+<img src="images/GunnsThermalPotential.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>The basic function of this link is to apply a constant potential (temperature) to a node in a
@@ -21,7 +21,7 @@ temperature whenever there is flow through the link.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This link has special connection rules that differ from GunnsBasicConductor and other types of
 potential source links.  This picture shows the way thermal potentials can be used.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsThermalPotentialConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsThermalPotentialConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

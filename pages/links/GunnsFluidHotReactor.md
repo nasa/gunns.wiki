@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHotReactor</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHotReactor.png" alt="default_img">
+<img src="images/GunnsFluidHotReactor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidReactor]] with a reaction

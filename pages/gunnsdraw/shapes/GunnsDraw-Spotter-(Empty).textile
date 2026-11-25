@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsDrawSpotterEmpty.png!
+!images/GunnsDrawSpotterEmpty.png!
 
 h2. Background
 
@@ -27,7 +27,7 @@ These vary by the spotter type, so refer to the source code for the spotter you 
 * Enter a new config data field name in the 'Enter Property Name' box, and then click the 'Add Property' button:
 ** You must follow the _c##_ numbering scheme, so prepend these with _c00._, c01._, _c02._, like shown below.
 
-<div align=center>!gunnshow/docs/shapes/GunnsDrawSpotterEmptyEditData.png!</div>
+<div align=center>!images/GunnsDrawSpotterEmptyEditData.png!</div>
 
 h3. Input Data Parameters:
 

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidEqConductor</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidEqConductor.png" alt="default_img">
+<img src="images/GunnsFluidEqConductor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p><b>Note:</b> this link has been obsoleted by the [[GunnsFluidDistributedIf]] link.  We recommend using that link instead.</p>
@@ -34,7 +34,7 @@ local network, as if it were leaking out through the external section.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This picture shows how to hook up the GunnsFluidEqConductor in the local network and the GunnsFluidExternalDemand links
 in the external network and the simbus interfaces between the networks:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidEqConductorAspect.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidEqConductorAspect.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

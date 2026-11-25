@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsElectConverterOutput.png!
+!images/GunnsElectConverterOutput.png!
 
 h2. Background
 

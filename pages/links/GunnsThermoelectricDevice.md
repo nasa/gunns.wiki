@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermoelectricDevice</h1>
-<img src="gunnshow/docs/shapes/GunnsThermoelectricDevice.png" alt="default_img">
+<img src="images/GunnsThermoelectricDevice.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsBasicConductor]] with a model of
@@ -44,15 +44,15 @@ you to connect the Port 0 connector line to the side of the link shape marked '+
 rotate the shape as needed to avoid confusion.</p>
 <p>Below are example aspect diagrams of some of the model uses listed above.  Here is a configuration
 to model a thermoelectric generator, such as an RTG:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsThermoelectricDeviceGenerator.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsThermoelectricDeviceGenerator.png" alt="default_img"></div>
 <p>Here is how to set up a thermoelectric cooler, such as in a refrigerator:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsThermoelectricDeviceCooler.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsThermoelectricDeviceCooler.png" alt="default_img"></div>
 <p>Here is how to model a thermocouple temperature sensor.  Normally we don't model the voltage of
 the thermocouple itself, but simply send the "truth" temperature to a SensorAnalog model.  However
 this is an example of when we want to actually model the thermocouple voltage to give to the vehicle's
 A/D converter or other signal handler.  Note that in this case we don't want any thermal conductance
 to leak heat between the sensed temperature and the reference, so we'd configure the link to have none:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsThermoelectricDeviceCouple.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsThermoelectricDeviceCouple.png" alt="default_img"></div>
 <p>This link models one TED.  Multiple TED's can be staged or cascaded together in real-world
 applications.  In these cases, simply instantiate this utility separately for each stage, each
 with its own objects.  Stages can be thermally in series (i.e. the "hot" plate of one TE stage is

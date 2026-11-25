@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsDrawSocketList.png!
+!images/GunnsDrawSocketList.png!
 
 h2. Background
 
@@ -13,7 +13,7 @@ h2. How To Use In GunnsDraw
 
 You can expand and collapse the list contents by toggling the '+' shape in the title bar.  The default list will appear like this when expanded:
 
-<div align=center>!gunnshow/docs/shapes/GunnsDrawSocketListDefault.png!</div>
+<div align=center>!images/GunnsDrawSocketListDefault.png!</div>
 
 To fill out the list:
 * This can list names of Socket links, and only Socket links, that are in the network.  Any combination of the network's Socket links can be included, in an order.
@@ -24,7 +24,7 @@ To fill out the list:
 
 Here is an example of a filling out a socket list:
 
-<div align=center>!gunnshow/docs/shapes/GunnsFluidJumperSocketListDialogue.png!</div>
+<div align=center>!images/GunnsFluidJumperSocketListDialogue.png!</div>
 
 h2. Common Problems
 

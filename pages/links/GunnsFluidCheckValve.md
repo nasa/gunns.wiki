@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidCheckValve</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidCheckValve.png" alt="default_img">
+<img src="images/GunnsFluidCheckValve.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidValve]] with an automatic check
@@ -13,7 +13,7 @@ as shown here.  The delta-pressure is always calculated as the Port 0 node press
 node pressure, which is positive for a forward pressure gradient and flow.  Note that although this
 graph illustrates the close pressure as a negative value, check valves can have a positive or negative
 close pressure value.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidCheckValveAsciiArt.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidCheckValveAsciiArt.png" alt="default_img"></div>
 <p>Unlike GunnsFluidValve, this valve updates its own valve position and does not
 require the position to be input from a controller model.</p>
 <p>The link does not modify the mixture of the fluid passing through it.</p>
@@ -22,7 +22,7 @@ require the position to be input from a controller model.</p>
 <p>The GunnsFluidCheckValve can be hooked up to nodes in exactly the same way that regular fluid conductors can.
 This picture shows the recommended way to place a check valve in your network, and to use a stability
 volume on the exit node:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidCheckValveConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidCheckValveConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

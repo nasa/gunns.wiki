@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsThermalSource</h1>
-<img src="gunnshow/docs/shapes/GunnsThermalSource.png" alt="default_img">
+<img src="images/GunnsThermalSource.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is a medium to distribute a heat flux across multiple nodes in a thermal network.
@@ -25,7 +25,7 @@ This link serves as the base class for thermal heaters and panels.</p>
 
 <p>This is a variable-port link, meaning it can connect to any number 1 or more nodes.
 The example picture below shows what connecting to <i>N+1</i> nodes would look like:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsThermalSourceConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsThermalSourceConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

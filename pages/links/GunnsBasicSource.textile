@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsBasicSource.png!
+!images/GunnsBasicSource.png!
 
 h2. Background
 
@@ -18,7 +18,7 @@ h3. Port Connection Rules
 
 This illustrates the various valid and invalid ways to connect this link to nodes:
 
-<div align=center><img src="gunnshow/docs/shapes/GunnsBasicSourceConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsBasicSourceConnections.png" alt="default_img"></div>
 
 h3. Other Rules
 

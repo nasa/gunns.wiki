@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidPotential</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidPotential.png" alt="default_img">
+<img src="images/GunnsFluidPotential.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This is the simplest pressure source link.  It extends GunnsFluidConductor with the
@@ -20,7 +20,7 @@ but does not model any other thermal effects and does not modify the mixture of 
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This link has the same connection rules as GunnsFluidConductor.  This picture shows the various
 ways fluid potentials can be used.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidPotentialConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidPotentialConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

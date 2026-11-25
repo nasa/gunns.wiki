@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsGasFan</h1>
-<img src="gunnshow/docs/shapes/GunnsGasFan.png" alt="default_img">
+<img src="images/GunnsGasFan.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This extends [[GunnsFluidPotential]] with a model of a fluid
@@ -73,7 +73,7 @@ and in sympathetic or opposing directions and interact in a realistic manner.</p
                         <li>The pressure curve must cross from positive to negative at some volumetric
                         flow rate between 0 - 1000 m3/s.</li></ul></ul>
                         </ul></ul>
-<div align=center><img src="gunnshow/docs/shapes/GunnsGasFanReferenceCurve.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsGasFanReferenceCurve.png" alt="default_img"></div>
         <ul>Coefficients 1-5 are optional, provided the above requirements are met. Additionally, you
         can have the fan model calculate it's own performance curve by setting coefficients 1-5 all 
         to zero, and coefficent 0 to the pressure rise at the Best Efficiency Point (BEP). When using 
@@ -112,7 +112,7 @@ and in sympathetic or opposing directions and interact in a realistic manner.</p
         line in the example charts below). These terms should also be defined if you are relying on
         the model to generate a reference performance curve.
         </li>
-<div align=center><img src="gunnshow/docs/shapes/GunnsGasFanPower.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsGasFanPower.png" alt="default_img"></div>
         <ul>The "useful hydraulic" curve comes directly from the reference performance
         curve and the equation relating useful hydraulic power <i>P</i> to volumetric flow
         rate <i>Q</i> and pressure rise <i>dp</i>:</ul>

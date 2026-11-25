@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsFluidDistributedIf.png!
+!images/GunnsFluidDistributedIf.png!
 
 h2. Background
 
@@ -12,7 +12,7 @@ h2. How To Use In GunnsDraw
 
 The picture below illustrates how to connect the GunnsFluidDistributedIf to a node in its network.  This picture shows a pair of links in different networks, and the data that is transported between them across the interface.
 
-!gunnshow/docs/shapes/GunnsFluidDistributedIfConnections.png!
+!images/GunnsFluidDistributedIfConnections.png!
 
 In this picture, _link_a_ is connected to Node 0 in the left-hand side network, and _link_b_ is connected to Node 7, in the other network.  Both nodes are capacitive, i.e. they have a capacitor-style link on them, such as a [[GunnsFluidCapacitor]] or [[GunnsFluidTank]].  
 

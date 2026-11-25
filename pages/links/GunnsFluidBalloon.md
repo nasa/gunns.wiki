@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidBalloon</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidBalloon.png" alt="default_img">
+<img src="images/GunnsFluidBalloon.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidTank]] to model a gas inflatable
@@ -44,7 +44,7 @@ the balloon shape (like the bottom of a hot-air balloon), and Port 1 is on the o
 connects to the node representing the interior volume (node 121 in this example), and Port 1 connects
 to the exterior node.  You can place the interior node inside the balloon shape, as in the example,
 or outside:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidBalloonConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidBalloonConnections.png" alt="default_img"></div>
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>
         <li>Port 0 can only connect to a gas-phase, non-Ground node.</li>

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidConductor</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidConductor.png" alt="default_img">
+<img src="images/GunnsFluidConductor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is the simplest fluid conductor and the base class for most other conductors such as
@@ -22,7 +22,7 @@ expansion, this link does not model any thermal effects and no other changes to 
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This picture shows the various ways fluid conductors can be connected to nodes, and one way they can't.
 Putting both ports on Ground is a good way to store spare links.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidConductorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidConductorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

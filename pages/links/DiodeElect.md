@@ -3,7 +3,7 @@
 <body>
 
 <h1>DiodeElect</h1>
-<img src="gunnshow/docs/shapes/DiodeElect.png" alt="default_img">
+<img src="images/DiodeElect.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is a simple model of an electrical diode, which is a conductor that allows current in

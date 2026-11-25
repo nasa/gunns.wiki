@@ -38,7 +38,7 @@ container classes, it's always a good idea to call the spotter's <i>initLoad</i>
 for the magic power option.</p>
 <p>Below is an example of how this kind of electrical aspect container class would be coded:</p>
 
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectUserLoadNonGunnShow.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsElectUserLoadNonGunnShow.png" alt="default_img"></div>
 
 <p><b>ConstructorArgs Parameter:</b></p>
         <ul>

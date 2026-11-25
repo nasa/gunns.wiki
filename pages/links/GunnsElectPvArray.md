@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectPvArray</h1>
-<img src="gunnshow/docs/shapes/GunnsElectPvArray.png" alt="default_img">
+<img src="images/GunnsElectPvArray.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models a
@@ -44,7 +44,7 @@ information.</p>
 <p>The GunnsElectPvArray link has one port, connected to the "terminal" (output) node that the array
 is to supply power to.  The typical use is shown below.  The type of PV Regulator link used will
 depend on the design of the real regulator you are modeling:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectPvArrayConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsElectPvArrayConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

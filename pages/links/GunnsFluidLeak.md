@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidLeak</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidLeak.png" alt="default_img">
+<img src="images/GunnsFluidLeak.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidConductor]] with some malfunctions

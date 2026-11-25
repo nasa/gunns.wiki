@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidSeparatorLiquid</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidSeparatorLiquid.png" alt="default_img">
+<img src="images/GunnsFluidSeparatorLiquid.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This extends [[GunnsFluidPotential]] with the liquid network

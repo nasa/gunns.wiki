@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidAccumGas</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidAccumGas.png" alt="default_img">
+<img src="images/GunnsFluidAccumGas.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This extends [[GunnsFluidAccum]] to add the effect of gas
@@ -19,7 +19,7 @@ pressure when the bellows reaches completely empty or full.</p>
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>The picture below shows how to connect accumulators in a network.  The liquid and gas nodes can be
 connected to further liquid & gas plumbing via other links.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidAccumConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidAccumConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

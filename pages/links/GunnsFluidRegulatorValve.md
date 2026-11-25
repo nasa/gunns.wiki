@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidRegulatorValve</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidRegulatorValve.png" alt="default_img">
+<img src="images/GunnsFluidRegulatorValve.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models a pressure regulator valve, which modulates its position to maintain
@@ -28,7 +28,7 @@ which happens when the control pressure starts to increase before the valve reac
 holds its current position as control pressure increases until it picks up the closing slope (<b>4</b>)
 and begins to close again.  When closing past the pop pressure, the valve quickly closes to fully closed (<b>5</b>).
 These paths are all determined by config data as described below.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidRegulatorValveAsciiArt.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidRegulatorValveAsciiArt.png" alt="default_img"></div>
 <p>Like GunnsFluidCheckValve, this is a pneumatically operated valve, meaning it updates its own valve
 position and does not require the position to be input from a controller model.</p>
 <p>Although this link does not derive from GunnsFluidValve or GunnsFluidConductor, it has identical
@@ -47,14 +47,14 @@ first two examples are the most commonly used, where the valve is used to regula
 Hooking the positive pressure (Port 2) to the downstream flow node and the negative (Port 3) to Ground causes
 the control pressure to always equal the absolute pressure of the downstream node, and thus the
 downstream node's absolute pressure is regulated:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidRegulatorValveConnections1.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidRegulatorValveConnections1.png" alt="default_img"></div>
 <p>Likewise, hooking up the negative pressure port to the ambient node (shown here as Node 2) causes
 the control pressure to be the gauge pressure between the downstream flow node and the ambient:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidRegulatorValveConnections2.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidRegulatorValveConnections2.png" alt="default_img"></div>
 <p>The regulator can be used to sense and respond to any two pressures in the network, and sometimes
 it is useful to have it respond to pressures other than the downstream node.  Regulating the upstream
 node absolute pressure would look like this:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidRegulatorValveConnections3.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidRegulatorValveConnections3.png" alt="default_img"></div>
 <p>The regulator can even act like a flow limiter, which clamps closed in response to excessive flow
 rate.  Since flow rate through a conductor is proportional to delta-pressure, tuning the regulator to
 respond to its own pressure drop causes it to close under high flow rate and re-open when flow drops
@@ -66,7 +66,7 @@ pressure drop across the same two nodes). Thus the valve stays closed until the 
 the clamped flow path is reduced enough such that its pressure drop falls below the regulator's reseat pressure.
 In this configuration the regulator's crack, reseat & full-open pressures can be set very close to each other
 so it snaps fully open/closed in one pass, with little risk of the valve chatter problem discussed below.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidRegulatorValveConnections4.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidRegulatorValveConnections4.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectPvString</h1>
-<img src="gunnshow/docs/shapes/GunnsElectPvString.png" alt="default_img">
+<img src="images/GunnsElectPvString.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link models one <a href = "https://en.wikipedia.org/wiki/Solar_cell">photovoltaic cell</a> or
@@ -31,7 +31,7 @@ output voltage, current & power as needed by the circuit.</p>
 <p>The GunnsElectPvString link can be attached to nodes in the same ways that a 
 [[GunnsBasicConductor]] can.  The picture below shows the
 suggested way to connect a GunnsElectPvString:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectPvStringConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsElectPvStringConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

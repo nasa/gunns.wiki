@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsResistorPowerFunction</h1>
-<img src="gunnshow/docs/shapes/GunnsResistorPowerFunction.png" alt="default_img">
+<img src="images/GunnsResistorPowerFunction.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is similar to [[GunnsBasicConductor]] except that

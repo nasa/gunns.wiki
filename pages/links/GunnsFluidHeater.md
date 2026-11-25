@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHeater</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHeater.png" alt="default_img">
+<img src="images/GunnsFluidHeater.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link moves heat directly between the fluid contents of the attached nodes.  This is usually
@@ -17,7 +17,7 @@ fluid mixtures of the nodes and no mass flows between the nodes.</p>
 <p>This link can be connected to nodes in the same ways as a
 [[GunnsFluidConductor]].  This shows the most typical uses of
 the link:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidHeaterExamples.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidHeaterExamples.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

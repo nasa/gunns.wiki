@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsLiquidDisplacementPump</h1>
-<img src="gunnshow/docs/shapes/GunnsLiquidDisplacementPump.png" alt="default_img">
+<img src="images/GunnsLiquidDisplacementPump.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This extends [[GunnsGasDisplacementPump]] with a model

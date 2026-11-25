@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsBasicNodeFrame.png!
+!images/GunnsBasicNodeFrame.png!
 
 h2. Background
 

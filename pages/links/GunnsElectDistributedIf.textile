@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsElectDistributedIf.png!
+!images/GunnsElectDistributedIf.png!
 
 h2. Background
 

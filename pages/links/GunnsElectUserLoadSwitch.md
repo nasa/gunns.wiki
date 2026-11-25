@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectUserLoadSwitch</h1>
-<img src="gunnshow/docs/shapes/GunnsElectUserLoadSwitch.png" alt="default_img">
+<img src="images/GunnsElectUserLoadSwitch.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends a [[GunnsBasicConductor]] with a built-in
@@ -24,7 +24,7 @@ Spotters, it only allows its Port 1 (on the right) to be connected to the networ
 <p>In the second case, the link has no User Load Spotter pointers and its Port 1 can be connected to
 any node, allowing the possibility of reverse current direction.</p>
 
-<div align=center><img src="gunnshow/docs/shapes/GunnsElectUserLoadSwitchConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsElectUserLoadSwitchConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

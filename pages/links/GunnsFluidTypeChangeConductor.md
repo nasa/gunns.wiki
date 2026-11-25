@@ -1,4 +1,4 @@
-![default_img](gunnshow/docs/shapes/GunnsFluidTypeChangeConductor.png)
+![default_img](images/GunnsFluidTypeChangeConductor.png)
 
 ## Background
 
@@ -12,7 +12,7 @@ This can convert multiple fluid types at the same time.
 
 This is a 2 port fluid conductor link.  It can be attached to nodes the same way as [[GunnsFluidConductor]].  Below is an example picture of an intended use of this link.  The gas is stored in a very high pressure tank, for which the Ideal Gas Law is not accurate enough, but we have other areas in the same network where we want to use the Ideal Gas version of the compound.  So we use this link to convert the fluid types of the same compound between its Ideal Gas version and the real gas version as it flows back and forth:
 
-![default_img](gunnshow/docs/shapes/GunnsFluidTypeChangeConductorConnections.png)
+![default_img](images/GunnsFluidTypeChangeConductorConnections.png)
 
 #### Port Connection Rules
 

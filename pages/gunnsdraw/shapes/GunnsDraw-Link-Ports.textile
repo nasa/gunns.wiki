@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsDrawLinkPorts.png!
+!images/GunnsDrawLinkPorts.png!
 
 h2. Background
 

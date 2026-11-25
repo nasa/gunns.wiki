@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsDrawReferenceNodeVent.png!
+!images/GunnsDrawReferenceNodeVent.png!
 
 h2. Background
 

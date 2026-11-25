@@ -6,6 +6,6 @@ The link help pages for [[GunnsFluidExternalSupply]] and [[GunnsFluidExternalDem
 
 Here's an aspect diagram for a Fluid External Supply/Demand pair:
 
-<div align=center>!gunnshow/docs/shapes/GunnsFluidExternalSupplyDemandAspect.png!</div>
+<div align=center>!images/GunnsFluidExternalSupplyDemandAspect.png!</div>
 
 [[Previous Page|Fluid_Aspect_Course_6_2]] / [[Next Page|Fluid_Aspect_Course_6_4]]

@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsElectUserLoadSwitch2.png!
+!images/GunnsElectUserLoadSwitch2.png!
 
 h2. Background
 

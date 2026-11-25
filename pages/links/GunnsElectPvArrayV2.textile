@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsElectPvArrayV2.png!
+!images/GunnsElectPvArrayV2.png!
 
 h2. Background
 

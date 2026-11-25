@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidFireSource</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidFireSource.png" alt="default_img">
+<img src="images/GunnsFluidFireSource.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is an efficient way to model a basic fire that affects both the temperature and atmospheric content of the

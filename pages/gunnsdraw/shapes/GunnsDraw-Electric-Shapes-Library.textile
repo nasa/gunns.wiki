@@ -1,22 +1,22 @@
 These are help pages for the shapes found in the **gunns/draw/libraries/GUNNS_Electric.xml** shape library.  These are listed by the order they appear in the shape library in Draw.io:
 
-|[[GunnsElectBattery]] |=. !gunnshow/docs/shapes/GunnsElectBattery.png! |
-|[[GunnsElectPvArray]] |=. !gunnshow/docs/shapes/GunnsElectPvArray.png! |
-|[[GunnsElectPvArray (version 2 string model)|GunnsElectPvArrayV2]] |=. !gunnshow/docs/shapes/GunnsElectPvArrayV2.png! |
-|[[GunnsElectPvRegShunt]] |=. !gunnshow/docs/shapes/GunnsElectPvRegShunt.png! |
-|[[GunnsElectPvRegConv]] |=. !gunnshow/docs/shapes/GunnsElectPvRegConv.png! |
-|[[GunnsElectRealDiode]] |=. !gunnshow/docs/shapes/GunnsElectRealDiode.png! |
-|[[SwitchElect]] |=. !gunnshow/docs/shapes/SwitchElect.png! |
-|[[GunnsElectUserLoadSwitch]] |=. !gunnshow/docs/shapes/GunnsElectUserLoadSwitch.png! |
-|[[GunnsElectUserLoadSwitch2]] |=. !gunnshow/docs/shapes/GunnsElectUserLoadSwitch2.png! |
-|[[GunnsElectSelector]] |=. !gunnshow/docs/shapes/GunnsElectSelector.png! |
-|[[GunnsElectricalResistor]] |=. !gunnshow/docs/shapes/GunnsElectricalResistor.png! |
-|[[GunnsResistorPowerFunction]] |=. !gunnshow/docs/shapes/GunnsResistorPowerFunction.png! |
-|[[GunnsResistiveLoad]] |=. !gunnshow/docs/shapes/GunnsResistiveLoad.png! |
-|[[EpsConstantPowerLoad]] |=. !gunnshow/docs/shapes/EpsConstantPowerLoad.png! |
-|[[GunnsBasicFlowController]] |=. !gunnshow/docs/shapes/GunnsBasicFlowController.png! |
-|[[GunnsElectIps]] | !gunnshow/docs/shapes/GunnsElectIps.png! |
-|[[GunnsElectShort]] |=. !gunnshow/docs/shapes/GunnsElectShort.png! |
-|[[GunnsElectConverterInput]] |=. !gunnshow/docs/shapes/GunnsElectConverterInput.png! |
-|[[GunnsElectConverterOutput]] |=. !gunnshow/docs/shapes/GunnsElectConverterOutput.png! |
-|[[GunnsElectDistributedIf]] |=. !gunnshow/docs/shapes/GunnsElectDistributedIf.png! |
+|[[GunnsElectBattery]] |=. !images/GunnsElectBattery.png! |
+|[[GunnsElectPvArray]] |=. !images/GunnsElectPvArray.png! |
+|[[GunnsElectPvArray (version 2 string model)|GunnsElectPvArrayV2]] |=. !images/GunnsElectPvArrayV2.png! |
+|[[GunnsElectPvRegShunt]] |=. !images/GunnsElectPvRegShunt.png! |
+|[[GunnsElectPvRegConv]] |=. !images/GunnsElectPvRegConv.png! |
+|[[GunnsElectRealDiode]] |=. !images/GunnsElectRealDiode.png! |
+|[[SwitchElect]] |=. !images/SwitchElect.png! |
+|[[GunnsElectUserLoadSwitch]] |=. !images/GunnsElectUserLoadSwitch.png! |
+|[[GunnsElectUserLoadSwitch2]] |=. !images/GunnsElectUserLoadSwitch2.png! |
+|[[GunnsElectSelector]] |=. !images/GunnsElectSelector.png! |
+|[[GunnsElectricalResistor]] |=. !images/GunnsElectricalResistor.png! |
+|[[GunnsResistorPowerFunction]] |=. !images/GunnsResistorPowerFunction.png! |
+|[[GunnsResistiveLoad]] |=. !images/GunnsResistiveLoad.png! |
+|[[EpsConstantPowerLoad]] |=. !images/EpsConstantPowerLoad.png! |
+|[[GunnsBasicFlowController]] |=. !images/GunnsBasicFlowController.png! |
+|[[GunnsElectIps]] | !images/GunnsElectIps.png! |
+|[[GunnsElectShort]] |=. !images/GunnsElectShort.png! |
+|[[GunnsElectConverterInput]] |=. !images/GunnsElectConverterInput.png! |
+|[[GunnsElectConverterOutput]] |=. !images/GunnsElectConverterOutput.png! |
+|[[GunnsElectDistributedIf]] |=. !images/GunnsElectDistributedIf.png! |

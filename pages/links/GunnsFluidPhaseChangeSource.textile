@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsFluidPhaseChangeSource.png(Phase Change Source)!
+!images/GunnsFluidPhaseChangeSource.png(Phase Change Source)!
 
 h3. +Background+
 
@@ -16,7 +16,7 @@ h3. +How To Use in GunnsDraw+
 
 This link is connected between a liquid node on port 0 and a gas node on port 1, similar to [[GunnsFluidPhaseChangeConductor]].  An example of this link used along with a [[GunnsFluidAccumGas]] to model a dewar is illustrated below.  Note that the liquid & gas port # convention of this link is opposite that of the accumulator link:
 
-!gunnshow/docs/shapes/GunnsFluidPhaseChangeSourceExample.png(Example Phase Change Source in a Dewar)!
+!images/GunnsFluidPhaseChangeSourceExample.png(Example Phase Change Source in a Dewar)!
 
 *Port Connection Rules* (These are limitations on the port connection to nodes that the link enforces in run-time):
 

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidHeatExchanger</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidHeatExchanger.png" alt="default_img">
+<img src="images/GunnsFluidHeatExchanger.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link extends [[GunnsFluidConductor]] with convective
@@ -22,7 +22,7 @@ cold HX.  For heat exchangers where condensation needs to be modeled, use the
 <p>The GunnsFluidHeatExchanger can be hooked up to nodes in exactly the same ways that regular fluid conductors can.
 We use this link for most heat exchangers and coldplates in a vehicle sim.
 The most typical uses of it are shown below:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidHeatExchangerConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidHeatExchangerConnections.png" alt="default_img"></div>
 <p>Each segment in a HX link typically has its own thermal
 aspect in a thermal network.  Each fluid segment sends the convection heat flux to the thermal
 aspect (the "Q" sim bus data shown above), and receives a wall temperature from the thermal aspect
@@ -46,7 +46,7 @@ on.  This counter-flow in the sim is necessary to achieve high enough efficiency
 real-world.</li>
 </ul></p>
 <p>This shows some less typical applications of the fluid heat exchanger:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidHeatExchangerConnections2.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidHeatExchangerConnections2.png" alt="default_img"></div>
 <p><ul>
 <li>Example 4 is very similar to Example 3 except a parallel-flow HX is modeled instead of a counter-flow
 HX.  A parallel-flow HX only ever needs one segment (discussed below).</i>

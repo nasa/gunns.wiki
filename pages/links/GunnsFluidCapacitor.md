@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidCapacitor</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidCapacitor.png" alt="default_img">
+<img src="images/GunnsFluidCapacitor.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is the simplest fluid volume object.  This link gives volume, and hence capacitance and
@@ -21,7 +21,7 @@ For such a heat flux, the [[GunnsFluidTank]] link is needed.<p>
 
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>This picture shows the proper way the fluid capacitor is connected to a node:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidCapacitorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidCapacitorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

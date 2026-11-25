@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsElectShort.png!
+!images/GunnsElectShort.png!
 
 h2. Background
 

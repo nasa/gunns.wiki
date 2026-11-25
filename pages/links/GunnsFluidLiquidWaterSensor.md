@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidLiquidWaterSensor</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidLiquidWaterSensor.png" alt="default_img">
+<img src="images/GunnsFluidLiquidWaterSensor.png" alt="default_img">
 
 <p>This link extends [[GunnsFluidConductor]] with extra data
 attributes for output to sensor models:
@@ -20,7 +20,7 @@ of the Port 0 node contents.</li>
 However, this link only measures the Port 0 node so Port 1 is usually attached to Ground with
 <b>maxConductivity</b> configured to zero to avoid leaking through the link.  The typical configuration
 is shown here:</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidLiquidWaterSensorConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidLiquidWaterSensorConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

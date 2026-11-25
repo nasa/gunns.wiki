@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsResistiveLoad</h1>
-<img src="gunnshow/docs/shapes/GunnsResistiveLoad.png" alt="default_img">
+<img src="images/GunnsResistiveLoad.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This link is used to create a simple switched resistive electrical load within a GUNNS network without the
@@ -25,7 +25,7 @@ input node, creates a simple model of a switch card without the overhead of usin
 [[SwitchCardElect]] link.  The picture below shows an example of using
 these links to model a 4-switch card.  Note that the [[GunnsElectUserLoadSwitch]] link provides more flexibility
 for modeling switch cards in this fashion, with User Loads.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsResistiveLoadConnections.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsResistiveLoadConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

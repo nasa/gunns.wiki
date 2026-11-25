@@ -59,7 +59,7 @@ h3. Compressed Link Admittance, Visualized
 
 Given the descriptions of how the network and link admittances are related above, we can show an example of how a compressed link admittance matrix maps to the network's matrix.  In this example illustrated below, we have a network with a single 3-way valve in it.  A 3-way valve is really two 2-way valves, making a V shape between 3 network nodes:
 
-p=. !gunnshow/docs/shapes/GunnsFluid3WayValveConnections.png!
+p=. !images/GunnsFluid3WayValveConnections.png!
 
 The 3-way valve link never has a conductance between its ports 0 and 1, so the [0,1] and [1,0] off-diagonals in its admittance matrix are always zero.  So, we could compress the link's admittance matrix to be size 7 instead of 9, and save those 2 words of memory and the cost of adding those two zeroes to the network's matrix by the solver.  In the picture below, all 3 systems are equivalent.  The network's matrix is on the left, the uncompressed valve link's matrix in the middle, and this uncompressed example on the right:
 

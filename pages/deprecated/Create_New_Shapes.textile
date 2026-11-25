@@ -55,7 +55,7 @@ Here is an example from the new GunnsElectSelector link.  It's config data mPort
 
 Although the std::string is technically not a primitive, it has a primitive-like assignment operator, i.e. _std::string myString = "value"_.  This syntax also works for true primitive types like double, int, and bool.
 
-For more info, see the link help pages for Port Mapped link types like "GunnsThermalSource":gunnshow/docs/shapes/GunnsThermalSource.html and "GunnsElectSelector":gunnshow/docs/shapes/GunnsElectSelector.html.
+For more info, see the link help pages for Port Mapped link types like "GunnsThermalSource":images/GunnsThermalSource.html and "GunnsElectSelector":images/GunnsElectSelector.html.
 
 h2. Determine Which Shape Library
 

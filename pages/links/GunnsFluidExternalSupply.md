@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidExternalSupply</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidExternalSupply.png" alt="default_img">
+<img src="images/GunnsFluidExternalSupply.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This class inherits [[GunnsFluidSource]], and is used in tandem with the
@@ -18,7 +18,7 @@ The arrowheads in the supply & demand link shapes imply a flow direction from th
 demand node, but in fact flow can go in either direction, and always flows from the higher-pressure side to
 the lower-pressure side, as a regular conductor would.  The arrowheads simply indicate the direction of
 positive flow values.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidExternalSupplyDemandAspect.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidExternalSupplyDemandAspect.png" alt="default_img"></div>
 <p>Normally you'll pair up this Supply link with a Demand link as shown above.  However this is optional,
 and you also have the option of using this link standalone.  In lieu of a run-time simbus interface,
 you can specify the demand fluid properties in this link's Input Data, detailed below.</p>

@@ -1,4 +1,4 @@
-!gunnshow/docs/shapes/GunnsFluidNode.png!
+!images/GunnsFluidNode.png!
 
 ## Background
 

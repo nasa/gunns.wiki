@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsElectBattery</h1>
-<img src="gunnshow/docs/shapes/GunnsElectBattery.png" alt="default_img">
+<img src="images/GunnsElectBattery.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>This extends [[GunnsBasicPotential]] to model a simple
@@ -29,7 +29,7 @@ of all of the cells' V<sub>oc</sub>.</p>
 battery cell as a function of SOC.  The Data Table object can be dragged & dropped into your network container from the GUNNS_Generic.xml shape
 library just like other shapes.  When you drop a Data Table into your network, you can expand it by clicking the '+' symbol in the left-hand
 side of its title bar.  This is illustrated below:</p>
-<div align=center><img src="gunnshow/docs/shapes/BattSocVocTable.png" alt="default_img"></div>
+<div align=center><img src="images/BattSocVocTable.png" alt="default_img"></div>
 <p>The name of the table instance is in the gray title bar.  You can change it by selecting the table and typing the new name.
 Optionally, you can edit the 'X' and 'Y' data column labels to be 'SoC' and 'Voc' or similar, for clarity.
 Then, insert data rows and edit their values to create the Voc vs. SOC function.  You can insert rows by selecting a row, then typing
@@ -39,11 +39,11 @@ be looked up.  The SOC values should range from 0.0 to 1.0 for best results.  Th
 interpolation between data points.  Make sure you put the SOC values in the left-most column.  Here we have defined 3
 points in our table, for a battery cell with nominal 28 Vdc at full charge.  We
 plot what the resulting linear interpolated curve of V<sub>oc</sub> as a function of SOC looks like:</p>
-<div align=center><img src="gunnshow/docs/shapes/BattSocVocTable2.png" alt="default_img"></div>
+<div align=center><img src="images/BattSocVocTable2.png" alt="default_img"></div>
 <p>These Data Tables can be shared among several batteries (see how they're used below).</p>
 <p>Batteries can be hooked up to nodes the same ways as [[GunnsBasicConductor]]
 can. Port 0 is the negative terminal and Port 1 is the positive terminal.  This picture shows the typical ways that batteries are connected:</p>
-<div align=center><img src="gunnshow/docs/shapes/BattElectConnections.png" alt="default_img"></div>
+<div align=center><img src="images/BattElectConnections.png" alt="default_img"></div>
 
 <p><b>Port Connection Rules</b> (These are limitations on the port connection to nodes that the link enforces in run-time)<b>:</b></p>
         <ul>

@@ -3,7 +3,7 @@
 <body>
 
 <h1>GunnsFluidReliefValve</h1>
-<img src="gunnshow/docs/shapes/GunnsFluidReliefValve.png" alt="default_img">
+<img src="images/GunnsFluidReliefValve.png" alt="default_img">
 
 <h3><u>Background</u></h3>
 <p>Except where noted here, this link is identical to the [[GunnsFluidRegulatorValve]].</p>
@@ -23,7 +23,7 @@ which happens when the control pressure starts to decrease before the valve reac
 holds its current position as control pressure decreases until it picks up the closing slope (<b>4</b>)
 and begins to close again.  When closing past the pop pressure, the valve quickly closes to fully closed (<b>5</b>).
 These paths are all determined by config data as described below.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidReliefValveAsciiArt.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidReliefValveAsciiArt.png" alt="default_img"></div>
 
 <h3><u>How To Use in GunnsDraw</u></h3>
 <p>The most common way to use a relief valve is in an assembly with a regulator valve as shown below.
@@ -32,7 +32,7 @@ In this example we have the regulator and relief valve both regulating the gauge
 relative to the ambient Node 2.  Relief flow goes out of the lines to the ambient environment.  To
 avoid the relief and regulator valves fighting each other over control of the Node 1 pressure, the
 crack & reseat pressures of the relief valve are set higher than the reseat pressure of the regulator.</p>
-<div align=center><img src="gunnshow/docs/shapes/GunnsFluidReliefValveAssembly.png" alt="default_img"></div>
+<div align=center><img src="images/GunnsFluidReliefValveAssembly.png" alt="default_img"></div>
 <p>As with the regulator valve, the relief valve's pressure ports can be hooked up to any combination
 of nodes in the network, for maximum flexibility.</p>
 
